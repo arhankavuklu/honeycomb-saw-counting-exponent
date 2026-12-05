@@ -150,7 +150,8 @@ $A_N=|v^{\mathsf T}P_NF\Psi|$ is determined by the exact identity
 Here $d_N$ compares the ordinary residues of the $N$-root vacuum
 and the $(N-1)$-root magnetic configuration, and $m_N$ is the mean height of a cylindrical
 irreducible bridge under the height tilt. Two tagged sites convert
-$A_N$ into the mass from one prescribed midpoint. Removing its
+$A_N$ into the mass from one prescribed midpoint
+(Figure~\ref{fig:tagged-source}). Removing its
 terminal bridge then leaves an end that can be compared with its
 planar counterpart. The last step reverses the construction in
 Figure~\ref{fig:portrait}. The two half-plane ends and the bridge use
@@ -1644,10 +1645,41 @@ is $8|\Lambda FXP_NF\Psi|$. Comparison proves Theorem~\ref{gc:physical}.
 
 \FloatBarrier
 \section{Two tagged sites and a positive local source}\label{sec:tags}
-A walk starting at one midpoint chooses between two initial half-edges
-(Figure~\ref{fig:germs}). The tagged-site formulas keep the two
-contributions distinct until their common phase makes their sum a
-positive walk weight.
+The summed current $A_N$ leaves open how much weight a walk can carry
+from one prescribed midpoint. The link between these measurements is
+a trigonometric polynomial $J(z)=c_N Q(z)$, where
+$Q(z)=\prod_{j=1}^{N-1}\cos(z-iy_j)$.
+The roots fix its shape up to the factor $c_N$. The coefficient at
+$z\to i\infty$ fixes $|c_N|$ in terms of $A_N$ by
+Proposition~\ref{tag:current}.
+Two-tag fusion uses shifted values of the same $Q$ to recover the
+weights of the two possible first half-edges (Figure~\ref{fig:germs}).
+The sparsely spaced roots near the two ends of the rapidity list
+give the common product factor $L_N=N^{-3/8+o(1)}$ in
+Theorem~\ref{ct:quantiles}. With positivity this gives
+$U_N^{\rm loc}/A_N\asymp L_N$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/tagged-source.pdf}
+\caption{\textbf{From the whole rim to one midpoint.}
+\textbf{(a)}~At width 13, colour gives the phase of $J(z)/J(0)$.
+Each thin contour has constant modulus $10^k$ for an integer $k$.
+The white dots at $\pm\pi/2+iy_j$ are two periodic copies of the
+same twelve zeros. Along the arrow $z=iB$, the coefficient of
+$e^{12B}$ in $J(iB)$ gives the summed current via
+\eqref{tag:normalization}. The seven diamonds mark $z=h\pi/8$,
+$-3\le h\le3$, the shifts entering $F_-$ in
+Proposition~\ref{ct:local}.
+\textbf{(b)}~Every rim port contributes to the summed insertion. At the
+two-tag fusion point $(z,w)=(-3\pi/8,0)$ one midpoint is selected.
+The walk can start along either half of that edge. The two-tag
+formula and direct transfer both give
+$U_{13}^{\rm loc}/A_{13}=0.41023709$ to the precision shown.}
+\label{fig:tagged-source}
+\end{figure}
+\FloatBarrier
+
 \subsection{Fusion at a tagged physical site}\label{tag:sec}
 
 Write $l=\pi/8$, $p=e^{-2il}$, $\tau=e^{3il}$, and $x=(2\cos l)^{-1}$.

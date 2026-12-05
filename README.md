@@ -25,7 +25,7 @@ python -m checks --list
 python -m checks all
 ```
 
-The final line of the full suite is `31 checks passed.` Each check can also run in a fresh process with the command shown below. The runner uses one BLAS thread. A failed check raises an assertion and exits with a nonzero status. The reference outputs were captured from the 31 individual commands in the pinned environment. Numerical comparisons use the precision stated beside each check. Printed decimals are rounded.
+The final line of the full suite is `32 checks passed.` Each check can also run in a fresh process with the command shown below. The runner uses one BLAS thread. A failed check raises an assertion and exits with a nonzero status. The reference outputs were captured from the 32 individual commands in the pinned environment. Numerical comparisons use the precision stated beside each check. Printed decimals are rounded.
 
 | Where to start | What it exercises | Checks |
 | --- | --- | ---: |
@@ -33,7 +33,7 @@ The final line of the full suite is `31 checks passed.` Each check can also run 
 | [Walks on the graph](#walks-on-the-graph) | The cover, joining, projection, finite slabs | 8 |
 | [Spin rows and link patterns](#spin-rows-and-link-patterns) | Local matrices, exchange, fusion, basis changes | 6 |
 | [Real roots and scalar residues](#real-roots-and-scalar-residues) | Root equations, numerical integration and determinants | 9 |
-| [Physical projection and renewal](#physical-projection-and-renewal) | Magnetic current, two initial half-edges and return laws | 6 |
+| [Physical projection and renewal](#physical-projection-and-renewal) | Magnetic current, tagged polynomial, two initial half-edges and return laws | 7 |
 
 In the tables, $a$ and $r$ denote absolute and relative tolerances in componentwise comparisons. “Relative norm” uses the Euclidean norm on vectors and its flattened equivalent on matrices, with a denominator floor of $10^{-13}$. Exact checks compare integer counts, paths or finite-field elements. Here $N$ counts the number of ports around a cylinder and $H$ counts rows of height. Each code block below shows the command at the shell prompt followed by its expected output.
 
@@ -227,6 +227,7 @@ F_41: roots=(16,37), Jacobian=[[4,13],[33,25]], determinant=40.
 | `magnetic-spectrum` | Compare the Perron eigenvalue with the three-term root formula and propagate the same eigenvector at three row arguments. | Relative norm $5\times10^{-9}$ |
 | `current-residue` | Compute the normalized complex projected current from left and right eigenvectors and compare its modulus and phase with the ordinary-residue ratio. | Relative norm $5\times10^{-9}$ |
 | `ward-identity` | Compare the two cap contractions at heights 0 through 6, then check the rank-one projection and positivity of its seed mass. | Relative norm $5\times10^{-9}$ |
+| `tagged-polynomial` | Verify the plotted zeros, their phase winding, the leading coefficient and the seven marked real shifts at width 13. Compare both normalized half-edge masses from two-tag fusion with direct spin insertions. | Winding and scaled leading coefficient $a=2\times10^{-12}$, zero residual $a=2\times10^{-13}$, each mass $r=2\times10^{-10}$ |
 | `tagged-germs` | Recover each positive localized source from the spin row, and compare the sum-to-difference ratio with the two-tag prediction from the roots. | Relative norm $5\times10^{-9}$ |
 | `remote-projection` | Solve for the caps on the longer chain and isolate the tagged projection. Check the normalized coefficient first as the separation $B$ increases at each detuning, then as the detuning decreases. | Cap equations $2\times10^{-11}$ relative, $B=13$ references $a=10^{-6}$, last sample within $2\times10^{-4}$ of 1 |
 | `renewal-plateau` | Compare singleton returns predicted by the row with direct enumeration, check renewal convolution, the truncated mean and the large-height plateau through $16N$ rows. | $a=6\times10^{-12}$ on renewal identities and enumerated masses |
@@ -252,6 +253,10 @@ N=5  |summed current|=3.2883133  H=0..6 and projection agree
 N=7  |summed current|=4.1384109  H=0..6 and projection agree
 N=9  |summed current|=4.9021035  H=0..6 and projection agree
 
+$ python -m checks tagged-polynomial
+N=13: 24 simple zeros on two columns; paired factors and leading coefficient agree.
+Two-tag fusion and spin transfer: up/A=0.21847930, down/A=0.19175779, total/A=0.41023709
+
 $ python -m checks tagged-germs
 N=3  up=1.0409750  down=0.5756427  tag ratio=3.4741149
 N=5  up=1.1255146  down=0.7981124  tag ratio=5.8754251
@@ -274,19 +279,23 @@ N=7: return mass=1.00000000  truncated mean=1.16278902  Perron plateau=0.8600012
 
 ## Rebuild the figures and paper
 
-The eight standalone vector figures are included under [paper/figures](paper/figures). The geometry renderer needs pdfLaTeX, TikZ, the `standalone` class and Latin Modern fonts. The data renderer uses the pinned Python environment. The reference TeX toolchain is TeX Live 2025, with pdfTeX 1.40.26 and PGF/TikZ 3.1.10.
+The nine standalone figures are included under [paper/figures](paper/figures). The geometry renderer needs pdfLaTeX, TikZ, the `standalone` class and Latin Modern fonts. The data renderer uses the pinned Python environment. The reference TeX toolchain is TeX Live 2025, with pdfTeX 1.40.26 and PGF/TikZ 3.1.10.
 
-From the repository root, these commands regenerate all eight PDFs in place.
+From the repository root, these commands regenerate all nine PDFs in place.
 
 ```sh
 python paper/figures/render_geometry.py
 OPENBLAS_NUM_THREADS=1 python paper/figures/data_plots.py
+OPENBLAS_NUM_THREADS=1 python paper/figures/tagged_source.py
 ```
 
 | Renderer | Figures |
 | --- | --- |
 | [Geometric constructions](paper/figures/render_geometry.py) | [One walk, two cuts](paper/figures/walk-portrait.pdf) · [Cylinder and lift](paper/figures/cylinder-lift.pdf) · [Four-bridge decomposition](paper/figures/four-bridges.pdf) |
 | [Finite-system plots](paper/figures/data_plots.py) | [Root quantiles](paper/figures/data-root-quantiles.pdf) · [Escape of the last root](paper/figures/data-twist-escape.pdf) · [Residue accounting](paper/figures/data-residue-accounting.pdf) · [Cylinder renewal](paper/figures/data-cylinder-renewal.pdf) · [Exponent slopes](paper/figures/data-exponent-slopes.pdf) |
+| [Tagged-amplitude map and cylinder rims](paper/figures/tagged_source.py) | [From the whole rim to one midpoint](paper/figures/tagged-source.pdf) |
+
+The map samples the phase of $J(z)/J(0)$ on a 1600-by-800 grid. Its contours, zero markers, real shifts and cylinder diagrams are vector graphics. The seven diamonds show the shifts entering $F_-$, and the local mass comes from the fused pair $(z,w)=(-3\pi/8,0)$. The `tagged-polynomial` command checks the reading shown in the figure.
 
 The cover preview can be regenerated with Poppler 25.03.0.
 
