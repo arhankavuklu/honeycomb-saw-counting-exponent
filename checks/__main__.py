@@ -8,12 +8,12 @@ import os
 for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[variable] = "1"
 
-from . import asymptotics, bethe, determinant, link, spin, walks
+from . import asymptotics, bethe, determinant, link, slopes, spin, walks, width_amplitudes
 
 
 def main():
     commands = {}
-    for suite in (spin, link, bethe, determinant, asymptotics, walks):
+    for suite in (spin, link, bethe, determinant, asymptotics, slopes, walks, width_amplitudes):
         for name, check in suite.CHECKS.items():
             if name in commands:
                 raise RuntimeError(f"Duplicate check name {name}")

@@ -25,16 +25,71 @@ python -m checks --list
 python -m checks all
 ```
 
-The final line of the full suite is `29 checks passed.` Each check can also run in a fresh process with the command shown below. The runner uses one BLAS thread. A failed check raises an assertion and exits with a nonzero status. The reference outputs were captured from the 29 individual commands in the pinned environment. Numerical comparisons use the precision stated beside each check. Printed decimals are rounded.
+The final line of the full suite is `31 checks passed.` Each check can also run in a fresh process with the command shown below. The runner uses one BLAS thread. A failed check raises an assertion and exits with a nonzero status. The reference outputs were captured from the 31 individual commands in the pinned environment. Numerical comparisons use the precision stated beside each check. Printed decimals are rounded.
 
 | Where to start | What it exercises | Checks |
 | --- | --- | ---: |
+| [Exponent slopes and transfer amplitudes](#exponent-slopes-and-transfer-amplitudes) | Walk-count and susceptibility slopes, cylinder mean height and current | 2 |
 | [Walks on the graph](#walks-on-the-graph) | The cover, joining, projection, finite slabs | 8 |
 | [Spin rows and link patterns](#spin-rows-and-link-patterns) | Local matrices, exchange, fusion, basis changes | 6 |
 | [Real roots and scalar residues](#real-roots-and-scalar-residues) | Root equations, numerical integration and determinants | 9 |
 | [Physical projection and renewal](#physical-projection-and-renewal) | Magnetic current, two initial half-edges and return laws | 6 |
 
 In the tables, $a$ and $r$ denote absolute and relative tolerances in componentwise comparisons. “Relative norm” uses the Euclidean norm on vectors and its flattened equivalent on matrices, with a denominator floor of $10^{-13}$. Exact checks compare integer counts, paths or finite-field elements. Here $N$ counts the number of ports around a cylinder and $H$ counts rows of height. Each code block below shows the command at the shell prompt followed by its expected output.
+
+## Exponent slopes and transfer amplitudes
+
+The coefficient check uses the 106 exact counts of rooted honeycomb walks from Jensen's enumeration. The table is included so the checks run offline. The command also enumerates the first 17 counts directly on the graph. [Bundled table and attribution](checks/data/honeycomb_counts.txt) · [Jensen’s paper](https://doi.org/10.1088/1742-6596/42/1/016) · [OEIS A001668](https://oeis.org/A001668)
+
+For the walk count, the observable is $b_n=c_n/\mu^n$, with the exact honeycomb value $\mu=\sqrt{2+\sqrt2}$. The check computes $\log(b_k/b_j)/\log(k/j)$ separately for even and odd lengths. The six secants agree with the reference values to absolute tolerance $10^{-8}$. At the two longest windows they are about 0.006 below the predicted $11/32$.
+
+For susceptibility, let $s=(1-z/x)^{-1}$, where $x=1/\mu$, and take the log slope from $s$ to $2s$. The printed intervals enclose the secant of the **infinite** series. Their width measures the uncertainty from the unenumerated tail. Each nonempty prefix rules out one of the suffix’s three equiprobable first steps, giving $c_{m+n}\le(2/3)c_m c_n$. The finite-check section of the paper derives both tail bounds from this inequality. The code evaluates the polynomials in rational arithmetic, brackets $x$ between rationals $10^{-20}$ apart, and rounds the final endpoints outwards to five decimal places. As a holdout check, the program applies the coefficient bounds from the first 52 steps to all 53 known later coefficients. Assertions also check both displayed endpoints. On $s=6$ to $12$, finite-scale drift from $43/32$ is larger than the entire truncation interval. [Plot of both measurements](paper/figures/data-exponent-slopes.pdf)
+
+```console
+$ python -m checks exponent-slope
+Walk-count target 11/32 = 0.343750
+  n=12..24  slope=0.316432
+  n=13..25  slope=0.315272
+  n=24..48  slope=0.331358
+  n=25..49  slope=0.330616
+  n=48..96  slope=0.337693
+  n=49..97  slope=0.337461
+Susceptibility target 43/32 = 1.343750
+  s= 3.. 6  slope in [1.32070, 1.32071]
+  s= 6..12  slope in [1.31660, 1.31709]
+  s= 9..18  slope in [1.31542, 1.32699]
+  s=12..24  slope in [1.30039, 1.35635]
+```
+
+At each odd width the transfer command measures the mean tilted bridge height $m_N$ and the summed current $A_N$. It forms the magnetic left and right Perron vectors, normalizes the neutral cap’s empty component to one, then evaluates $m_N=N/(v^\mathsf{T}P_Nv)$ and $A_N=|v^\mathsf{T}P_NF\Psi|$. Here $v$ sums the singleton ports. It reports log slopes between $N-4$ and $N$ alongside predictions $1/4$ for the mean and $31/48$ for the current. The predictions are used only for comparison.
+
+At width 5, the sparse transfer and its adjoint agree with a direct tensor contraction on a complex probe to relative tolerance $2\times10^{-12}$. Perron and cap residuals use $2\times10^{-11}$. An independent evaluation of the Bethe roots checks the row eigenvalue and $2\sqrt{2}A_N^2m_N/N=d_N$ to relative tolerance $2\times10^{-10}$. At every displayed width, a separate positive matrix on port connectivities checks both the row eigenvalue and $m_N$ to relative tolerance $2\times10^{-10}$. At widths 3, 5 and 7 the first-return calculation also checks the mean by summing over heights.
+
+```console
+$ python -m checks transfer-amplitudes
+N   rho_N       m_N         A_N
+ 3  0.82973417  1.02838081  2.29650935
+ 5  0.89342465  1.09813819  3.28831331
+ 7  0.92247534  1.16278902  4.13841085
+ 9  0.93909673  1.21983198  4.90210346
+11  0.94985527  1.27049040  5.60553879
+13  0.95738616  1.31603741  6.26360607
+widths  slope(m_N)  slope(A_N)
+ 3-> 7    0.144974    0.695058
+ 5-> 9    0.178801    0.679310
+ 7->11    0.195983    0.671357
+ 9->13    0.206437    0.666508
+```
+
+The default command covers widths 3 through 13. An optional larger run adds width 15 and the 11-to-15 slope. It solves a magnetic sector of dimension 1,704,510 at width 15. The reference run used about 0.46 GiB of resident memory through width 13 and about 3.2 GiB for the wider spin calculation. The following command repeats the rows above and adds these values.
+
+```sh
+python -m checks.width_amplitudes --max-width 15
+```
+
+| Last width | $\rho_N$ | $m_N$ | $A_N$ | Widths | Slope of $m_N$ | Slope of $A_N$ |
+| ---: | ---: | ---: | ---: | :---: | ---: | ---: |
+| 15 | 0.96295170 | 1.35746293 | 6.88578024 | 11–15 | 0.213488 | 0.663227 |
 
 ## Walks on the graph
 
@@ -219,9 +274,9 @@ N=7: return mass=1.00000000  truncated mean=1.16278902  Perron plateau=0.8600012
 
 ## Rebuild the figures and paper
 
-The seven standalone vector figures are included under [paper/figures](paper/figures). The geometry renderer needs pdfLaTeX, TikZ, the `standalone` class and Latin Modern fonts. The data renderer uses the pinned Python environment. The reference TeX toolchain is TeX Live 2025, with pdfTeX 1.40.26 and PGF/TikZ 3.1.10.
+The eight standalone vector figures are included under [paper/figures](paper/figures). The geometry renderer needs pdfLaTeX, TikZ, the `standalone` class and Latin Modern fonts. The data renderer uses the pinned Python environment. The reference TeX toolchain is TeX Live 2025, with pdfTeX 1.40.26 and PGF/TikZ 3.1.10.
 
-From the repository root, these commands regenerate all seven PDFs in place.
+From the repository root, these commands regenerate all eight PDFs in place.
 
 ```sh
 python paper/figures/render_geometry.py
@@ -231,7 +286,7 @@ OPENBLAS_NUM_THREADS=1 python paper/figures/data_plots.py
 | Renderer | Figures |
 | --- | --- |
 | [Geometric constructions](paper/figures/render_geometry.py) | [One walk, two cuts](paper/figures/walk-portrait.pdf) · [Cylinder and lift](paper/figures/cylinder-lift.pdf) · [Four-bridge decomposition](paper/figures/four-bridges.pdf) |
-| [Finite-system plots](paper/figures/data_plots.py) | [Root quantiles](paper/figures/data-root-quantiles.pdf) · [Escape of the last root](paper/figures/data-twist-escape.pdf) · [Residue accounting](paper/figures/data-residue-accounting.pdf) · [Cylinder renewal](paper/figures/data-cylinder-renewal.pdf) |
+| [Finite-system plots](paper/figures/data_plots.py) | [Root quantiles](paper/figures/data-root-quantiles.pdf) · [Escape of the last root](paper/figures/data-twist-escape.pdf) · [Residue accounting](paper/figures/data-residue-accounting.pdf) · [Cylinder renewal](paper/figures/data-cylinder-renewal.pdf) · [Exponent slopes](paper/figures/data-exponent-slopes.pdf) |
 
 The cover preview can be regenerated with Poppler 25.03.0.
 

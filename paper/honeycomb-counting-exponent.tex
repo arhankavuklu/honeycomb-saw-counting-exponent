@@ -3400,6 +3400,87 @@ Figures~\ref{fig:quantile}, \ref{fig:escape}, \ref{fig:residue} and
 its expected output and the numerical criteria for each test. The
 limits in Theorem~\ref{gc:main} require the estimates in the proof.
 
+\paragraph{Renewal height and summed current from the row.}
+At width $N$ we compute a right magnetic eigenvector $r$, an
+adjoint magnetic eigenvector $u$, and the neutral disk cap $\Psi$
+at twist $i$. Normalize the empty component of $\Psi$ to one.
+If $v$ sums the singleton ports, the row covector
+\[
+ L=\frac{v^{\mathsf T}r}{u^* r}\,u^*
+\]
+is $v^{\mathsf T}P_N$. The two measurements are $m_N=N/(Lv)$ and
+$A_N=|LF\Psi|$. The calculation applies one physical row as $N$
+sparse local spin steps and traces over the auxiliary spin. It obtains
+both columns of Table~\ref{tab:widthmeasures} from the eigenvectors.
+A second transfer in the basis of port connectivities independently
+checks $m_N$ at every displayed width. The separately computed Bethe
+residue checks $2\sqrt{2}\,A_N^2m_N/N=d_N$ at each width.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Cylinder quantities from the projected transfer matrix.
+Each secant compares the indicated width $N$ to $N-4$.
+The predicted powers are $1/4=0.250000$ for $m_N$ and
+$31/48\simeq0.645833$ for $A_N$.}
+\label{tab:widthmeasures}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$N$ & $m_N$ & $A_N$ & slope of $m_N$ & slope of $A_N$ \\
+\midrule
+3 & 1.02838081 & 2.29650935 & -- & -- \\
+5 & 1.09813819 & 3.28831331 & -- & -- \\
+7 & 1.16278902 & 4.13841085 & 0.144974 & 0.695058 \\
+9 & 1.21983198 & 4.90210346 & 0.178801 & 0.679310 \\
+11 & 1.27049040 & 5.60553879 & 0.195983 & 0.671357 \\
+13 & 1.31603741 & 6.26360607 & 0.206437 & 0.666508 \\
+15 & 1.35746293 & 6.88578024 & 0.213488 & 0.663227 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Two ways to measure the counting exponent.}
+Jensen's series gives $c_n$ through $n=105$ \cite{jensen,oeiscounts}.
+For a pair of lengths $j<k$ of the same parity, the measured coefficient
+slope is $\log(b_k/b_j)/\log(k/j)$, where $b_n=c_n\mu^{-n}$.
+Figure~\ref{fig:exponentslopes} shows six windows. On lengths
+48--96 and 49--97 the slopes are $0.337693$ and $0.337461$,
+respectively, compared with $11/32=0.343750$.
+
+For a second reading of the same data, put $s=(1-z/x)^{-1}$ and
+write $\mathcal X(s)=\sum_{n\ge0} c_n[x(1-1/s)]^n$. We measure
+$\log[\mathcal X(2s)/\mathcal X(s)]/\log 2$. The finite series
+allows upper and lower bounds for this secant of the infinite series.
+For $m,n\ge1$, after fixing a prefix of length $m$, one direction
+of the suffix would immediately backtrack. The three choices of its
+first edge occur equally often by rotation, so
+$c_{m+n}\le (2/3)c_m c_n$. Iterating at multiples of $n$ and using
+the connective constant gives $c_n\ge(3/2)\mu^n$ for $n\ge1$.
+
+Set $M=105$, $q=1-1/s$, $z=xq$, $S=\sum_{j=1}^M c_jz^j$, and
+$Q=(2/3)c_Mz^M$. At each fugacity used here $Q<1$. Then
+\[
+ 1+S+\frac{3q^{M+1}}{2(1-q)}
+ \ \le\ \mathcal X(s)\ \le\ 1+\frac{S}{1-Q}.
+\]
+The lower tail bound sums $(3/2)q^n$ for $n>M$. For the upper bound,
+write each positive length as $j+kM$, $1\le j\le M$.
+The contribution at this length is at most $c_jz^j Q^k$.
+Opposite endpoints of the resulting upper and lower bounds at $s$
+and $2s$ enclose the full susceptibility secant. From $s=6$ to $12$
+the interval is $[1.31660,1.31709]$, below $43/32=1.34375$.
+From $s=12$ to $24$ it widens to $[1.30039,1.35635]$.
+These intervals bound the effect of missing coefficients on a
+finite-scale measurement. Local secants can fluctuate even for a
+sequence with a well-defined logarithmic exponent.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/data-exponent-slopes.pdf}
+\caption{The even and odd length windows give the six coefficient
+slopes at left. At right each capped segment encloses a slope of the
+full susceptibility between $s$ and $2s$. The shortest segments
+appear as a single cap at this resolution. Dashed lines give the two
+predicted powers.}\label{fig:exponentslopes}
+\end{figure}
+
 \FloatBarrier
 \section{Closing remarks}\label{gc:remarks}
 The same exponent describes a finite-length experiment. Take two
@@ -3467,6 +3548,11 @@ Exponents for the excluded volume problem as derived by the Wilson method.
 Honeycomb lattice polygons and walks as a test of series analysis techniques.
 \emph{J. Phys. Conf. Ser.} \textbf{42} (2006), 163--178.
 \href{https://doi.org/10.1088/1742-6596/42/1/016}{DOI}.
+
+\bibitem{oeiscounts} OEIS Foundation Inc. and contributors.
+\emph{Number of self-avoiding walks on a hexagonal lattice}, A001668.
+Table for $0\le n\le105$ compiled by H. Pfoertner from I. Jensen's enumeration.
+\href{https://oeis.org/A001668/b001668.txt}{Coefficient table}.
 
 \bibitem{lsw} G.~F. Lawler, O. Schramm and W. Werner.
 On the scaling limit of planar self-avoiding walk.

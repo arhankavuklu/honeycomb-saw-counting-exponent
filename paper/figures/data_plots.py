@@ -26,6 +26,7 @@ from checks.asymptotics import (WIDTHS, density, enumerated_returns, quantile_er
                                 real_roots_and_log_residue, renewal_profile, residue_parts)
 
 from checks.bethe import twist_profile
+from checks.slopes import coefficient_slopes, load_counts, susceptibility_slopes
 
 INK = "#203B46"
 SLATE = "#506873"
@@ -192,6 +193,44 @@ def plot_renewal():
     save(fig, "data-cylinder-renewal.pdf")
 
 
+def plot_exponent_slopes():
+    counts = load_counts()
+    fig, (coeff, chi) = pair_of_axes(0.40)
+    title(coeff, "Count at a prescribed length")
+    title(chi, "Susceptibility near criticality")
+    for ax, target, label in ((coeff, 11/32, "11/32"), (chi, 43/32, "43/32")):
+        ax.axhline(target, lw=0.9, ls=(0, (3, 2)), color=SLATE)
+        ax.annotate(label, (0.03, target), xycoords=("axes fraction", "data"),
+                    xytext=(0, 3), textcoords="offset points", fontsize=7.2, color=SLATE)
+
+    windows = list(coefficient_slopes(counts))
+    even, odd = windows[::2], windows[1::2]
+    pairs = np.arange(len(even))
+    for rows, shift, marker, color, label in ((even, -0.10, "o", TEAL, "Even"),
+                                              (odd, 0.10, "s", COPPER, "Odd")):
+        coeff.scatter(pairs + shift, [float(value) for _, _, value in rows],
+                      marker=marker, s=20, color=color, label=label, zorder=3)
+    labels = [f"{a}–{b}\n{c}–{d}" for (a, b, _), (c, d, _) in zip(even, odd)]
+    coeff.set_xticks(pairs, labels)
+    coeff.set(xlim=(-0.5, len(pairs)-0.5), ylim=(0.309, 0.350),
+              xlabel="Length windows (even / odd)", ylabel="Coefficient slope")
+    coeff.set_yticks([0.31, 0.32, 0.33, 0.34])
+    legend(coeff, loc="lower right", ncol=2, columnspacing=0.6)
+
+    intervals = list(susceptibility_slopes(counts))
+    scale = np.array([s for s, _, _ in intervals], dtype=float)
+    lower = np.array([float(lo) for _, lo, _ in intervals])
+    upper = np.array([float(hi) for _, _, hi in intervals])
+    chi.vlines(scale, lower, upper, color=TEAL, lw=2.0, zorder=3)
+    for end in (lower, upper):
+        chi.plot(scale, end, ls="none", marker="_", ms=8.0, mew=1.4, color=TEAL)
+    chi.set_xticks(scale)
+    chi.set(xlim=(scale.min()-1.2, scale.max()+1.2), xlabel=r"Starting scale $s=(1-\mu z)^{-1}$",
+            ylabel="Susceptibility slope")
+    chi.margins(y=0.16)
+    save(fig, "data-exponent-slopes.pdf")
+
+
 def main():
     with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 7.6,
                          "axes.labelsize": 8.0, "axes.labelcolor": INK,
@@ -202,6 +241,7 @@ def main():
         plot_escape()
         plot_residue()
         plot_renewal()
+        plot_exponent_slopes()
 
 
 if __name__ == "__main__":
