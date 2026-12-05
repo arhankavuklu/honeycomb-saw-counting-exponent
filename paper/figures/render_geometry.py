@@ -136,8 +136,10 @@ def cover_panel(parts, left, right, panel, short_extent):
     xs, ys = zip(*physical)
     # Rotation sends height y to the right and the transverse coordinate x down.
     width, height = max(ys) - min(ys), max(xs) - min(xs)
-    floor, ceiling = .79, 4.04
-    scale = min((right - left - .58) / width, (ceiling - floor - .14) / height)
+    floor, ceiling = .70, 5.33
+    side_padding = .16 if panel == "b" else .29
+    scale = min((right - left - 2 * side_padding) / width,
+                (ceiling - floor - .08) / height)
     center_x, center_y = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
 
     def position(point):
@@ -167,13 +169,22 @@ def cover_panel(parts, left, right, panel, short_extent):
     for cut_x, _ in (lo, hi):
         lines.append(stroke("slate!73,line width=.48pt,dash pattern=on 1.6pt off 1.6pt",
                             [(cut_x, floor - .10), (cut_x, ceiling + .08)]))
+    if panel == "b":
+        # The short walk's footprint is measured in this panel's edge units.
+        # Anchor its upper-right corner at the true start and draw the dot last.
+        sw, sh = (extent * scale for extent in short_extent)
+        sx, sy = projected[0]
+        lines.append(f"\\filldraw[fill=black!15,draw=black!50,line width=.4pt] "
+                     f"{pt((sx-sw, sy-sh))} rectangle {pt((sx, sy))};")
+        lines.append(label((sx-sw-.10, sy-sh/2), "235 edges",
+                           r"anchor=east,text=black!68,font=\sffamily\fontsize{7}{8}\selectfont"))
     strokes = [(projected[:len(lower)] + [lo], "copper"),
                ([lo] + projected[len(lower):top] + [hi], "petrol"),
                ([hi] + projected[top:], "copper")]
     for points, color in strokes:
         if panel == "a":
             lines.append(stroke("white,line width=2.25pt", points))
-        weight = "1.17pt" if panel == "a" else ".60pt"
+        weight = "1.17pt" if panel == "a" else ".90pt"
         # Keep each PDF path small enough for pdfTeX. Consecutive paths share
         # their endpoint and round caps; every one of the 6,000 edges is drawn.
         for start in range(0, len(points) - 1, 160):
@@ -181,20 +192,15 @@ def cover_panel(parts, left, right, panel, short_extent):
     for cut in (lo, hi):
         lines.append(circle("ink,fill=white,line width=.65pt", cut, .047))
     lines.append(circle("ink,fill=ink,line width=.65pt", projected[0], .060))
-    lines.append(circle("ink,fill=white,line width=.80pt", projected[-1], .062))
+    if panel == "b":
+        # Separate the open ring from the tight turn just before the last step.
+        lines.append(f"\\fill[white] {pt(projected[-1])} circle[radius=.092cm];")
+    finish_radius = .062 if panel == "a" else .052
+    lines.append(circle("ink,fill=white,line width=.80pt", projected[-1], finish_radius))
     lines.append(r"\end{scope}")
 
     title = r"(a)\enspace 235 edges" if panel == "a" else r"(b)\enspace 6,000 edges"
-    lines.append(label((left + .08, 4.51), title, r"anchor=west,font=\sffamily\bfseries\small"))
-    if panel == "b":
-        # Draw the actual bounding box of the example, in this panel's units.
-        sw, sh = (extent * scale for extent in short_extent)
-        # The sampled trace leaves this lower-left part of the panel open.
-        box_left, box_y = left + .24, 1.38
-        lines.append(f"\\filldraw[fill=black!12,draw=black!49,line width=.4pt] "
-                     f"{pt((box_left, box_y-sh/2))} rectangle {pt((box_left+sw,box_y+sh/2))};")
-        lines.append(label((box_left + sw + .10, box_y), "235-edge footprint",
-                           r"anchor=west,text=black!65,font=\sffamily\fontsize{7}{8}\selectfont"))
+    lines.append(label((left + .08, 5.60), title, r"anchor=west,font=\sffamily\bfseries\small"))
 
     x_min, x_max = min(x for x, y in projected), max(x for x, y in projected)
     for a, b, title, color in [(x_min, lo[0], "Lower end", "copper"),
@@ -217,9 +223,9 @@ def cover():
     assert len(long_walk) == 6001
     verify_walk(long_walk)
     sample = split_at_extreme_cuts(long_walk)
-    lines = [box(16.16, 4.77)]
-    lines.extend(cover_panel(example, 0., 7.60, "a", short_extent))
-    lines.extend(cover_panel(sample, 7.99, 16.16, "b", short_extent))
+    lines = [box(16.16, 5.81)]
+    lines.extend(cover_panel(example, 0., 6.95, "a", short_extent))
+    lines.extend(cover_panel(sample, 7.27, 16.16, "b", short_extent))
     print(f"walk-portrait: 235 and 6000 edges; "
           f"piece sizes {tuple(map(len, example))} and {tuple(map(len, sample))}")
     return lines

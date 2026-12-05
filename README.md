@@ -2,9 +2,9 @@
 
 [Read the paper (PDF)](paper/honeycomb-counting-exponent.pdf) · [Proof roadmap (PDF)](paper/figures/proof-roadmap.pdf) · [LaTeX source](paper/honeycomb-counting-exponent.tex) · [Rebuild the figures and paper](#rebuild-the-figures-and-paper)
 
-![Two honeycomb walks run from left to right. Dashed cuts separate rust ends from a teal bridge. A grey rectangle beside the longer walk shows the footprint of the shorter walk at the same scale.](paper/figures/walk-portrait.png)
+![Two honeycomb walks run from left to right. Dashed cuts separate rust ends from a teal bridge. A grey rectangle touches the filled start dot of the longer walk and shows the footprint of the shorter walk at the same scale.](paper/figures/walk-portrait.png)
 
-The opening figure puts a 235-edge example walk beside a 6,000-step pivot sample chosen so that both ends and the strict bridge are visible. In each panel the dashed lines mark the lowest and highest rows crossed exactly once. The grey rectangle in panel (b) measures the actual footprint of the walk in panel (a), 33.5 by $6\sqrt{3}$ edge lengths. Both cuts can be recovered from the uncolored sequence of steps. [Figure 1 (PDF)](paper/figures/walk-portrait.pdf)
+The opening figure puts a 235-edge example walk beside a 6,000-step pivot sample chosen so that both ends and the strict bridge are visible. In each panel the dashed lines mark the lowest and highest rows crossed exactly once. At the filled start dot in panel (b), the grey rectangle gives the footprint of the walk in panel (a), 33.5 by $6\sqrt{3}$ edge lengths. Both cuts can be recovered from the uncolored sequence of steps. [Figure 1 (PDF)](paper/figures/walk-portrait.pdf)
 
 ```sh
 python -m checks portrait-walk
