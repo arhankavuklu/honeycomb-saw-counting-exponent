@@ -105,7 +105,7 @@ def plot_escape():
     roots_ax.fill_between(power, roots[:, 0], roots[:, -2], color=PALE, lw=0)
     roots_ax.plot(power, roots[:, :-1], color=TEAL, lw=0.65)
     roots_ax.plot(power, roots[:, -1], color=COPPER, lw=1.35, marker="o", ms=2.8, markevery=2)
-    roots_ax.scatter(np.full(len(magnetic), power[-1]+0.55), magnetic, marker="|", s=14,
+    roots_ax.scatter(np.full(len(magnetic), power[-1]+0.55), magnetic, marker="_", s=12,
                      color=INK, lw=0.85, zorder=3)
     roots_ax.annotate(r"largest root $Y$", (12.0, roots[9, -1]), xytext=(-16, 12),
                       textcoords="offset points", fontsize=7.5, color=COPPER)
