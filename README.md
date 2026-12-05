@@ -2,12 +2,13 @@
 
 [Read the paper (PDF)](paper/honeycomb-counting-exponent.pdf) · [Proof roadmap (PDF)](paper/figures/proof-roadmap.pdf) · [LaTeX source](paper/honeycomb-counting-exponent.tex) · [Rebuild the figures and paper](#rebuild-the-figures-and-paper)
 
-![A single honeycomb walk changes color at two cuts, revealing a lower end, a bridge and an upper end.](paper/figures/walk-portrait.png)
+![Two honeycomb walks run from left to right. Dashed cuts separate rust ends from a teal bridge. A grey rectangle beside the longer walk shows the footprint of the shorter walk at the same scale.](paper/figures/walk-portrait.png)
 
-The cover shows a 235-edge self-avoiding walk. Its two outermost singly crossed cuts identify the three pieces even after the colors are erased. The command below checks this directly.
+The opening figure puts a 235-edge example walk beside a 6,000-step pivot sample chosen so that both ends and the strict bridge are visible. In each panel the dashed lines mark the lowest and highest rows crossed exactly once. The grey rectangle in panel (b) measures the actual footprint of the walk in panel (a), 33.5 by $6\sqrt{3}$ edge lengths. Both cuts can be recovered from the uncolored sequence of steps. [Figure 1 (PDF)](paper/figures/walk-portrait.pdf)
 
 ```sh
 python -m checks portrait-walk
+python -m checks pivot-portrait
 ```
 
 For walks starting at one vertex of the regular honeycomb lattice, the anonymous manuscript derives $c_n=\mu^n n^{11/32+o(1)}$ at every length, with $\mu=\sqrt{2+\sqrt2}$. Summing over length gives susceptibility exponent $43/32$. The derivation uses transfer, polygon, full-box and renewal results from four September 2026 preprints. The manuscript’s appendix records the imported results, their hypotheses and exact source locations. The four preprints are pinned to [this source revision](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints). This repository supplies finite graph counts, independent evaluations of the formulas and the source of the illustrations.
@@ -25,12 +26,12 @@ python -m checks --list
 python -m checks all
 ```
 
-The final line of the full suite is `32 checks passed.` Each check can also run in a fresh process with the command shown below. The runner uses one BLAS thread. A failed check raises an assertion and exits with a nonzero status. The reference outputs were captured from the 32 individual commands in the pinned environment. Numerical comparisons use the precision stated beside each check. Printed decimals are rounded.
+The final line of the full suite is `33 checks passed.` Each check can also run in a fresh process with the command shown below. The runner uses one BLAS thread. A failed check raises an assertion and exits with a nonzero status. Numerical comparisons use the precision stated beside each check. Printed decimals are rounded.
 
 | Where to start | What it exercises | Checks |
 | --- | --- | ---: |
 | [Exponent slopes and transfer amplitudes](#exponent-slopes-and-transfer-amplitudes) | Walk-count and susceptibility slopes, cylinder mean height and current | 2 |
-| [Walks on the graph](#walks-on-the-graph) | The cover, joining, projection, finite slabs | 8 |
+| [Walks on the graph](#walks-on-the-graph) | Both opening walks, joining, projection, finite slabs | 9 |
 | [Spin rows and link patterns](#spin-rows-and-link-patterns) | Local matrices, exchange, fusion, basis changes | 6 |
 | [Real roots and scalar residues](#real-roots-and-scalar-residues) | Root equations, numerical integration and determinants | 9 |
 | [Physical projection and renewal](#physical-projection-and-renewal) | Magnetic current, tagged polynomial, two initial half-edges and return laws | 7 |
@@ -95,7 +96,8 @@ python -m checks.width_amplitudes --max-width 15
 
 | Check | Assertion | Precision |
 | --- | --- | --- |
-| `portrait-walk` | Recover the cover walk’s two ends and bridge from its extreme singly crossed cuts. Check every edge and distinct vertex in integer coordinates. | Exact |
+| `portrait-walk` | Recover the two ends and bridge of the 235-edge example from its extreme singly crossed cuts. Check every edge and distinct vertex in integer coordinates. | Exact |
+| `pivot-portrait` | Recover the cuts of the 6,000-step sample, check self-avoidance and honeycomb adjacency, and verify that each piece stays in its slab. | Exact |
 | `split-counts` | Count disjoint ordered pairs of arms of lengths $i,j$ and compare with direct enumeration of walks of length $i+j$. | Exact |
 | `polygon-arms` | Count pairs of arms forming a polygon and compare with independent counts of oriented rooted polygons, including the multiplicity of the second marked vertex. | Exact |
 | `end-sewing` | Compare a convolution of two ends and a bridge with direct counts of walks having the required extreme crossings. | Exact |
@@ -109,6 +111,9 @@ python -m checks.width_amplitudes --max-width 15
 ```console
 $ python -m checks portrait-walk
 portrait-walk: 235 edges; singleton cuts [0, 1, 10]; recovered vertices 63 + 94 + 79
+
+$ python -m checks pivot-portrait
+pivot-portrait: 6000 edges; 6001 distinct vertices; 97 singleton cuts (outermost 21 and 239); recovered vertices 2018 + 1980 + 2003
 
 $ python -m checks split-counts
 split-counts: 12 exact splits; c_8=336, c_16=56268
@@ -281,6 +286,13 @@ N=7: return mass=1.00000000  truncated mean=1.16278902  Perron plateau=0.8600012
 
 The ten standalone figures are included under [paper/figures](paper/figures). The geometry renderer needs pdfLaTeX, TikZ, the `standalone` class and Latin Modern fonts. The data renderer uses the pinned Python environment. The reference TeX toolchain is TeX Live 2025, with pdfTeX 1.40.26 and PGF/TikZ 3.1.10.
 
+Panel (b) of Figure 1 uses seed `739281`. Starting from a honeycomb zigzag, the sampler makes 104,500 pivot proposals and accepts 17,247. We chose this sample and its orientation for the visibility of all three pieces. The renderer reads the saved step sequence. To regenerate that sequence from the seed, run the command below from the repository root. [Sampler](checks/sample_portrait.py) · [6,000-step sequence](checks/data/pivot-6000.txt)
+
+```console
+$ python -m checks.sample_portrait
+Figure 1(b): 6000 edges, seed 739281, 17247/104500 proposals accepted
+```
+
 From the repository root, these commands regenerate the walk illustrations and numerical plots.
 
 ```sh
@@ -292,7 +304,7 @@ OPENBLAS_NUM_THREADS=1 python paper/figures/tagged_source.py
 | Renderer | Figures |
 | --- | --- |
 | [Proof roadmap artwork](paper/figures/proof-roadmap.tikz) | [From the cylinder current to the counting exponent](paper/figures/proof-roadmap.pdf) |
-| [Geometric constructions](paper/figures/render_geometry.py) | [One walk, two cuts](paper/figures/walk-portrait.pdf) · [Cylinder and lift](paper/figures/cylinder-lift.pdf) · [Four-bridge decomposition](paper/figures/four-bridges.pdf) |
+| [Geometric constructions](paper/figures/render_geometry.py) | [The same two cuts at two scales](paper/figures/walk-portrait.pdf) · [Cylinder and lift](paper/figures/cylinder-lift.pdf) · [Four-bridge decomposition](paper/figures/four-bridges.pdf) |
 | [Finite-system plots](paper/figures/data_plots.py) | [Root quantiles](paper/figures/data-root-quantiles.pdf) · [Escape of the last root](paper/figures/data-twist-escape.pdf) · [Residue accounting](paper/figures/data-residue-accounting.pdf) · [Cylinder renewal](paper/figures/data-cylinder-renewal.pdf) · [Exponent slopes](paper/figures/data-exponent-slopes.pdf) |
 | [Tagged-amplitude map and cylinder rims](paper/figures/tagged_source.py) | [From the whole rim to one midpoint](paper/figures/tagged-source.pdf) |
 

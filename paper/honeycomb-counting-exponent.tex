@@ -73,11 +73,14 @@ supplies the upper bound at the same length.
 \end{abstract}
 \begin{center}
  \includegraphics[width=\linewidth]{figures/walk-portrait.pdf}
- \captionsetup{hypcap=false}\captionof{figure}{\textbf{One walk, two cuts.} This 235-edge honeycomb walk visits no vertex twice.
- Its two outermost singly crossed cuts mark a lower end of 63 vertices, a strict
- bridge of 94 and an upper end of 79. The drawing is rotated so the
- bridge runs from left to right. Section~\ref{ct:fixed} recovers these pieces from the joined walk to obtain
- the lower bound at a prescribed length.}
+ \captionsetup{hypcap=false}\captionof{figure}{\textbf{The same two cuts at two scales.}
+ \textbf{(a)} The dashed lines mark the lowest and highest rows crossed exactly
+ once. They split an example walk of 235 edges into pieces of 63, 94 and 79 vertices.
+ \textbf{(b)} The same cuts split one 6,000-step pivot sample, chosen so all
+ three pieces are visible. The grey box shows the width and height of the walk
+ in (a) at this scale. Filled and open circles mark the start and finish.
+ In Section~\ref{ct:fixed}, $25/64$ governs the critical mass of no-renewal
+ ends and $11/32$ governs the normalized count $c_n/\mu^n$ of complete walks.}
  \label{fig:portrait}
 \end{center}
 
@@ -3441,8 +3444,12 @@ Direct enumeration on twelve finite slabs gives 24 scalar masses
 that can be compared individually with the spin row, one for each
 initial half-edge. As an integer test of sewing,
 \texttt{end-sewing} finds 10,864 sewable translation classes at
-15 vertices. Another test removes the colors from the 235-edge
-opening portrait and reconstructs its three pieces from the cuts.
+15 vertices. For both walks in Figure~\ref{fig:portrait}, the repository
+checks every edge and recovers the three pieces from the uncolored paths.
+Panel~(b) uses the pivot algorithm~\cite{madrassokal}. A proposal applies
+a honeycomb symmetry about a chosen vertex to the remaining part of the
+walk and is accepted if the transformed walk is self-avoiding. The repository
+gives the seed, the number of proposals and the complete step sequence.
 Figures~\ref{fig:quantile}, \ref{fig:escape}, \ref{fig:residue} and
 \ref{fig:renewal} show four further comparisons. The repository README gives a command,
 its expected output and the numerical criteria for each test. The
@@ -3638,4 +3645,9 @@ Second edition, Springer, New York, 1978.
 
 \bibitem{forster} O. Forster. \emph{Lectures on Riemann Surfaces}.
 Graduate Texts in Mathematics~81, Springer, New York, 1981.
+
+\bibitem{madrassokal} N. Madras and A.~D. Sokal.
+The pivot algorithm: a highly efficient Monte Carlo method for the self-avoiding walk.
+\emph{J. Stat. Phys.} \textbf{50} (1988), 109--186.
+\href{https://doi.org/10.1007/BF01022990}{DOI}.
 \end{thebibliography}\end{document}

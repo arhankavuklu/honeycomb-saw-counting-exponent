@@ -8,7 +8,9 @@ columns. On a cylinder we identify columns modulo its width.
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Iterator
 from functools import cache
+from hashlib import sha256
 from math import fsum, sqrt
+from pathlib import Path as FilePath
 
 Vertex = tuple[int, int, int]
 Path = tuple[Vertex, ...]
@@ -289,13 +291,9 @@ def cap_lifts():
           f"{rejected} colliding projections excluded")
 
 
-def portrait_walk():
-    """Erase the first-page colors and independently recover the three pieces."""
-    from paper.figures.render_geometry import cover_walk
-
-    lower, bridge, upper = cover_walk()
-    walk = tuple(lower + bridge + upper)
-    require_equal("distinct vertices in the portrait", len(set(walk)), len(walk))
+def portrait_pieces(walk: Path):
+    """Recover the three slabs from the uncolored walk in traversal order."""
+    require_equal("distinct portrait vertices", len(set(walk)), len(walk))
     # In these integer coordinates an edge has squared length 4 under
     # the quadratic form 3 dX^2 + dY^2. This bypasses the renderer's
     # neighbor table.
@@ -307,14 +305,58 @@ def portrait_walk():
         if a[1] != b[1]:
             crossings[max(a[1], b[1])].append(offset)
     seams = sorted(cut for cut, offsets in crossings.items() if len(offsets) == 1)
-    left = crossings[seams[0]][0]
-    right = crossings[seams[-1]][0]
-    recovered = walk[:left], walk[left:right], walk[right:]
+    if len(seams) < 2:
+        raise AssertionError("expected two distinct extreme singleton cuts")
+    low, high = seams[0], seams[-1]
+    left, right = crossings[low][0], crossings[high][0]
+    if left >= right:
+        raise AssertionError("the walk must cross the lower cut first")
+    lower, bridge, upper = walk[:left], walk[left:right], walk[right:]
+    if not (max(v[1] for v in lower) < low
+            and all(low <= v[1] < high for v in bridge)
+            and min(v[1] for v in upper) >= high):
+        raise AssertionError("the pieces must occupy three disjoint ordered slabs")
+    require_equal("upward bridge ports", (bridge[0][1:], bridge[-1][1:]),
+                  ((low, 0), (high - 1, 1)))
+    return seams, (lower, bridge, upper)
+
+
+def portrait_walk():
+    """Erase the lattice-scale panel's colors and recover its original pieces."""
+    from paper.figures.render_geometry import cover_walk
+
+    lower, bridge, upper = cover_walk()
+    walk = tuple(lower + bridge + upper)
+    seams, recovered = portrait_pieces(walk)
     require_equal("recover the three marked pieces",
                   recovered, (tuple(lower), tuple(bridge), tuple(upper)))
+    # Pin the original 235-edge example, including its absolute orientation.
+    vertices = "\n".join(f"{i} {j} {color}" for i, j, color in walk)
+    require_equal("original example walk", sha256(vertices.encode("ascii")).hexdigest(),
+                  "79f58581996d608230534617c626674f415c3a07400d8c86628e02ce838c73d8")
     lengths = " + ".join(str(len(piece)) for piece in recovered)
     print(f"portrait-walk: {len(walk) - 1} edges; singleton cuts {seams}; "
           f"recovered vertices {lengths}")
+
+
+def pivot_portrait():
+    """Recover the sampled panel's bridge directly from its saved lattice word."""
+    data = FilePath(__file__).with_name("data") / "pivot-6000.txt"
+    moves = "".join(data.read_text(encoding="ascii").split())
+    require_equal("sample length in edges", len(moves), 6000)
+    if set(moves) - set("012"):
+        raise AssertionError("expected honeycomb neighbor indices 0, 1, 2")
+    vertices = [ROOT]
+    for move in moves:
+        vertices.append(neighbors(vertices[-1])[int(move)])
+    seams, pieces = portrait_pieces(tuple(vertices))
+    lengths = tuple(map(len, pieces))
+    require_equal("singleton count and extreme rows", (len(seams), seams[0], seams[-1]),
+                  (97, 21, 239))
+    require_equal("sample vertices in the three slabs", lengths, (2018, 1980, 2003))
+    print(f"pivot-portrait: {len(moves)} edges; {len(vertices)} distinct vertices; "
+          f"{len(seams)} singleton cuts (outermost {seams[0]} and {seams[-1]}); "
+          f"recovered vertices {' + '.join(map(str, lengths))}")
 
 
 def slab_sources():
@@ -349,6 +391,7 @@ def slab_sources():
 CHECKS = {
     "split-counts": split_counts,
     "portrait-walk": portrait_walk,
+    "pivot-portrait": pivot_portrait,
     "polygon-arms": polygon_arms,
     "bridge-renewal": bridge_renewal,
     "cap-renewal": cap_renewal,

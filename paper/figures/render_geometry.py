@@ -2,7 +2,7 @@
 
 Run from any directory. Coordinates specify the walks exactly; each
 construction checks edge adjacency, self-avoidance and its cut conditions.
-PDFs are written next to this file. No stochastic sampling is used.
+PDFs are written next to this file. The portrait reads the archived pivot sample.
 Reference renderer: pdfTeX 1.40.26 and PGF/TikZ 3.1.10 (TeX Live 2025).
 """
 from collections import Counter
@@ -116,58 +116,112 @@ def cover_walk():
     return lower, bridge, upper
 
 
-def cover():
-    lower, bridge, upper = cover_walk()
-    walk = lower+bridge+upper
-    coords = [plane(v) for v in walk]
-    xs = [y for _, y in coords]
-    # Drawing is rotated a quarter turn. Actual row cuts appear vertical.
-    scale = min(15.43/(max(xs)-min(xs)), 3.45/(2*5.2))
-    # Show the finite honeycomb patch at a uniform physical scale.
-    center = (min(xs)+max(xs))/2
-    height = 4.35
-    def position(p):
-        x, y = p
-        return 8.08+(y-center)*scale, 2.48-x*scale
-    def placed(v):
-        return position(plane(v))
-    lines = [box(16.16, height), r"\begin{scope}",
-             f"\\clip (0,.59) rectangle (16.16,{height});"]
-    # Feather the lattice by its distance to the displayed walk.
-    for j in range(-14, 27):
-        for i in range(-19, 13):
-            a = i, j, 0
-            for b in neighbors(a):
-                ma = midpoint(plane(a), plane(b))
-                distance = min(hypot(ma[0]-x, ma[1]-y) for x, y in coords)
-                if distance < 4.1:
-                    opacity = .83*exp(-.22*distance**2)
-                    lines.append(stroke(f"graph,opacity={opacity:.3f},line width=.28pt",
-                                        [placed(a), placed(b)]))
-    p_lo = midpoint(placed(lower[-1]), placed(bridge[0]))
-    p_hi = midpoint(placed(bridge[-1]), placed(upper[0]))
-    for x, _ in (p_lo, p_hi):
-        lines.append(stroke("slate!75,line width=.56pt,dash pattern=on 1.9pt off 1.9pt",
-                            [(x,.60), (x,4.32)]))
-    pieces = [([placed(v) for v in lower]+[p_lo], "copper"),
-              ([p_lo]+[placed(v) for v in bridge]+[p_hi], "petrol"),
-              ([p_hi]+[placed(v) for v in upper], "copper")]
-    for xy, color in pieces:
-        lines.append(stroke("white,line width=3.8pt", xy))
-        lines.append(stroke(f"{color},line width=1.78pt", xy))
-    for p in (p_lo, p_hi):
-        lines.append(circle("ink,fill=white,line width=.8pt", p, .069))
-    lines.append(circle("ink,fill=ink,line width=.6pt", placed(lower[0]), .073))
-    lines.append(circle("ink,fill=white,line width=1pt", placed(upper[-1]), .077))
+def split_at_extreme_cuts(walk):
+    singleton_rows = sorted(row for row, count in crosses(walk).items() if count == 1)
+    assert len(singleton_rows) >= 2
+    low, high = singleton_rows[0], singleton_rows[-1]
+    offsets = {max(a[1], b[1]): i
+               for i, (a, b) in enumerate(zip(walk, walk[1:]), 1)
+               if a[1] != b[1] and max(a[1], b[1]) in (low, high)}
+    left, right = offsets[low], offsets[high]
+    assert left < right and walk[0][1] < low <= high <= walk[-1][1]
+    return walk[:left], walk[left:right], walk[right:]
+
+
+def cover_panel(parts, left, right, panel, short_extent):
+    """Draw one panel with a uniform quarter-turn and one physical edge scale."""
+    lower, bridge, upper = parts
+    vertices = lower + bridge + upper
+    physical = list(map(plane, vertices))
+    xs, ys = zip(*physical)
+    # Rotation sends height y to the right and the transverse coordinate x down.
+    width, height = max(ys) - min(ys), max(xs) - min(xs)
+    floor, ceiling = .79, 4.04
+    scale = min((right - left - .58) / width, (ceiling - floor - .14) / height)
+    center_x, center_y = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+
+    def position(point):
+        x, y = point
+        return ((left + right) / 2 + (y - center_y) * scale,
+                (floor + ceiling) / 2 - (x - center_x) * scale)
+
+    projected = list(map(position, physical))
+    top = len(lower) + len(bridge)
+    lo = midpoint(projected[len(lower)-1], projected[len(lower)])
+    hi = midpoint(projected[top-1], projected[top])
+    lines = [r"\begin{scope}",
+             f"\\clip {pt((left, floor - .13))} rectangle {pt((right, ceiling + .13))};"]
+    if panel == "a":
+        # Preserve the hexagon patch and distance fade of the 235-edge drawing.
+        for j in range(-14, 27):
+            for i in range(-19, 13):
+                source = i, j, 0
+                for target in neighbors(source):
+                    a, b = plane(source), plane(target)
+                    x, y = midpoint(a, b)
+                    distance = min(hypot(x-u, y-v) for u, v in physical)
+                    if distance < 4.1:
+                        opacity = .83 * exp(-.22 * distance**2)
+                        lines.append(stroke(f"black!36,opacity={opacity:.3f},line width=.23pt",
+                                            [position(a), position(b)]))
+    for cut_x, _ in (lo, hi):
+        lines.append(stroke("slate!73,line width=.48pt,dash pattern=on 1.6pt off 1.6pt",
+                            [(cut_x, floor - .10), (cut_x, ceiling + .08)]))
+    strokes = [(projected[:len(lower)] + [lo], "copper"),
+               ([lo] + projected[len(lower):top] + [hi], "petrol"),
+               ([hi] + projected[top:], "copper")]
+    for points, color in strokes:
+        if panel == "a":
+            lines.append(stroke("white,line width=2.25pt", points))
+        weight = "1.17pt" if panel == "a" else ".60pt"
+        # Keep each PDF path small enough for pdfTeX. Consecutive paths share
+        # their endpoint and round caps; every one of the 6,000 edges is drawn.
+        for start in range(0, len(points) - 1, 160):
+            lines.append(stroke(f"{color},line width={weight}", points[start:start+161]))
+    for cut in (lo, hi):
+        lines.append(circle("ink,fill=white,line width=.65pt", cut, .047))
+    lines.append(circle("ink,fill=ink,line width=.65pt", projected[0], .060))
+    lines.append(circle("ink,fill=white,line width=.80pt", projected[-1], .062))
     lines.append(r"\end{scope}")
-    extents = [(position((0,min(xs)))[0], p_lo[0], "Lower end", "copper"),
-               (p_lo[0], p_hi[0], "Strict bridge", "petrol"),
-               (p_hi[0], position((0,max(xs)))[0], "Upper end", "copper")]
-    for a, b, name, color in extents:
-        lines.append(stroke(f"{color}!65,line width=.38pt",[(a+.12,.48),(b-.12,.48)]))
-        lines.append(label(((a+b)/2,.15),name,f"text={color}"))
-    print(f"walk-portrait: {len(walk)-1} edges; "
-          f"{len(lower)}, {len(bridge)}, {len(upper)} vertices in the three pieces")
+
+    title = r"(a)\enspace 235 edges" if panel == "a" else r"(b)\enspace 6,000 edges"
+    lines.append(label((left + .08, 4.51), title, r"anchor=west,font=\sffamily\bfseries\small"))
+    if panel == "b":
+        # Draw the actual bounding box of the example, in this panel's units.
+        sw, sh = (extent * scale for extent in short_extent)
+        # The sampled trace leaves this lower-left part of the panel open.
+        box_left, box_y = left + .24, 1.38
+        lines.append(f"\\filldraw[fill=black!12,draw=black!49,line width=.4pt] "
+                     f"{pt((box_left, box_y-sh/2))} rectangle {pt((box_left+sw,box_y+sh/2))};")
+        lines.append(label((box_left + sw + .10, box_y), "235-edge footprint",
+                           r"anchor=west,text=black!65,font=\sffamily\fontsize{7}{8}\selectfont"))
+
+    x_min, x_max = min(x for x, y in projected), max(x for x, y in projected)
+    for a, b, title, color in [(x_min, lo[0], "Lower end", "copper"),
+                               (lo[0], hi[0], "Strict bridge", "petrol"),
+                               (hi[0], x_max, "Upper end", "copper")]:
+        lines.append(stroke(f"{color}!72,line width=.44pt", [(a+.05,.49),(b-.05,.49)]))
+        lines.append(label(((a+b)/2,.24), title,
+                           rf"text={color},font=\sffamily\fontsize{{7.6}}{{8}}\selectfont"))
+    return lines
+
+
+def cover():
+    example = cover_walk()
+    vertices = example[0] + example[1] + example[2]
+    assert split_at_extreme_cuts(vertices) == example
+    xs, ys = zip(*(plane(v) for v in vertices))
+    short_extent = max(ys) - min(ys), max(xs) - min(xs)
+    archive = HERE.parents[1] / "checks" / "data" / "pivot-6000.txt"
+    long_walk = decode("".join(archive.read_text().split()))
+    assert len(long_walk) == 6001
+    verify_walk(long_walk)
+    sample = split_at_extreme_cuts(long_walk)
+    lines = [box(16.16, 4.77)]
+    lines.extend(cover_panel(example, 0., 7.60, "a", short_extent))
+    lines.extend(cover_panel(sample, 7.99, 16.16, "b", short_extent))
+    print(f"walk-portrait: 235 and 6000 edges; "
+          f"piece sizes {tuple(map(len, example))} and {tuple(map(len, sample))}")
     return lines
 
 
