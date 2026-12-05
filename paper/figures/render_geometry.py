@@ -154,18 +154,23 @@ def cover_panel(parts, left, right, panel, short_extent):
     lines = [r"\begin{scope}",
              f"\\clip {pt((left, floor - .13))} rectangle {pt((right, ceiling + .13))};"]
     if panel == "a":
-        # Preserve the hexagon patch and distance fade of the 235-edge drawing.
+        # Fade whole lattice bonds before the frame. Clipping a row of bonds
+        # at the same x-coordinate makes their ends look like another cut.
         for j in range(-14, 27):
             for i in range(-19, 13):
                 source = i, j, 0
                 for target in neighbors(source):
                     a, b = plane(source), plane(target)
+                    pa, pb = position(a), position(b)
+                    margin = min(pa[0] - left, pb[0] - left, right - pa[0], right - pb[0])
+                    if margin <= .12:
+                        continue
                     x, y = midpoint(a, b)
                     distance = min(hypot(x-u, y-v) for u, v in physical)
                     if distance < 4.1:
-                        opacity = .83 * exp(-.22 * distance**2)
+                        opacity = .83 * exp(-.22 * distance**2) * min(1., (margin - .12) / .48)
                         lines.append(stroke(f"black!36,opacity={opacity:.3f},line width=.23pt",
-                                            [position(a), position(b)]))
+                                            [pa, pb]))
     for cut_x, _ in (lo, hi):
         lines.append(stroke("slate!73,line width=.48pt,dash pattern=on 1.6pt off 1.6pt",
                             [(cut_x, floor - .10), (cut_x, ceiling + .08)]))
@@ -181,22 +186,19 @@ def cover_panel(parts, left, right, panel, short_extent):
     strokes = [(projected[:len(lower)] + [lo], "copper"),
                ([lo] + projected[len(lower):top] + [hi], "petrol"),
                ([hi] + projected[top:], "copper")]
+    if panel == "a":
+        lines.append(stroke("white,line width=2.5pt", projected))
+    weight = "1.40pt" if panel == "a" else ".90pt"
     for points, color in strokes:
-        if panel == "a":
-            lines.append(stroke("white,line width=2.25pt", points))
-        weight = "1.17pt" if panel == "a" else ".90pt"
         # Keep each PDF path small enough for pdfTeX. Consecutive paths share
         # their endpoint and round caps; every one of the 6,000 edges is drawn.
         for start in range(0, len(points) - 1, 160):
             lines.append(stroke(f"{color},line width={weight}", points[start:start+161]))
-    for cut in (lo, hi):
-        lines.append(circle("ink,fill=white,line width=.65pt", cut, .047))
     lines.append(circle("ink,fill=ink,line width=.65pt", projected[0], .060))
-    if panel == "b":
-        # Separate the open ring from the tight turn just before the last step.
-        lines.append(f"\\fill[white] {pt(projected[-1])} circle[radius=.092cm];")
-    finish_radius = .062 if panel == "a" else .052
-    lines.append(circle("ink,fill=white,line width=.80pt", projected[-1], finish_radius))
+    # A white surround keeps the finish ring distinct from the last turn
+    # and from the nearby cut at the printed size of the figure.
+    lines.append(f"\\fill[white] {pt(projected[-1])} circle[radius=.126cm];")
+    lines.append(circle("ink,fill=white,line width=.70pt", projected[-1], .078))
     lines.append(r"\end{scope}")
 
     title = r"(a)\enspace 235 edges" if panel == "a" else r"(b)\enspace 6,000 edges"
