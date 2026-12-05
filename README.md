@@ -1,6 +1,6 @@
 # The counting exponent for self-avoiding walks on the honeycomb lattice
 
-[Read the paper (PDF)](paper/honeycomb-counting-exponent.pdf) · [LaTeX source](paper/honeycomb-counting-exponent.tex) · [Rebuild the figures and paper](#rebuild-the-figures-and-paper)
+[Read the paper (PDF)](paper/honeycomb-counting-exponent.pdf) · [Proof roadmap (PDF)](paper/figures/proof-roadmap.pdf) · [LaTeX source](paper/honeycomb-counting-exponent.tex) · [Rebuild the figures and paper](#rebuild-the-figures-and-paper)
 
 ![A single honeycomb walk changes color at two cuts, revealing a lower end, a bridge and an upper end.](paper/figures/walk-portrait.png)
 
@@ -279,9 +279,9 @@ N=7: return mass=1.00000000  truncated mean=1.16278902  Perron plateau=0.8600012
 
 ## Rebuild the figures and paper
 
-The nine standalone figures are included under [paper/figures](paper/figures). The geometry renderer needs pdfLaTeX, TikZ, the `standalone` class and Latin Modern fonts. The data renderer uses the pinned Python environment. The reference TeX toolchain is TeX Live 2025, with pdfTeX 1.40.26 and PGF/TikZ 3.1.10.
+The ten standalone figures are included under [paper/figures](paper/figures). The geometry renderer needs pdfLaTeX, TikZ, the `standalone` class and Latin Modern fonts. The data renderer uses the pinned Python environment. The reference TeX toolchain is TeX Live 2025, with pdfTeX 1.40.26 and PGF/TikZ 3.1.10.
 
-From the repository root, these commands regenerate all nine PDFs in place.
+From the repository root, these commands regenerate the walk illustrations and numerical plots.
 
 ```sh
 python paper/figures/render_geometry.py
@@ -291,6 +291,7 @@ OPENBLAS_NUM_THREADS=1 python paper/figures/tagged_source.py
 
 | Renderer | Figures |
 | --- | --- |
+| [Proof roadmap artwork](paper/figures/proof-roadmap.tikz) | [From the cylinder current to the counting exponent](paper/figures/proof-roadmap.pdf) |
 | [Geometric constructions](paper/figures/render_geometry.py) | [One walk, two cuts](paper/figures/walk-portrait.pdf) · [Cylinder and lift](paper/figures/cylinder-lift.pdf) · [Four-bridge decomposition](paper/figures/four-bridges.pdf) |
 | [Finite-system plots](paper/figures/data_plots.py) | [Root quantiles](paper/figures/data-root-quantiles.pdf) · [Escape of the last root](paper/figures/data-twist-escape.pdf) · [Residue accounting](paper/figures/data-residue-accounting.pdf) · [Cylinder renewal](paper/figures/data-cylinder-renewal.pdf) · [Exponent slopes](paper/figures/data-exponent-slopes.pdf) |
 | [Tagged-amplitude map and cylinder rims](paper/figures/tagged_source.py) | [From the whole rim to one midpoint](paper/figures/tagged-source.pdf) |
@@ -310,6 +311,13 @@ cd paper
 latexmk -pdf -interaction=nonstopmode -halt-on-error honeycomb-counting-exponent.tex
 ```
 
-The distributed PDF uses a fixed build timestamp. To use the same
+The paper and the standalone roadmap use the same TikZ artwork. After building the paper, run the following commands from the paper directory. The standalone version reads the theorem and equation numbers from the manuscript and links back to its PDF.
+
+```sh
+cd figures
+latexmk -pdf -interaction=nonstopmode -halt-on-error proof-roadmap.tex
+```
+
+The distributed PDFs use a fixed build timestamp. To use the same
 timestamp, set `SOURCE_DATE_EPOCH=1796428800` and `FORCE_SOURCE_DATE=1`
 in the environment when running `latexmk`.

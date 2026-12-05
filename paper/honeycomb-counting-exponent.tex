@@ -6,6 +6,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
 \usepackage{array,booktabs,tabularx,microtype,graphicx,caption,placeins}
 \usepackage{xcolor,tikz,fancyhdr,needspace}
+\usetikzlibrary{arrows.meta}
 \usepackage{tocloft}
 \setlength{\cftbeforesecskip}{3.8pt}
 \setlength{\cftbeforetoctitleskip}{10pt}
@@ -165,11 +166,27 @@ forms used from the four preprints of 26 September 2026, all at the
 same repository revision. The source repository describes the preprints
 as model-produced research at varying stages of verification
 \cite{collection}. The periodic link-to-spin determinant of Morin-Duchesne
-and Saint-Aubin gives invertibility on the full charge sector \cite{mdsa}. The sequence of powers is collected in Table~\ref{tab:powers}.
+and Saint-Aubin gives invertibility on the full charge sector \cite{mdsa}.
+Figure~\ref{fig:proof-roadmap} follows the argument from the cylinder to
+the plane. Table~\ref{tab:powers} records the calculation of each power.
 Throughout, $f(s)=s^{a+o(1)}$ means
 $\log f(s)/\log s\to a$ for the indicated positive mass.
 
-\begin{table}[htbp]
+\clearpage
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=figure}
+\centering
+\input{figures/proof-roadmap.tikz}
+\caption{\textbf{Proof roadmap.}
+Theorem~\ref{gp:perron} selects the one-strand state. The Ward identity
+\eqref{cu:square}, Theorem~\ref{gc:physical} and Lemma~\ref{gs:match}
+give $A_N^2=d_N\,N/(2\sqrt2\,m_N)$. The two planar branches supply
+matching bounds at the same prescribed length. Appendix~\ref{app:inputs}
+lists the external inputs.}\label{fig:proof-roadmap}
+\end{minipage}
+\par\vspace{1.3\baselineskip}
+\noindent\begin{minipage}{\linewidth}
+\captionsetup{type=table}
 \centering\small
 \caption{\textbf{Where the powers come from.} The first six rows use odd
 cylinder width $N$. The final four use thermal length $t$, even bridge
@@ -213,9 +230,8 @@ Susceptibility $\chi(t)$ & $43/32$ &
  (Theorem~\ref{ct:fixed-thm}).\\
 \bottomrule
 \end{tabularx}
-\end{table}
-
-\FloatBarrier
+\end{minipage}
+\clearpage
 \tableofcontents
 
 \FloatBarrier

@@ -1,0 +1,94 @@
+% Native vector artwork. Manuscript labels supply all theorem and equation numbers.
+\begingroup
+\definecolor{mapink}{HTML}{203B46}
+\definecolor{mapsea}{HTML}{086D72}
+\definecolor{mapfoam}{HTML}{E8F3F0}
+\definecolor{mapedge}{HTML}{AACCC7}
+\definecolor{mapclay}{HTML}{954B31}
+\definecolor{maplinen}{HTML}{FAF0E8}
+\definecolor{maprustedge}{HTML}{DBB9A6}
+\definecolor{mapslate}{HTML}{435B65}
+\hypersetup{linkcolor=mapsea,citecolor=mapsea,filecolor=mapsea}
+\begin{tikzpicture}[x=1pt,y=-1pt,
+  every node/.style={inner sep=0pt,outer sep=0pt,text=mapink},
+  name/.style={font=\sffamily\bfseries\footnotesize},
+  op/.style={font=\sffamily\footnotesize},
+  src/.style={font=\sffamily\scriptsize,text=mapslate},
+  formula/.style={font=\large},
+  head/.style={font=\sffamily\bfseries\small},
+  feed/.style={draw=mapsea,line width=.72pt},
+  pathline/.style={draw=mapclay,line width=.80pt},
+  go/.style={-{Stealth[length=3.8pt,width=3.6pt]}}]
+  \path[use as bounding box] (0,0) rectangle (454,290);
+  % The cylinder chain has two different uses of the same renewal height.
+  \node[head,anchor=west,text=mapsea] at (3,7) {Cylinder of odd circumference $N$};
+  \draw[mapedge,line width=.65pt] (164,7) -- (286,7);
+  \node[src,anchor=east] at (451,7) {Powers shown up to subpolynomial factors};
+
+  \node[op] at (69,24) {Residue $d_N$ and height $m_N$};
+  \node[formula] at (69,39) {$\tfrac12(\tfrac{13}{24}+1-\tfrac14)$};
+  \node[src] at (69,52) {Thm.~\ref{cu:ratio}, Prop.~\ref{cg:tilt-tail}};
+  \node[op] at (227,24) {Localize with the root product $L_N$};
+  \node[formula,text=mapsea] at (227,39) {$-3/8$};
+  \node[src] at (227,52) {Thm.~\ref{ct:quantiles}, Cor.~\ref{tag:local}};
+  \node[op] at (385,24) {Remove the terminal bridge};
+  \node[formula,text=mapsea] at (385,39) {$+1/4\ (m_N)$};
+  \node[src] at (385,52) {Prop.~\ref{cg:lower}, Lem.~\ref{gs:match}};
+  \foreach \x in {69,227,385} \draw[feed,go] (\x,59) -- (\x,69);
+
+  \foreach \x in {3,161,319}
+     \filldraw[fill=mapfoam,draw=mapedge,line width=.55pt,rounded corners=3pt]
+             (\x,71) rectangle +(132,38);
+  \node[name] at (69,81) {Summed current $A_N$};
+  \node[formula] at (69,98) {$N^{31/48}$};
+  \node[name] at (227,81) {One-midpoint mass $U_N^{\rm loc}$};
+  \node[formula] at (227,98) {$N^{13/48}$};
+  \node[name] at (385,81) {Tilted end mass $C_N$};
+  \node[formula] at (385,98) {$N^{25/48}$};
+  \draw[feed,go] (137,90) -- (158,90);
+  \draw[feed,go] (295,90) -- (316,90);
+
+  % Carry the end around the bend to its planar scale.
+  \draw[feed,line width=1.0pt,rounded corners=4pt,go] (385,110) -- (385,137) -- (275,137);
+
+  \node[head,anchor=west,text=mapclay] at (3,127) {Pass to the plane};
+  \node[src,anchor=west] at (3,141) {Prop.~\ref{cg:lower}, Thm.~\ref{gu:planeupper}, \eqref{ct:capbounds}};
+  \node[op] at (227,126) {No-renewal planar end $U(t)$};
+  \node[formula] at (227,143) {$t^{25/64}$};
+  \node[op] at (331,126) {$t=N^{4/3\pm\xi},\quad \xi\downarrow0$};
+  \node[src] at (350,149) {$(25/48)\div(4/3)$};
+
+  % Both comparisons at a prescribed length are necessary.
+  \draw[pathline] (227,154) -- (227,160);
+  \draw[pathline,rounded corners=3pt,go] (227,160) -- (112,160) -- (112,172);
+  \draw[pathline,rounded corners=3pt,go] (227,160) -- (342,160) -- (342,172);
+  \fill[mapclay] (227,160) circle (1.65pt);
+  \foreach \x in {3,233}
+    \filldraw[fill=maplinen,draw=maprustedge,line width=.55pt,rounded corners=3pt]
+               (\x,174) rectangle +(218,43);
+  \node[name,text=mapclay] at (112,184) {Sewing gives the lower bound};
+  \node[op] at (112,197) {Two ends and $V_k\ge c k^{-7/16}$ for large even $k$};
+  \node[src] at (112,209) {Sewing \eqref{ct:sewing}, renewal input in App.~\ref{imp:renewal}};
+  \node[name,text=mapclay] at (342,184) {Four-bridge cover for the upper bound};
+  \node[op] at (342,197) {Cover and span give a net factor $n^{-7/16+o(1)}$};
+  \node[src] at (342,209) {Prop.~\ref{ct:cover} and proof of Thm.~\ref{ct:fixed-thm}};
+  \draw[pathline] (112,217) -- (112,226);
+  \draw[pathline,rounded corners=3pt] (342,217) -- (342,226) -- (112,226);
+  \fill[mapclay] (112,226) circle (1.65pt);
+  \draw[pathline,go] (112,226) -- (112,236);
+
+  \filldraw[fill=white,draw=maprustedge,line width=.8pt,rounded corners=3pt]
+            (3,238) rectangle (220,287);
+  \node[name] at (112,249) {Count at every length $c_n/\mu^n$};
+  \node[formula] at (112,265) {$n^{11/32}$};
+  \node[src] at (112,279) {$2(25/64)+9/16-1=11/32$};
+  \draw[pathline,go] (221,263) -- (309,263);
+  \node[op] at (265,251) {Sum over $n$};
+  \node[op,text=mapclay] at (265,275) {$+1$};
+  \fill[mapink,rounded corners=3pt] (312,238) rectangle (451,287);
+  \node[name,text=white] at (381.5,249) {Susceptibility $\chi(t)$};
+  \node[formula,text=white] at (381.5,265) {$t^{43/32}$};
+  \node[font=\sffamily\scriptsize,text=white] at (381.5,279)
+       {\hyperref[ct:fixed-thm]{\textcolor{white}{Thm.~\ref*{ct:fixed-thm}}}};
+\end{tikzpicture}
+\endgroup

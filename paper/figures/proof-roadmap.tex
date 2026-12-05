@@ -1,0 +1,18 @@
+\documentclass[tikz,11pt,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{xr-hyper}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,pdfauthor={},
+  pdftitle={Proof roadmap for the honeycomb walk counting exponent},
+  pdfsubject={Cylinder quantities, planar end masses and bounds at fixed length}}
+\IfFileExists{../honeycomb-counting-exponent.aux}{}{%
+  \PackageError{proof-roadmap}{Compile the companion manuscript first}%
+    {From the paper directory run latexmk -pdf honeycomb-counting-exponent.tex.}}
+\externaldocument{../honeycomb-counting-exponent}
+\begin{document}
+\input{proof-roadmap.tikz}
+\end{document}
