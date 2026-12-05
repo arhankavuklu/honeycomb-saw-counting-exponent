@@ -1,0 +1,3507 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,hmargin=1.08in,top=.94in,bottom=.98in,headheight=15pt,headsep=14pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{array,booktabs,tabularx,microtype,graphicx,caption,placeins}
+\usepackage{xcolor,tikz,fancyhdr,needspace}
+\usepackage{tocloft}
+\setlength{\cftbeforesecskip}{3.8pt}
+\setlength{\cftbeforetoctitleskip}{10pt}
+\setlength{\cftaftertoctitleskip}{6pt}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{203B46}
+\definecolor{linkink}{HTML}{16576B}
+\hypersetup{colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+ pdfauthor={},pdftitle={The counting exponent for self-avoiding walks on the honeycomb lattice},
+ pdfsubject={Honeycomb self-avoiding walk, susceptibility and enumeration},
+ bookmarksnumbered=true,linktoc=all,pdfdisplaydoctitle=true}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\usepackage{titlesec}
+\titleformat{\section}{\needspace{4\baselineskip}\large\bfseries\color{ink}}{\thesection.}{.55em}{}
+\titleformat{\subsection}{\needspace{3\baselineskip}\normalsize\bfseries\color{ink}}{\thesubsection}{.55em}{}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.15em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape Critical honeycomb walks}
+\fancyhead[R]{\footnotesize The counting exponent}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.24pt}
+\raggedbottom
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false,skip=5pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\begin{document}
+\title{The counting exponent for self-avoiding walks on the honeycomb lattice}
+\author{}
+\date{}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink} The counting exponent for self-avoiding walks\\[3pt] on the honeycomb lattice\par}
+\end{center}
+\vspace{.25em}
+\begin{abstract}
+The susceptibility exponent of honeycomb self-avoiding walks is $43/32$
+assuming the four September 2026 preprint results specified below.
+As $n$ tends to infinity through all integer lengths, the number of
+walks from one vertex satisfies
+$c_n=\mu^n n^{11/32+o(1)}$, where $\mu=\sqrt{2+\sqrt2}$.
+We obtain the power correction by evaluating a finite-cylinder matrix
+element for a walk starting at one specified edge midpoint. Its two
+possible first half-edges have a common phase and yield a positive
+walk weight. Removing a terminal bridge and comparing the cylinder
+with the plane gives the exponent $25/64$ for half-plane ends with
+no renewal cut. Two such ends and an exact-length bridge supply
+the pointwise lower bound. A decomposition into at most four bridges
+supplies the upper bound at the same length.
+\end{abstract}
+\begin{center}
+ \includegraphics[width=\linewidth]{figures/walk-portrait.pdf}
+ \captionsetup{hypcap=false}\captionof{figure}{\textbf{One walk, two cuts.} This 235-edge honeycomb walk visits no vertex twice.
+ Its two outermost singly crossed cuts mark a lower end of 63 vertices, a strict
+ bridge of 94 and an upper end of 79. The drawing is rotated so the
+ bridge runs from left to right. Section~\ref{ct:fixed} recovers these pieces from the joined walk to obtain
+ the lower bound at a prescribed length.}
+ \label{fig:portrait}
+\end{center}
+
+\section{The count and the susceptibility}\label{gc:intro}
+At each step a walk has to remember every vertex it has already visited.
+How much does that constraint cost over $n$ steps? Let $c_n$ be the
+number of ordered $n$-edge walks starting at a specified vertex of the
+infinite regular honeycomb lattice, with distinct vertices and a free
+endpoint. Write $c_0=1$. The connective constant
+$\mu=\lim_{n\to\infty}c_n^{1/n}=\sqrt{2+\sqrt2}$ describes the exponential growth.
+The remaining factor $b_n=\mu^{-n}c_n$ is the subject of this paper.
+Equivalently one can vary the weight $z$ per edge and measure the
+susceptibility $\sum_{n\ge0}c_nz^n$ as $z$ approaches $x=1/\mu$
+from below.
+
+\begin{theorem}\label{gc:main}
+With the honeycomb transfer, polygon, full-box and renewal estimates
+of \cite{caps,uniformmarked,mass,renewal}, one has
+\[
+ \lim_{n\to\infty}\frac{\log(c_n/\mu^n)}{\log n}=\frac{11}{32},
+ \qquad
+ \lim_{z\uparrow x}
+ \frac{\log\!\left(\sum_{n\ge0}c_n z^n\right)}{\log\!\left(1/(1-z/x)\right)}
+ =\frac{43}{32}.
+\]
+The first limit is over all positive integers.
+\end{theorem}
+
+\clearpage
+\paragraph{The prediction.}
+The excluded-volume model of a polymer gives a physical reason to count
+self-avoiding walks. De Gennes related the polymer problem to the
+zero-component limit of a spin model \cite{degennes}. In two dimensions
+Nienhuis's $O(n)$ calculation predicted both the critical honeycomb
+fugacity and the susceptibility exponent $\gamma=43/32$
+\cite{nienhuis}. The familiar counting prediction is
+$c_n\sim A\mu^n n^{\gamma-1}$. Duminil-Copin and Smirnov proved
+$\mu=\sqrt{2+\sqrt2}$ by a lattice observable with an exact local
+cancellation \cite{dcs}. Jensen tested the predicted powers against long
+honeycomb series \cite{jensen}. Theorem~\ref{gc:main} determines the
+logarithmic power of the prefactor. A limiting value for
+$c_n/(\mu^n n^{11/32})$ would require finer estimates.
+
+There is a second route to the prediction through the conjectured
+$\mathrm{SLE}_{8/3}$ scaling limit of a planar walk. Lawler, Schramm
+and Werner formulated that connection and related it to boundary
+restriction \cite{lsw}. The argument here takes place on a lattice
+of fixed spacing. Its two scales are the circumference of a cylinder and
+the length of a planar walk.
+
+\paragraph{Why a cylinder with one marked midpoint?}
+At fixed circumference, adding a row is a finite matrix operation.
+A walk launched at a prescribed midpoint on a row has two possible
+initial half-edges. Farther along the walk, a cut crossed once
+allows a terminal bridge to be detached. Summing their ordinary weights gives a positive
+observable that can be read both from the row matrix and by cutting
+a walk into a half-plane end and a bridge. This is where the spectral
+calculation meets the counting argument. Bridge decompositions in strip
+geometry and their relation to infinite walks are discussed in
+\cite{dyhr,madrasslade}.
+
+\paragraph{Proof strategy.}
+On an odd circumference $N$, the one-strand projection is $P_N$.
+The vector $v$ sums the $N$ possible singleton ports, $\Psi$ is the
+disk boundary state with vacant coefficient one, and $F$ sums an
+insertion over the row. The spatially summed observable
+$A_N=|v^{\mathsf T}P_NF\Psi|$ is determined by the exact identity
+\[
+ A_N^2=\frac{d_N}{2\sqrt2}\,\frac{N}{m_N}.
+\]
+Here $d_N$ compares the ordinary residues of the $N$-root vacuum
+and the $(N-1)$-root magnetic configuration, and $m_N$ is the mean height of a cylindrical
+irreducible bridge under the height tilt. Two tagged sites convert
+$A_N$ into the mass from one prescribed midpoint. Removing its
+terminal bridge then leaves an end that can be compared with its
+planar counterpart. The last step reverses the construction in
+Figure~\ref{fig:portrait}. The two half-plane ends and the bridge use
+disjoint slabs, and the extreme singly crossed cuts recover the
+pieces. An independent group of increments in the upper-bound
+decomposition supplies the cost of prescribing one exact length.
+
+\paragraph{Inputs and scope.}
+Appendix~\ref{app:inputs} records the hypotheses, source locations and
+forms used from the four preprints of 26 September 2026, all at the
+same repository revision. The source repository describes the preprints
+as model-produced research at varying stages of verification
+\cite{collection}. The periodic link-to-spin determinant of Morin-Duchesne
+and Saint-Aubin gives invertibility on the full charge sector \cite{mdsa}. The sequence of powers is collected in Table~\ref{tab:powers}.
+Throughout, $f(s)=s^{a+o(1)}$ means
+$\log f(s)/\log s\to a$ for the indicated positive mass.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\textbf{Where the powers come from.} The first six rows use odd
+cylinder width $N$. The final four use thermal length $t$, even bridge
+length $k$, or exact walk length $n$. The bridge entry is the lower
+bound used for sewing. Other entries are logarithmic exponents.}\label{tab:powers}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.315\linewidth} r Y@{}}
+\toprule
+Quantity & Power & Calculation or source \\
+\midrule
+Ordinary residue ratio $d_N$ & $13/24$ &
+ $1/2$ from deleting one vacuum root and $1/24$ from moving the others
+ (Theorem~\ref{cu:ratio}).\\
+Mean tilted height $m_N$ & $1/4$ &
+ The height tail has power $-3/4$ up to scale $N$;
+ Proposition~\ref{cg:tilt-tail} controls the rest.\\
+Summed current $A_N$ & $31/48$ &
+ Half of $13/24+1-1/4$ by Theorem~\ref{gc:physical},
+ \eqref{cu:square} and Lemma~\ref{gs:match}.\\
+Localization factor $L_N$ & $-3/8$ &
+ Both ends of the root grid contribute to the common product
+ in Theorem~\ref{ct:quantiles}.\\
+One-midpoint mass $U_N^{\rm loc}$ & $13/48$ &
+ $31/48-3/8$, using the two initial half-edges
+ (Corollary~\ref{tag:local}).\\
+Tilted end mass $C_N$ & $25/48$ &
+ $13/48+1/4$ by the cut at the first renewal
+ (Proposition~\ref{cg:lower}).\\
+Planar end mass $U(t)$ & $25/64$ &
+ $(25/48)/(4/3)$ from the cylinder--plane comparison
+ \eqref{ct:capbounds}.\\
+Exact bridge mass $V_k$ (lower bound) & $-7/16$ &
+ The half-length renewal index $9/16$ gives
+ $V_k\ge c k^{9/16-1}$ for all large even $k$ \cite[Thm.~3.2]{renewal}.\\
+Critical count $c_n/\mu^n$ & $11/32$ &
+ $2(25/64)+9/16-1$. The half-length renewal index $9/16$ enters
+ both the sewing bound and the four-bridge cover.\\
+Susceptibility $\chi(t)$ & $43/32$ &
+ $1+11/32$ by summation of the pointwise bounds
+ (Theorem~\ref{ct:fixed-thm}).\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\tableofcontents
+
+\FloatBarrier
+\section{Real-root quantiles and the single-site scale}\label{ct:section}
+\label{ct:products}
+A measurement made at one site carries a factor $N^{-3/8+o(1)}$
+relative to the spatially summed magnetic current. Four products over the
+roots share this factor, which lets two site measurements bound a
+positive local weight.
+
+Put $l=\pi/8$, $a=\pi/3$,
+$\alpha=a/l=8/3$, and define a probability density $\rho$ by
+\begin{equation}\label{ct:density}
+ \rho(y)=\frac1{2l\sin a}
+       \frac{\sinh((\pi-a)y/l)}{\sinh(\pi y/l)},\qquad
+ F(y)=\int_{-\infty}^{y}\rho(v)\,dv .
+\end{equation}
+At $y=0$ use the continuous value. In the Fourier convention
+$\widehat\rho(k)=\int e^{-iky}\rho(y)\,dy$, its transform is
+$(2\cosh(lk)-1)^{-1}$. Indeed for $t>0$ integrate
+$e^{its}/(2\cosh s-1)$ around a rectangle of height $2\pi i$
+and let its vertical sides tend to infinity. The integrals on
+those sides vanish by exponential decay. The horizontal sides give
+$1-e^{-2\pi t}$ times the integral on the real axis. The two residues
+give $\pi(e^{-at}-e^{-(2\pi-a)t})/\sin a$ after multiplication by
+$2\pi i$. Fourier inversion and symmetry give \eqref{ct:density},
+and $\widehat\rho(0)=1$ gives its mass. In particular $\rho$ has an
+exponential tail of rate $\alpha$ at each end.
+
+The quantile assumptions can themselves be verified for solutions of
+the homogeneous magnetic counting equations. This verification concerns
+the real equations and applies to every symmetric ordered solution.
+
+\begin{lemma}[Bulk quantiles of the missing-root equations]\label{ct:real}
+For $k=1,2$ put
+\[
+ p_k(y)=\frac{\sin(2kl)}{\pi(\cosh(2y)-\cos(2kl))},\quad
+ r=p_1-p_2,\quad R(y)=\int_{-\infty}^{y}r(t)\,dt .
+\]
+For each $N\ge2$ the equations
+\begin{equation}\label{ct:real-eqn}
+ N\int_{-\infty}^{y_i}p_1(t)\,dt+
+       \sum_{j=1}^{N-1}R(y_i-y_j)=i-\tfrac18,\qquad 1\le i<N,
+\end{equation}
+have a symmetric ordered real solution. Every ordered real solution
+obeys $|NF(y_i)-i|\le 2/5$, and $NF(y_i)-i\to0$ along every sequence
+with $\min(i,N-i)\to\infty$ as $N\to\infty$.
+\end{lemma}
+
+\begin{proof}
+The elementary kernel transforms are
+$\widehat p_k(t)=\sinh((4-k)lt)/\sinh(4lt)$. They follow from the
+same rectangle integral used for \eqref{ct:density}, with the two
+poles at $2kli$ and $(2\pi-2kl)i$ after the change of variable
+$s=2y$. Thus $\int r=1/4$ and $\rho=p_1+r*\rho$ by the hyperbolic
+addition formula. Also $\|r\|_1<5/12$. In fact $p_1/p_2\ge1/\sqrt2$
+everywhere and $r$ can be negative only if $\cosh(2y)>1+\sqrt2$,
+hence only if $|y|>1/2$. The integral of $p_2$ on these tails is at
+most $2/(\pi e)<1/4$. As $1-1/\sqrt2<1/3$, the negative part
+has mass less than $1/12$ and the asserted norm follows.
+
+Write $z(y)=NF(y)$ and let
+$D(y)=\#\{j:y_j\le y\}-z(y)+1/2$. Integrating the convolution
+identity for $\rho$ once gives
+\[
+  N\int_{-\infty}^y p_1+\sum_j R(y-y_j)+\tfrac18
+       =z(y)+(r*D)(y).
+\]
+Indeed convolution of $r$ with a step at $y_j$ gives $R(y-y_j)$,
+and convolution with the constant $1/2$ gives $1/8$.
+If $d_*=\max_j|z(y_j)-j|$, the staircase bound
+$\|D\|_\infty\le 1/2+d_*$ follows between consecutive atoms and in
+the two exterior intervals. At a solution $z(y_i)-i=-(r*D)(y_i)$,
+so $d_*\le(5/12)(1/2+d_*)$, which gives $d_*\le5/14<2/5$.
+
+For existence take the cube $|v_i-i|\le 2/5$, set $y_i=z^{-1}(v_i)$,
+and use the map with coordinates $i-(r*D)(y_i)$. Its image is in
+the same cube by the staircase bound. Its coordinate functions are
+continuous by the displayed convolution identity. Restrict to the
+symmetric slice $v_{N-i}=N-v_i$. The map preserves this slice
+because $D$ is odd off its jump points on symmetric configurations
+and $r$ is even. The slice is compact, convex and nonempty, so
+Brouwer's theorem gives a fixed point. The coordinate intervals are
+disjoint, whence the solution is ordered.
+
+We prove the interior convergence uniformly over solutions. Define
+\[
+  E_*=\lim_{K\to\infty}\sup\{|z(y_j)-j|:
+      N\ge2,\ \min(j,N-j)\ge K,\ (y_i)\text{ solves \eqref{ct:real-eqn}}\}.
+\]
+Take a sequence of interior points $y_i$ realizing the upper limit
+$E_*$. The density has bounded logarithmic derivative by
+\eqref{ct:density}, and its tails give
+$N\rho(y)\asymp\min(z(y),N-z(y))$. Therefore on $|y-y_i|\le T$
+for any fixed $T$, $z'(y)=N\rho(y)$ tends uniformly to infinity.
+The quantile cells $j-1/2\le z(y)\le j+1/2$ there have maximal
+length tending to zero. The maximum of $1/z'$ on each such cell
+divided by its minimum tends uniformly to one, by the bounded
+logarithmic derivative. The indices of these cells satisfy
+$\min(j,N-j)\to\infty$ uniformly.
+
+Here are the averaging details. For a continuous compactly supported
+function $h$ of $y-y_i$, the integral of
+$h(y-y_i)D_0(y)$ tends to zero, where
+$D_0(y)=\lfloor z(y)\rfloor-z(y)+1/2$. The mean of this staircase
+in the variable $z$ on each full cell is zero. Replace $h$ by a
+constant on each cell at a cost tending to zero by uniform
+continuity, and $1/z'$ by a cell constant with relative error
+tending uniformly to zero. The two boundary cells have vanishing
+length. Moreover $D-D_0$ is supported within these cells on just
+the intervals joining $z=j$ to $z=z(y_j)$, where it equals $1$ or
+$-1$ away from endpoints. For cells intersecting the support of
+$h$, their occupied fractions in $z$ are at most $E_*+o(1)$ by
+definition of $E_*$. The same replacements therefore give
+\[
+   \limsup\left|\int h(y-y_i)D(y)\,dy\right|
+       \le E_*\int |h(t)|\,dt .
+\]
+Approximate $r(-t)$ in $L^1$ by continuous compactly supported
+$h(t)$. The staircase is uniformly bounded, so at the points chosen
+above the exact equation gives $E_*\le E_*\|r\|_1$. Since
+$\|r\|_1<1$, this forces $E_*=0$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/data-root-quantiles.pdf}
+\caption{At width 31 the reciprocal spacings $1/[N(y_{j+1}-y_j)]$ are plotted at gap midpoints against the density $\rho$. Ticks mark the roots. The right panel shows $NF(y_j)-j$ in thousandths of one rank at three widths.}\label{fig:quantile}
+\end{figure}
+
+\begin{theorem}[Common normalization of four root products]\label{ct:quantiles}
+For each odd $N$ in a sequence tending to infinity let $M=N-1$ and
+$y_1<\cdots<y_M$ be a symmetric configuration of real numbers.
+Assume that, with $v_j=NF(y_j)$, there is a fixed $d<1$ such that
+$|v_j-j|\le d$ and
+\[
+ v_j-j\longrightarrow0\quad\hbox{whenever }\min(j,N-j)\longrightarrow\infty .
+\]
+For integers $h$ put $Q_h=\prod_{j=1}^M\cos(hl-iy_j)$ and, for real
+$|s|<\pi/2$, put $J(s)=\int\rho(y)\log|2\cos(s-iy)|\,dy$.
+There is a common positive $L_N=N^{-3/8+o(1)}$ such that
+\begin{equation}\label{ct:quad}
+ Q_h=2^{-M}L_N\exp(NJ(hl))(1+o(1)),\qquad 0\le h\le3 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Symmetry pairs every root with its negative, and $M$ is even, so
+$Q_h>0$ for $0\le h\le3$. Put $w(t)=\log(2\cosh F^{-1}(t))$.
+The tails in \eqref{ct:density} give
+$w(t)=-\alpha^{-1}\log t+C+O(t^\epsilon)$ at zero, with
+the reflected expansion at one. The expansion can be differentiated
+once, with error $O(t^{\epsilon-1})$ at zero. For details, at
+$y\to-\infty$ the density is $c e^{\alpha y}(1+O(e^{\beta y}))$
+for some $c,\beta>0$, by dividing the two hyperbolic sines.
+Consequently $F(y)=(c/\alpha)e^{\alpha y}(1+O(e^{\beta y}))$.
+Use $w'(t)=\tanh(F^{-1}(t))/\rho(F^{-1}(t))$ and take
+$\epsilon=\min(2,\beta)/\alpha$. Thus
+$w(t)+\alpha^{-1}\log(t(1-t))$ extends to a bounded function of
+bounded variation. Its sum over $j/N$, $1\le j<N$, differs from
+$N$ times its integral by $O(1)$, by summing its oscillations
+on the $N$ grid intervals. Stirling's formula gives
+\[
+ \sum_{j=1}^{N-1}-\log[(j/N)(1-j/N)]
+       -N\int_0^1-\log[t(1-t)]\,dt=-\log N+O(1).
+\]
+Replacing $j/N$ by $v_j/N$ in $w$ costs $o(\log N)$. In fact each
+difference is bounded by $C_d|v_j-j|/\min(j,N-j)$ from the
+derivative estimate. Given $\varepsilon>0$, choose $K$ so the
+supremum of $|v_j-j|$ on $\min(j,N-j)\ge K$ is eventually
+below $\varepsilon$. The remaining finitely many terms cost
+$O_{K,d}(1)$.
+It follows that $L_N=2^M Q_0\exp(-NJ(0))$ has the claimed power.
+
+For $s=hl$, $0<h\le3$, let
+$H_s(t)=\log|2\cos(s-iF^{-1}(t))|-w(t)$.
+This function vanishes at the endpoints and is absolutely continuous
+with integrable derivative. Indeed in the $y$ coordinate the
+difference is $\tfrac12\log(1-\sin^2(s)/\cosh^2 y)$.
+The uniform-grid sum of $H_s$ differs from $N\int H_s$ by $o(1)$.
+To see this, use the trapezoidal rule on each grid interval.
+Its error after multiplication by $N$ is an integral of $H_s'$
+against a bounded periodic sawtooth of period $1/N$ and mean zero
+on each cell. Approximation of $H_s'$ in $L^1$ by step functions
+makes this integral tend to zero. Replacing $j/N$ by $v_j/N$ costs
+$o(1)$ too. On a fixed compact subinterval of $(0,1)$ the derivative
+is bounded and the maximum grid shift is $o(1/N)$. Near either
+endpoint the intervals joining the two sets of sample points have
+overlap at most three, so their total error is at most three times
+the integral of $|H_s'|$ on a slightly enlarged endpoint interval.
+Let its length decrease to zero. This proves \eqref{ct:quad}.
+\end{proof}
+
+The next identity specifies the scale lost when a current is measured
+at a single site. It is helpful to give the two physical inputs as
+scalar equations. For an odd width satisfying Theorem~\ref{ct:quantiles},
+write
+\begin{align*}
+   g_h&=\frac{[2\cos((h+1)l)]^N Q_{h+1}}{Q_h Q_{h+2}},
+ \qquad h\in\{-3,-1,1,3\},\\
+   F_-&=(g_{-3}-g_{-1}+g_1-g_3)/2 .
+\end{align*}
+These are finite numbers. In fact every $Q_h>0$, since the
+symmetric configuration has even cardinality and its roots are distinct.
+\begin{proposition}[Two positive source weights]\label{ct:local}
+Let $A_N>0$. Suppose two observations take the form
+\begin{equation}\label{ct:twotag}
+ B_\pm=K_\pm A_N
+        \frac{2^M Q_0Q_3}{[4\cos l\cos(2l)]^N}(F_0\pm F_-)
+\end{equation}
+for some complex $F_0=F_0(N)$ and nonzero constants $K_\pm$ with
+$0<|K_+/K_-|<1$. Suppose the physical total $U^{\rm loc}_N$ satisfies
+$U^{\rm loc}_N\asymp |B_+|$ and $|B_-|\le |B_+|$. Then
+$U^{\rm loc}_N\asymp A_N L_N$. The logarithmic order of the
+ratio is $-3/8$.
+\end{proposition}
+
+\begin{proof}
+For $f_s(y)=\log|2\cos(s-iy)|$ and $s=0,l,2l$ we first establish
+\begin{equation}\label{ct:harmonic}
+   J(s+l)+J(s-l)-J(s)=\log(2\cos s).
+\end{equation}
+The second derivative $f_s''$ is the mean of
+$\operatorname{sech}^2(y+is)$ and $\operatorname{sech}^2(y-is)$.
+A contour shift in $|\Im y|<\pi/2$ therefore gives
+$\widehat{f_s''}(k)=\cosh(sk)\widehat{f_0''}(k)$.
+Multiplying by \eqref{ct:density}'s Fourier transform proves
+$\rho*(f_{s+l}''+f_{s-l}''-f_s'')=f_s''$.
+The undifferentiated difference is affine. It is even and tends to
+zero at plus infinity, since $f_s(y)-|y|$ is bounded and vanishes
+at both ends, and
+$\int(|y-v|-y)\rho(v)\,dv\to-\int v\rho(v)\,dv=0$ by dominated
+convergence. Thus it vanishes identically. Evaluation at zero gives
+\eqref{ct:harmonic}.
+
+Use \eqref{ct:quad} and \eqref{ct:harmonic} at $s=2l,0$ to get
+$g_1=(1+o(1))2^M/L_N$ and $g_{-1}=(1+o(1))2^M/L_N$ respectively.
+The exact symmetry $Q_{-h}=Q_h$ gives $g_{-3}=g_1$, and $g_3=0$
+because $4l=\pi/2$. Hence $F_-=(1/2+o(1))2^M/L_N$.
+Writing $k=|K_+/K_-|$, the hypothesis on the observations says
+$|F_0-F_-|\le k|F_0+F_-|$. Taking the difference of these two
+complex numbers yields
+\[
+  2|F_-|/(1+k)\le |F_0+F_-|\le 2|F_-|/(1-k).
+\]
+Finally \eqref{ct:harmonic} at $s=l,2l$ gives
+$J(0)+J(3l)=\log(4\cos l\cos(2l))$.
+Substituting \eqref{ct:quad} and the bounds just obtained in
+\eqref{ct:twotag} gives $|B_+|\asymp A_N L_N$.
+\end{proof}
+
+
+
+\FloatBarrier
+\section{Selection of the one-strand eigenvalue}\label{gp:section}
+The missing-root equations construct a candidate eigenvalue of the magnetic
+row. To identify it with the positive one-strand state we must first
+put it in the physical spin sector and then compare its growth with
+the growth of cylinder bridges.
+
+Let $l=\pi/8$, $q=e^{2il}$, $t=e^{3il}$ and $p=q^{-1}$.
+We use the following spin conventions of \cite[Sec.~2]{caps}.
+Each site has basis $|0\rangle,|+\rangle,|-\rangle$ and charge
+operator $s|m\rangle=m|m\rangle$. Write
+$C=p|+, -\rangle+p^{-1}|-,+\rangle$. With
+$D(u)=\sin(2l+u)\sin(3l+u)$, the five local scalar weights are
+\begin{align*}
+ D(u)a(u)&=\sin2l\sin(3l-u), & D(u)b(u)&=\sin2l\sin u,\\
+ D(u)h(u)&=\sin(3l-u)\sin u, & D(u)d_{\rm loc}(u)&=\sin(3l-u)\sin(2l-u),\\
+ D(u)e(u)&=\sin(u-l)\sin u .
+\end{align*}
+For $m,n\in\{+1,-1\}$ the local operator has entries
+\begin{align*}
+ R(u)|00\rangle&=|00\rangle+bC,\\
+ R(u)|m0\rangle&=h|m0\rangle+a|0m\rangle,\qquad
+ R(u)|0m\rangle=h|0m\rangle+a|m0\rangle,\\
+ R(u)|mn\rangle&=d_{\rm loc}|nm\rangle+
+             {\bf1}_{m=-n}p^{-m}(b|00\rangle+eC).
+\end{align*}
+Pairings are bilinear transposes in this basis. For an ordered list of
+sites $\mathbf b$, the commuting rows at twist $\zeta$ are
+\[
+ T^\zeta(u;\mathbf b)
+ =\mathrm{Tr}_a\big(\zeta^{s_a}
+ R_{a1}(u-b_1)\cdots R_{aN}(u-b_N)\big).
+\]
+At $u=l$ and homogeneous sites the scalar weights are
+$(x,x^2,x^2,x^2,0)$. The two occupied states encode the two
+orientations of a strand, and $p^2+p^{-2}=0$ is the weight of a
+closed contractible loop.
+
+The spectral parameter of the honeycomb row is $u=l$.
+The spin twist $\zeta$ multiplies an auxiliary spin $a$ by
+$\zeta^a$ in the auxiliary trace. All roots below use the additive
+coordinate $iy_j$. Let $[w+k]=\sin(w+kl)$ for integer shifts $k$.
+For homogeneous sites put
+\[
+ \begin{gathered} p_j(y)=\frac{\sin(2jl)}{\pi(\cosh(2y)-\cos(2jl))},\quad
+ r=p_1-p_2,\\ R(y)=\int_{-\infty}^{y}r(v)\,dv,\qquad
+ T(y)=N\int_{-\infty}^y p_1(v)\,dv+\sum_j R(y-y_j). \end{gathered}
+\]
+Here the sum includes the self term when $y=y_i$. Define the
+magnetic normalization of the three-term eigenvalue as follows. For a
+site list $\mathbf b$ of length $N$, let
+\[
+ \begin{aligned}
+ d(u)&=\prod_b[u-b+3][u-b+2],&\quad
+ w_1(u)&=\prod_b[3l-u+b][2l-u+b],\\
+ w_2(u)&=\prod_b[u-b-1][u-b],&\quad
+ w_0(u)&=\prod_b[3l-u+b][u-b].
+ \end{aligned}
+\]
+The bracket around an expression with $l$ written explicitly in it
+just denotes its sine. For $M=N-1$ set $Q(u)=\prod_{j=1}^{M}
+\sin(u-iy_j-l)$ and define
+\begin{equation}\label{gp:tq}
+ d(u)\Lambda(u)=(-1)^M
+ \left(w_1(u)\frac{Q(u+2l)}{Q(u)}
+       +w_2(u)\frac{Q(u-3l)}{Q(u-l)}\right)
+ +w_0(u)\frac{Q(u-2l)Q(u+l)}{Q(u)Q(u-l)} .
+\end{equation}
+At a removable singularity the right side means its analytic continuation.
+In the neutral cap trace with $n$ sites and $n$ roots, the formula
+of \cite[Sec.~6]{caps} has the same site and root ratios, formed
+with that list and $M=n$. The first and second terms inside the
+parentheses acquire the additional coefficients $K$ and $K^{-1}$
+respectively, and the spin twist in the row trace is $K^{-1}$.
+
+\begin{theorem}\label{gp:perron}
+For all sufficiently large $N$ the homogeneous ordered system
+\[
+ T(y_i)=i-\tfrac18,\qquad i=1,\ldots,N-1
+\]
+has a unique solution with real roots and nonsingular root Jacobian.
+Its value $\Lambda(l)$ is the simple Perron eigenvalue of the positive
+periodic one-through-strand row, with strand twist $+1$. This eigenvalue
+is simple in the full charge $-1$ spin space. The branch continued to
+independent complex sites near homogeneity by the regular Bethe
+equations is a simultaneous eigenvalue of the commuting charge $-1$
+rows with the same twist.
+\end{theorem}
+
+\subsection{The real magnetic roots}
+We give the edge estimate needed to apply the ordinary-root argument.
+Write $\rho=(1-r*)^{-1}p_1$, $x(y)=N\int_{-\infty}^y\rho$ and
+$a_i=N\rho(y_i)$. We use the following scalar kernel estimates of
+\cite[section on the real counting branch]{caps}. One has
+$\int r=1/4$, $\|r\|_1<.295$, $\rho$ is an even positive probability
+density with tails proportional to $e^{-\alpha|y|}$,
+$\alpha=8/3$, and $|\rho'|\le C\rho$. For $h(v)=r(\log v/\alpha)$,
+\[
+ \operatorname{TV}(h)<.95,\quad
+ \int_0^\infty |h(v)|\,dv/v<.786,\quad
+ Q_0\operatorname{TV}_{[Q_0,\infty)}(|h(v)|/v)<.5668
+ \quad(0<Q_0<1).
+\]
+These are the scalar bounds in that preprint's edge-kernel calculation
+and do not depend on a root count.
+
+Put $D(y)=\#\{j:y_j\le y\}-x(y)+1/2$.
+Integration by parts using the density equation gives
+$T+1/8=x+r*D$. For quantiles $x_i=x(y_i)$, if
+$\max_i|x_i-i|\le d$, then $\|D\|_\infty\le1/2+d$ by inspecting
+the successive constant pieces of the counting staircase.
+On $d\le.21$ the map $x_i\mapsto i-(r*D)(y_i)$ sends the closed box
+strictly into itself. It is continuous by continuity of $R$.
+Brouwer's theorem gives a zero, and any ordered zero has
+$d\le.295(1/2+d)<.21$ after solving the first inequality.
+The roots are uniformly separated in the quantile coordinate.
+
+The quantile Jacobian of $T(y_i)$ has entries
+$\delta_{ij}T'(y_i)/a_i-r(y_i-y_j)/a_j$.
+Its diagonal dominance margin, since $r(0)>0$, is
+\[
+ m_i=T'(y_i)/a_i-\sum_j |r(y_i-y_j)|/a_j.
+\]
+We show it is bounded below uniformly on the box for large $N$.
+On a sequence with $\min(x_i,N-x_i)\to\infty$, $a_i\to\infty$
+and $T'=N\rho+r'*D$. Thus the first term tends to one.
+On a bounded rapidity window the quantile mesh in rapidity tends
+uniformly to zero and the sum converges there to
+$\int |r|$, restricted to that window. Indeed $N\rho$ varies by a
+bounded absolute amount per quantile unit since $|\rho'|/\rho$ is
+bounded; hence one cell's rapidity length equals
+$(1+o(1))/a_j$ uniformly on the window. The omitted terms are
+uniformly small on enlarging the window: place intervals of quantile
+radius $.04$ about the distinct atoms. They are disjoint, inside
+$(0,N)$, and of rapidity lengths comparable to $1/a_j$ with bounded
+rapidity diameters, since $N\rho(x^{-1}(z))\asymp\min(z,N-z)$.
+The exponential majorant of $r$ integrated on these intervals bounds
+the tails. Hence the bulk limiting margin is $1-\|r\|_1$.
+
+On a bounded left edge take a subsequence on which
+$x_i\to x\ge.79$ and all the fixed-index $x_j\to v_j$. Write
+$\nu=\sum_j\delta_{v_j}$. The tail asymptotics give
+$a_i\to\alpha x$ and
+$y_j-y_i\to\alpha^{-1}\log(v_j/x)$. The preceding truncation for
+the absolute term and integration by parts against the uniformly
+bounded staircase for the signed term give
+\[
+ \lim\alpha m_i
+ =\alpha+\frac1x\int_0^\infty h(v/x)(\nu-dv)
+       -\sum_j\frac{|h(v_j/x)|}{v_j}.
+\]
+For the signed integral, use the primitive
+$\#\{v_j\le v\}-v+1/2$, of norm at most $.71$.
+Its contribution in absolute value after division by $x$ is at most
+$.71(.95)/x$. For the last sum use $b=1/2$, below every atom.
+The primitive $\#\{v_j\le v\}-(v-b)$ for $v\ge b$ vanishes at
+$b$ and is bounded by $.71$. Integrating by parts and adding the
+Lebesgue term bounds the sum by
+$.786+(.71/b)(b/x)\operatorname{TV}_{[b/x,\infty)}(|h|/v)$.
+Thus the total possible deficit is at most
+$.71(.95)/.79+.786+1.42(.5668)<2.45<8/3$.
+The right edge follows by reflecting the quantiles around $N/2$.
+All potential sequences of vanishing margins have been ruled out.
+Averaging the Jacobian along a segment of the convex box preserves
+strict diagonal dominance with positive diagonal. The mean Jacobian
+and each individual Jacobian are invertible by the maximum-coordinate
+inequality. This proves uniqueness and regularity. Reflection now
+also gives $y_{N-i}=-y_i$.
+
+\subsection{Inclusion in the physical spin sector}
+Use the scalar ratios
+$S(z)=\sin(z+l)/\sin(z-l)$ and
+$R_0(z)=\sin(z-2l)\sin(z+l)/[\sin(z+2l)\sin(z-l)]$.
+Let $D_i=\prod_b S(iy_i-b)\prod_{j\ne i}R_0(i(y_i-y_j))$.
+For $M=N-1$ the integrated phases give
+$D_i=q\,e^{2\pi iT(y_i)}=1$: the phases of $S,R_0$ start at
+$q,q^{-1}$ at negative imaginary infinity, and $R(0)=1/8$.
+By regularity the roots perturb to $D_i=-Kq$ for
+$K$ near $q^3$ and sites near zero.
+
+Append one site at $iB$ with $B\to+\infty$, and two roots with
+bounded differences from that site. For the full $N+1$ sites and
+$N+1$ roots the ordinary neutral equations of \cite{caps} are
+$D_i=-K$. In the limit they split into the finite equations
+$D_i=-Kq$ just given and the one-site, two-root equations with the
+same right side $L=-Kq$. This uses the reciprocal limits of $S,R_0$
+at the two imaginary ends. If $z,z'$ are the two root multiplicative
+coordinates divided by that of the remote site, the equations are
+$F(z,z')=F(z',z)=0$, where
+\[
+ F(z,z')=(z-q^{-1})(z-q^2z')(z-q^{-1}z')
+            -L(z-q)(z-q^{-2}z')(z-qz').
+\]
+For generic $L$ take the two roots of $Z^2-AZ+C$ with
+\[
+ A=\frac{(q^2+q)L^2-1+q^3}{(L-1)(L+q)},\qquad
+ C=-\frac{q(L^2-1)A+1-q^2L^2}{q^2-L^2}.
+\]
+These roots solve both equations. An algebraic verification is to
+substitute $z'=A-z$ into $F$, replace
+$z^2$ by $Az-C$ and $z^3$ by $(A^2-C)z-AC$; both coefficients
+vanish on inserting $A,C$ and $q^4=-1$. Regularity and generic
+avoidance of exceptional root and site ratios can be certified at a
+single specialization in the residue field $\mathbb F_{41}$:
+$q=3$, $L=6$ give $A=12,C=18$ and $z=16,z'=37$.
+The two rows of the derivative matrix are $(4,13),(33,25)$ and its
+determinant is $40$. Neither root nor their ratio is in
+$\langle3\rangle$. All rational denominators here are units.
+The products of the excluded factors, the discriminant and the
+Jacobian (squared where needed for symmetry) are rational functions
+of $L,q$. These computations prove they do not vanish identically.
+The implicit function theorem for the two regular blocks now lifts
+the full roots for all sufficiently small nonzero $e^{-2B}$ at
+generic $K$ near $q^3$ and generic small finite-site perturbations.
+The small parameter can be complex for this argument. To see why a
+possible middle root at a homogeneous site causes no generic
+coincidence, use the simple roots as local labeled functions of
+the site rapidities. Permuting the sites fixes each labeled function
+by local uniqueness, so all its site derivatives coincide at
+homogeneity. Translating all sites by the same additive rapidity
+translates every root by that amount. Each derivative is therefore
+$1/N$. Varying one site separates the middle root from that site
+and from every stationary site for $N>1$.
+
+We recall why this full on-shell rational function is an eigenvalue.
+The common-twist finite-jet trace and all-row-moment theorem of
+\cite{caps} hold for generic sites and generic common twist. At a
+regular simple solution avoiding the site and pair singularities the
+ordinary residue is $W/J\ne0$. In the rational expression for the
+three-term eigenvalue the triangular comparison in the proof of
+isolation of the ordinary term in \cite{caps} implies that two equal
+functions have root polynomial quotient invariant under multiplication
+of the argument by $i$. In detail, after the lower coefficients are
+matched, in degree $k$ not divisible by four its determining
+multiplier is
+\[
+ K(a-a^7)+(a^5+1-a^7-a^6)+K^{-1}(a^4-a^6),\qquad a=q^k .
+\]
+Its coefficient of $K$ is nonzero. At degrees divisible by four one can
+match by a series in the fourth power, which preserves the rational
+expression. Only finitely many twist values are excluded since $q^8=1$.
+A pole of the resulting quotient requires a full four-element orbit
+in its denominator. Our finite roots approach the positive ray,
+remain separated, and have no such orbit. The remote group is at a
+separate magnitude and has only two members. Thus there are no poles
+and the equal degrees force identical root polynomials. All labelings
+give the same nonzero ordinary contribution and every other
+exponential base is different for generic $u$. Powers of a finite
+matrix can have an uncancelled exponential base only at an eigenvalue,
+by its Jordan form. Since the rows commute, simultaneously
+triangularize them. Their finitely many diagonal entries are
+meromorphic functions of $u$. One of them agrees identically with the
+full rational expression, since their product of differences vanishes
+at every generic $u$. A character of a finite commuting family present
+on its diagonal has a common eigenvector, by restriction to its
+simultaneous primary space. These statements apply on the zero-charge
+space, where both neutral caps and their row products lie.
+
+To locate this character in the remote-site filtration, evaluate the
+same row at $u=iB/2$. For the local spin rule in \cite{caps}, the
+limits at positive and negative imaginary arguments have diagonal
+no-exchange entries $t^{-2am}$ and $t^{2am}$, for auxiliary spin $a$
+and site spin $m$. At the positive end the only off-diagonal move
+takes $(+,-)$ to $(-,+)$; at the negative end the reverse move is the
+only one. These assertions follow by substituting the limiting
+weights $a_{\rm loc},b_{\rm loc}\to0$, $h_{\rm loc}\to1$,
+$(d_{\rm loc},e_{\rm loc})\to(t^2,t^{-2})$ at the negative end
+and the reciprocal pair at the positive end into the local rule.
+In particular the rows at the intermediate evaluation and at fixed
+$u$ are triangular in the last site's spin in the limit. On its
+diagonal block of extra spin $m$, the remaining charge is $-m$.
+At the intermediate evaluation the extra auxiliary spin cannot
+change if the extra-site spin stays fixed. The same-oriented
+triangular ordinary-site factors admit no closed auxiliary cycle
+with any exchange. The intermediate diagonal block is therefore the
+scalar $1+K^{-1}t^{4m}+Kt^{-4m}$.
+The three limiting scalar TQ terms, in the order of $K$, central,
+$K^{-1}$, are $iK,1,-iK^{-1}$. For example the bare first-site
+ratios on the $N$ ordinary sites and the remote site tend to
+$q^5$ and $q^{-5}$ respectively, and the first root ratios
+on the $N-1$ ordinary roots and two remote roots to $q^{-1}$ and
+$q$ respectively. Including the coefficient $(-1)^{N+1}K$ gives
+$(-1)^{N+1}K q^{5(N-1)}q^{3-N}=iK$.
+The third term gives $(-1)^{N+1}K^{-1}q^{3(N-1)}q^{N-3}=-iK^{-1}$.
+The central bare site ratio has limit $-q^{\pm4}=1$ and its
+root ratios have total shift zero. For generic $K$ this
+intermediate character singles out $m=+1$ since $t^4=-i$.
+Take a convergent subsequence of unit common eigenvectors. Its
+first nonzero component in the triangular filtration must lie on
+that block by the intermediate equation. At fixed $u$ the
+induced diagonal row on this quotient has spin twist $K^{-1}t^2$
+on the ordinary sites. Taking $K\to q^3=t^2$ yields twist one
+and charge $-1$. In the TQ quotient at fixed $u$ the extra bare
+and root phases in the first and third terms are
+$q^{-5}q^2=q^{-3}$ and $q^{-3}q^{-2}=q^{-5}$ respectively.
+They give precisely \eqref{gp:tq}. Meromorphic identities first
+obtained at generic $u$ remain valid at $l$ by continuation:
+multiply by the common site denominator and interpolate the
+numerator polynomial at generic arguments to pass to limits.
+The norm-bounded finite-row matrices have the corresponding
+eigenvalue at confluence, by continuity of their characteristic
+polynomials. The same argument works with finite sites still
+perturbed.
+
+\paragraph{The full physical one-defect sector.}
+For an occupied subset $O$ of $k$ rim ports, the charge-one spin
+space is zero unless $k$ is odd. If $k$ is odd, its basis consists
+of the sign words with $(k-1)/2$ minus signs. A one-defect rim
+pattern on $O$ consists of one through strand and arcs avoiding it.
+Cycle the list to start immediately after the through strand.
+For an arc whose left endpoint is $i$ and right endpoint $j$ in
+this order, the oriented insertion in the all-plus product is
+$p\,\sigma^-_j+p^{-1}\sigma^-_i$. For an arc crossing the chosen
+linear seam $j$ is interpreted modulo $k$. The product over arcs
+is therefore exactly Morin-Duchesne and Saint-Aubin's map, formula
+(12), at $d=1$, twist parameter $v=1$ and $u=p$. In charge minus
+one, negate the spins in the charge-one formula with $u=p^{-1}$.
+This gives left-spin coefficient $p^m$ in the same cyclic order.
+No seam displacement contributes a factor since $v=1$.
+Their Theorem~4.5 gives factors
+$2i\sin((\pi-\lambda)(j+1/2))$ for $1\le j\le(k-1)/2$ and
+$u=e^{i\lambda/2}$. For $\lambda=\pm\pi/2$ all these factors have
+modulus $\sqrt2$, so this is a vector-space isomorphism on each
+occupied subset. When $k=1$ the determinant is the empty product.
+Taking the direct sum proves that there are no additional charge
+one or charge minus one states outside the one-defect representation.
+
+Intertwining for the dilute row can be seen by concatenating its
+oriented diagrams. Moving a vacant port across an occupied port
+carries that spin with it. Creating a cup on vacant ports gives
+the indicated cup tensor, and a cap contracts the same tensor.
+The ordinary strand straightening has unit scalar since the two
+turns are opposite. A contractible closed strand has summed
+orientation weight $p^2+p^{-2}=0$. An essential closed strand
+cannot coexist with the through strand. These rules are exactly
+the local spin weights with the unoriented coefficients retained
+in each diagram. Thus the direct sum intertwines the whole
+homogeneous row; the occupied subsets need not be invariant
+under the row itself.
+
+The inclusion of the selected eigenvalue therefore implies
+$|\Lambda(l)|\le\rho_N$, where $\rho_N$ is the one-defect spectral radius.
+\subsection{The signed cap pressure at fixed width}
+Let $Z_H(s)$ denote the vacant-to-vacant annular partition over $H$
+rows with activity $s x^{|P|}$ per essential polygon and zero
+activity per contractible polygon. Let $B_H$ be the unadorned
+one-strand crossing sum over all terminal ports from a fixed initial
+port. We use two facts of \cite[geometric estimates for cylinders]{uniformmarked}.
+Every subset hard-core partition at $s=-\sqrt2$ is strictly positive,
+and $0<B_H\le Z_H(-\sqrt2)$. The latter follows from the real flux
+identity with a source at that initial port: a crossing excludes
+every essential loop, and the remaining terms are nonnegative
+arch contributions with their compatible signed polygon partitions.
+
+For completeness, positivity for all subsets implies zero-freeness
+on $|s|\le\sqrt2$. Write $Q_A(\mathbf z)$ for the hard-core
+partition on a finite set $A$ with individual activities $z_i$,
+and $r_i=\sqrt2 x^{|P_i|}$. For $i\in A$, deletion gives
+\[
+ Q_A/Q_{A\setminus i}
+ =1+z_i Q_{A\setminus N[i]}/Q_{A\setminus i}.
+\]
+Here $N[i]$ is the closed incompatibility neighborhood. Induct on
+$|A|$. By deleting all neighbors of $i$ one at a time and using
+the lower bounds already proved for smaller ratios, the modulus
+of the added term is bounded by
+$r_i Q_{A\setminus N[i]}(-\mathbf r)/Q_{A\setminus i}(-\mathbf r)$.
+This is $1-Q_A(-\mathbf r)/Q_{A\setminus i}(-\mathbf r)<1$.
+Consequently the modulus of the displayed full ratio is at least
+its strictly positive value at $-\mathbf r$, closing the induction.
+In particular $Z_H$ has an analytic logarithm vanishing at zero.
+For $s$ real in $[-\sqrt2,0]$, deletion of a marked polygon also
+gives $Z_H'(s)\ge0$, since the compatible subpartition at $s$ is
+positive by zero-freeness and continuity from zero.
+
+At fixed $N$, the holomorphic functions $H^{-1}\log Z_H(s)$ are
+locally bounded in $|s|<\sqrt2$. Indeed the real parts are bounded
+above by a constant depending only on $N$. The underlying graph
+has $O(NH)$ edges, and selecting a subset of its edges determines
+the disjoint polygon collection. Each collection has weight of
+modulus at most $2^{O(NH)}$ there. Borel--Carath\'eodory on any
+two nested disks then bounds the whole logarithm divided by $H$
+on the smaller one. At positive real $s$ the finite positive
+annular link row is primitive and the vacant state is accessible,
+as proved in \cite{caps}. Hence $Z_H(s)^{1/H}$ tends to its Perron
+root. By Vitali's theorem $H^{-1}\log Z_H$ converges on compact
+subsets of the disk to a holomorphic function; denote its
+exponential by $L_N(s)$. There is an explicit irreducibility check in honeycomb row
+coordinates. One row has cyclic edges $U_iD_i,D_iU_{i+1}$,
+an incoming port at $U_i$ and an outgoing port at $D_i$.
+All indices are modulo the number of rim ports. Unaffected occupied
+ports may be propagated along $U_iD_i$. In a state having
+at least one cup, take its defect $d$ and the next occupied port
+$j$ in clockwise order. Connect $U_d$ to $U_j$ through their
+vacant interval in this row while propagating the spectators.
+The defect joins one end of a cup, its former partner becomes
+the defect and the occupied count falls by two. No component
+closes. This reaches a single seed in finitely many rows.
+In the opposite construction remove inclusion-minimal cups of a
+desired pattern one at a time without changing its defect, and
+construct them in reverse order from the corresponding seed:
+to create a cup between two vacant output ports $D_i,D_j$ join
+them across the intervening vacant interval of the row, retaining
+the spectators. Minimality on deletion guarantees that the interval
+is vacant on insertion. A lone seed can move from $d$ to $d-1$
+via $U_dD_{d-1}$ or stay at $d$ via $U_dD_d$. All these row
+histories have positive weight. This proves irreducibility and
+aperiodicity; in particular the Perron eigenvalue is simple and
+strictly dominant in the full charge $+1$ and $-1$ sectors at
+homogeneous twist one.
+It follows that $B_H^{1/H}\to\rho_N$ from any fixed initial port.
+The inequalities just proved imply
+\begin{equation}\label{gp:pressure}
+ \rho_N\le L_N(s),\qquad -\sqrt2<s<0 .
+\end{equation}
+
+\subsection{Continuation through negative loop weights}
+Put $K=e^{2\pi i\delta}$ and $s=K+K^{-1}$. The full neutral real
+equations have $N$ roots and consecutive labels
+$T(y_i)=i-1/2+\delta$. At $\delta=1/4$ their unique ordered
+solution is regular by \cite[real counting branch]{caps}. On the
+positive-$s$ side neighboring that point its physical-row function
+$F(l)$ equals $L_N(s)$ by the cap-selected coefficient theorem of
+\cite{caps}. Consequently this equality holds as a holomorphic
+germ at $K=i$.
+
+Take the irreducible complex algebraic curve through this ordinary
+point in labeled root coordinates $z_i=e^{-2y_i}$ and $K$,
+defined by the rational full equations $\prod S\prod R_0=-K$.
+The regular Jacobian makes that point smooth with $K$ a local
+coordinate. On the smooth projective normalization of the
+component, the nonconstant map $K$ to the Riemann sphere is finite.
+Complex conjugation of the root coordinates accompanied by
+$K\mapsto1/\bar K$ preserves the equations, by inversion of the
+scalar phase ratios. This antiholomorphic involution preserves
+the chosen component by uniqueness of its germ and lifts to its
+normalization. The physical-row rational function extends
+meromorphically there, including at apparent poles of individual
+summands by polynomial interpolation as above. Let $U$ be the
+connected component of the preimage of $|K+K^{-1}|<\sqrt2$
+containing the ordinary vacuum point. On $U$ the identity theorem
+gives $F(l)=L_N(K+K^{-1})$.
+
+We verify that the chosen component reaches the required electric
+endpoint. For $1/4\le\delta<3/8$ write $s'=4\delta/3$.
+For each ordered real consecutive solution let
+$d=\max_i|x_i-(i-1/2+s')|$. The staircase
+$\#\{j:y_j\le y\}-x(y)+s'$ has norm at most $1/2+d$, including
+at the exterior intervals since $0\le s'\le1/2$.
+The density equation and integration by parts at the roots give
+$d\le\|r\|_1(1/2+d)$ and hence $d<.21$. Thus all neighboring
+quantiles are separated, the lower edge stays away from zero, and
+all except the last stay away from $N$. If the last rapidity $Y$
+escaped to positive infinity at a fixed interior parameter, its
+counting equation, with self contribution $R(0)=1/8$ and all
+other contributions tending to $1/4$, would force $\delta=3/8$.
+Therefore on any closed parameter subinterval below $3/8$ the
+retained real configurations stay in a compact subset of the
+ordinary positive, distinct root torus.
+
+On the real fixed locus in $U$ retain positive ordered configurations
+with those consecutive labels. These conditions are relatively open
+since the integer labels are locally constant and the coordinates
+are strictly separated; they are relatively closed over the given
+compact parameter intervals by the preceding bounds, properness of
+normalization and the fact that components of an open Riemann surface
+are closed in that surface. The real fixed locus of an antiholomorphic
+involution at a fixed point is locally a smooth real curve (choose
+a holomorphic coordinate with real structure conjugation). For an
+interval with regular retained fibers at both ends, the retained
+preimage is consequently a compact real one-manifold with boundary
+at the two fibers. Its total number of boundary points is even.
+Even at an interior ramification the normalized real locus has no
+boundary. The fiber at $\delta=1/4$ has precisely one retained point
+and is regular there. Thus every regular upper endpoint has an odd
+number of retained points. Critical values are finite and are reached
+by compactness. In particular there are retained points tending
+to $\delta=3/8$ within $U$.
+
+Figure~\ref{fig:escape} follows the ordered neutral roots at three fixed
+circumferences as the twist increases toward its endpoint.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/data-twist-escape.pdf}
+\caption{At width 7 one of the seven neutral roots separates as
+the twist gap $\varepsilon=3/8-\delta$ decreases. The six marks at
+right in the first panel are the independently computed magnetic roots.
+The second panel plots $e^{-2Y}/\varepsilon$ at widths 5, 7 and 9.
+The dashed lines are the reciprocals of the coefficients in
+\eqref{gp:escape-coefficient}.}\label{fig:escape}
+\end{figure}
+
+At any such point the exact last equation reads
+\[
+ \tfrac38-\delta
+  =N\int_Y^\infty p_1(v)\,dv
+       +\sum_{i<N}\int_{Y-y_i}^\infty r(v)\,dv .
+\]
+Set $a=\sin(2l)$. For $v\ge0$ one has
+$p_1(v)\ge(2a/\pi)e^{-2v}$ and
+$r(v)\ge-2(1-a)e^{-2v}/\pi$. For the latter use
+$\pi r(v)=[a-(1-a)\cosh(2v)]/
+ [\cosh(2v)(\cosh(2v)-a)]\ge-(1-a)/\cosh(2v)$.
+The quantile bound gives $Y>0$ for sufficiently large $N$.
+With $g_N(v)=\exp(2x^{-1}(N-v))$ decreasing, the remaining
+right-tail quantiles are at least $j-.21$ in increasing order
+$j=1,\ldots,N-1$. Thus
+\[
+ \int_0^N g_N(v)\,dv-\sum_{i<N}e^{2y_i}
+ \ \ge\ \int_0^{.79} g_N(v)\,dv-g_N(.79).
+\]
+Indeed charge the terms with $j\ge2$ to the preceding unit
+interval ending at $j-.21$. The density tail gives
+$g_N(v)=(c+o(1))N^{3/4}v^{-3/4}$ uniformly on $0<v\le.79$,
+so this lower bound exceeds $c' N^{3/4}$. Also
+$\int_0^N g_N=N\int e^{2y}\rho(y)dy=Na/(1-a)$, since the
+density transform is $(2\cosh(l t)-1)^{-1}$ at $t=-2i$.
+The last equation implies
+$3/8-\delta\ge c''N^{3/4}e^{-2Y}$. At fixed sufficiently
+large $N$, $Y$ must therefore escape. The other roots converge
+to the unique real magnetic solution, since each is compact,
+its label tends to $i-1/8$, and the last root contributes zero
+to its equation. Denote their limiting values by $y_i^*$. For each
+$k=1,2$ the explicit kernel gives
+$\int_v^\infty p_k(u)\,du=(\sin(2kl)/\pi)e^{-2v}+O(e^{-4v})$
+as $v\to\infty$, by expanding the denominator in $e^{-2v}$ and
+integrating. At fixed $N$ the retained roots are bounded, so the
+remainders from the finitely many terms of the last equation are
+$O_N(e^{-4Y})$. Since $\sin(4l)=1$, it follows that
+\begin{equation}\label{gp:escape-coefficient}
+ \lim_{\delta\uparrow3/8}e^{2Y}(3/8-\delta)
+   =\frac{N a-(1-a)\sum_{i<N}e^{2y_i^*}}{\pi}
+\end{equation}
+along the retained points. The lower bound just proved makes this
+coefficient positive for all sufficiently large $N$.
+
+In the neutral TQ function the departing root
+contributes $q,q^{-1},1$ to the ratios of the first, third and
+middle terms. Since $K\to q^3$, the limiting coefficients are both
+$(-1)^{N-1}$ in the outer two terms. Interpolation at generic $u$
+again gives convergence at $u=l$ to \eqref{gp:tq}.
+
+Along the chosen sequence the equality in $U$ and
+\eqref{gp:pressure} give $\Lambda(l)\ge\rho_N>0$. Spectral
+inclusion gave $|\Lambda(l)|\le\rho_N$. This proves equality.
+Primitivity gives a simple eigenvalue on the positive link space
+and hence on its isomorphic spin space. Near the homogeneous point
+the implicit-function continuation of the roots is an analytic
+simple eigenvalue branch at $u=l$ by the inclusion above. Its
+one-dimensional eigenspace and dual eigenspace are invariant under
+the commuting rows. This proves Theorem~\ref{gp:perron}.
+
+\FloatBarrier
+\section{The missing-root residue and the magnetic current}\label{cu:section}
+Deleting one vacuum root and moving its neighbours produce two distinct
+terms in the logarithm of the residue ratio. A reflection identity
+then relates the square of the summed current to a capped matrix
+element, whose normalization is determined in Section~\ref{gc:sec}.
+
+Let $l=\pi/8$, $\alpha=8/3$, $r=p_1-p_2$, and $x(y)=NF(y)$, with
+$F,\rho,p_k$ as in Section~\ref{ct:products}. In this section
+$a(y)=N\rho(y)$ and
+\[
+ L_k(y)=\log\{4(\sinh^2 y+\sin^2(kl))\},\qquad
+ g=L_0+L_2-L_1.
+\]
+For a vector $\boldsymbol y$ of $m$ distinct roots define
+\[
+ T(y)=N\int_{-\infty}^y p_1+\sum_{j=1}^m R(y-y_j),
+ \quad E(y)=\#\{j:y_j\le y\}-x(y),\quad a_j=a(y_j).
+\]
+Use the following form of the absolute ordinary residue, with
+the bracket $[u]=2\sin u$:
+\begin{equation}\label{cu:residue}
+ {\cal A}(\boldsymbol y)=
+ \frac{\exp\{\sum_{i<j}g(y_i-y_j)-N\sum_i L_1(y_i)\}}
+      {(2\pi)^m\,\prod_i a_i\,|\det H|},\qquad
+ H_{ij}=\mathbf1_{i=j}\frac{T'(y_i)}{a_i}
+                   -\frac{r(y_i-y_j)}{a_j}.
+\end{equation}
+The derivative $T'$ holds the atoms fixed. This expression for the
+Gaudin denominator follows by differentiating the equations
+$T(y_i)=\text{constant}$ in the quantile variables $x(y_j)$.
+The logarithmic phase derivatives multiply each rapidity Jacobian
+row by $2\pi$ in modulus. The numerator is the modulus of the
+ordinary product of single-site and pair factors of \cite{caps}.
+
+\begin{theorem}[Ratio of the two ordinary residues]\label{cu:ratio}
+Let $\boldsymbol Y$ be the $N$-root vacuum solution
+$T(Y_i)=i-1/2+\delta_0$, $\delta_0=1/4$, of \cite{caps}.
+Let $\boldsymbol y$ be an ordered $(N-1)$-root solution of
+\eqref{ct:real-eqn}. For all sufficiently large $N$ the latter
+solution is unique and has nonsingular Jacobian. With the normalization
+in \eqref{cu:residue},
+\[
+           d_N=\frac{{\cal A}(\boldsymbol y)}
+                          {{\cal A}(\boldsymbol Y)}
+               =N^{13/24+o(1)} .
+\]
+\end{theorem}
+
+\begin{proof}
+The existence, uniqueness and regularity of the missing-root configuration
+follow from Theorem~\ref{gp:perron}. In its proof the quantile
+Jacobian has positive diagonal and a strict diagonal dominance
+margin uniform in sufficiently large $N$ on the cube of radius $.21$.
+The analogous vacuum margin is the estimate of \cite{caps}.
+We record why the determinants have identical logarithmic terms.
+For either endpoint list put $d_i=T'(y_i)/a_i$ and
+$H=\operatorname{diag}(d_i)(I-B)$,
+$B_{ij}=r(y_i-y_j)/(d_i a_j)$. The two dominance estimates give
+$d_i-\sum_j |r(y_i-y_j)|/a_j\ge c>0$. Moreover $d_i$ is uniformly
+bounded above since $T'=N\rho+r'*E$, the discrepancy is bounded,
+and $\inf_i a_i>0$. Hence
+$\|B\|_\infty\le 1-c/\sup_i d_i\le q<1$ uniformly.
+In either list $a_i\log d_i$ is bounded and tends to zero in
+bulk sequences. Indeed $r'*E$ is bounded and tends to zero locally
+at a bulk atom. For the missing-root list the latter follows
+from the cell averaging in Lemma~\ref{ct:real}: the centered
+staircase converges weakly to zero on compact rapidity windows,
+and $r'$ has integrable tails. The vacuum version is the bulk
+counting estimate of \cite{caps}. The same reasoning works for
+each fixed positive derivative $r^{(j)}$. Both lists satisfy
+the harmonic averaging rule
+\[
+ \sum_i \frac1{a_i}=(2/\alpha+o(1))\log N .
+\]
+In fact $x(y_i)=i+O(1)$, the two end quantiles stay uniformly
+positive distances from $0,N$, and $a(x^{-1}(v))\sim\alpha v$
+when $v/N\to0$, with the reflected relation at $N$. Outside
+the first and last $K$ layers and between quantiles $K$ and
+$\epsilon N$ the weights are consequently
+$(1+o_{\epsilon,K}(1))/(\alpha i)$ at the left, with an analogous
+harmonic sum at the right. The other two contributions are
+$O_K(1)$ and $O_\epsilon(1)$. Sending $\epsilon\downarrow0$ and
+$K\to\infty$ proves the assertion. This argument also shows that
+multiplication of $1/a_i$ by any bounded array with common bulk
+limit $b$ gives total $(2b/\alpha+o(1))\log N$.
+
+For any fixed $k$,
+$a_i(B^k)_{ii}\to r^{*k}(0)$ in the bulk. For $k=1$ this is
+immediate. For larger $k$ truncate successive rapidity differences
+in the matrix product to a fixed compact interval. In that interval
+$d_j\to1$, and the quantile grid with weights $1/a_j$ gives
+Lebesgue measure by Riemann summation. The exponential kernel tails
+allow the truncation to be removed in each of the finitely many
+factors by integrating an exponential majorant on the disjoint
+quantile intervals of radius $.04$ used in Section~\ref{gp:section}. Furthermore
+$a_i|(B^k)_{ii}|\le C q^{k-1}$, by summing the first $k-1$
+factors in row norm and bounding $a_iB_{ji}$ in the last one.
+The absolutely convergent expansion
+$\log\det(I-B)=-\sum_{k\ge1}\operatorname{tr}(B^k)/k$,
+the harmonic averaging rule and dominated convergence now give
+\[
+ \log|\det H|=
+   -\frac{2\log N}{\alpha}\sum_{k\ge1}\frac{r^{*k}(0)}{k}
+     +o(\log N)
+\]
+on both lists, since $\sum_i\log d_i=o(\log N)$. Thus the ratio
+of the two quantile determinants contributes $o(\log N)$ to
+its logarithm.
+
+It remains to control the product
+$\Phi=\sum_{i<j}g(y_i-y_j)-N\sum_i L_1(y_i)-\sum_i\log a_i$.
+For these kernels $g*\rho=L_1$, the force identity of the
+cap-coefficient asymptotics in \cite{caps}; the additive constant
+is fixed by $g(y),L_1(y)=2|y|+o(1)$ at infinity.
+Delete the largest vacuum root $Y=Y_N$. The vacuum endpoint bounds
+give $Y=(\log N)/\alpha+O(1)$, $a(Y)\asymp1$, and a rapidity gap
+bounded away from zero to the penultimate root. The change in
+$\Phi$ on deletion is
+\[
+ N L_1(Y)-\sum_{i<N}g(Y-Y_i)+\log a(Y)
+             =2\sum_{i=1}^N Y_i+O(1).
+\]
+To see this, the test $2|Y-y|$ contributes the displayed sum and
+a continuum correction $4N\int_Y^\infty(y-Y)\rho(y)\,dy=O(1)$.
+The difference $g-2|\cdot|$ has a logarithmic singularity at zero
+and bounded variation outside each fixed neighbourhood of zero.
+In a sufficiently small neighbourhood there are no retained atoms
+and $N\rho$ is bounded, making its integral finite uniformly.
+Truncating the test and applying the uniform bound on the vacuum
+discrepancy controls the rest. At twist $\delta=0$ the vacuum sum of
+rapidities is zero by symmetry. For $0\le\delta\le1/4$ the vacuum
+bulk Jacobian theorem of \cite{caps} gives
+$\partial_\delta x(Y_i)=4/3+o(1)$ in the bulk, uniformly bounded
+over all layers and twists. Harmonic averaging therefore gives
+$\partial_\delta\sum_iY_i=(2/\alpha)(4/3)\log N+o(\log N)$
+uniformly. Write $s_0=4\delta_0/3=1/3$. The deletion thus
+contributes $(4s_0/\alpha)\log N+o(\log N)$.
+
+Interpolate the positions of the remaining $N-1$ roots, keeping
+their labels consecutive. Put $G_0=T_{\rm vac}-1/4$,
+$G_1=T_{\rm mag}-3/8$, and $G_v=(1-v)G_0+vG_1$ for $0\le v\le1$.
+Let $s=(1-v)s_0+vs_1$, $s_1=1/2$. The identity
+$T=x+r*E$, together with the two staircase bounds, gives
+$|G_v-x+s|<0.21$. Thus all preimages of $i-1/2$, $1\le i<N$,
+lie at quantiles at least $0.62$ from either extreme. There is a
+crossing of each level, since $G_v$ crosses it between quantiles
+$i-1/2+s\pm0.21$. All such crossings have $G_v'>0$. Indeed
+$|G_v'-a|\le .71\|r'\|_1<.675$ by the centered staircase bounds
+and the total variation bound for $r$, and on the cells in question the asymptotic
+edge minimum of $a$ is at least $0.62\alpha$, while its bulk value
+diverges. Hence the crossing is unique, regular and depends smoothly
+on $v$. Write $z_i=z_i(v)$ for this preimage. The interpolated
+quantile gaps are at least $0.58$. The endpoint local bulk staircase
+limits show $G_v-x\to-s$ on every compact bulk rapidity window and
+that all fixed positive derivatives of the difference tend to zero,
+uniformly in $v$. Consequently
+\[
+ h_i=\partial_v x(z_i)=-(G_1-G_0)(z_i)\,a(z_i)/G_v'(z_i)
+          \longrightarrow s_1-s_0
+\]
+in the bulk and $h_i$ is uniformly bounded. The discrepancy
+$E_v(y)=\#\{z_j\le y\}-x(y)$ has endpoint limits $0,-1$ and
+bulk weak limit $-s$. For the latter, use the mean-zero unit-cell
+staircase $\lfloor G_v+1/2\rfloor-G_v$ in any fixed bulk window.
+The inverse mesh tends to zero and $G_v'/a\to1$ with bounded
+logarithmic derivative there, so its integral against a smooth test
+tends to zero. All bounds are uniform along sequences of $v$.
+
+For completeness consider the product force at an interpolated point.
+Differentiation gives $\partial_v\Phi=\sum_i h_i B_i/a(z_i)$, where
+\[
+ B_i=\sum_{j\ne i}g'(z_i-z_j)-
+ N\operatorname{pv}\!\int g'(z_i-y)\rho(y)\,dy-
+                      \frac{\rho'(z_i)}{\rho(z_i)} .
+\]
+We claim $B_i=2-4s+o(1)$ in the bulk and these forces are uniformly
+bounded. Split $g'=b+k$ with $k(y)=2\chi(y)/y$, where $\chi$ is
+smooth, compactly supported, even, and one near zero. Then $b$
+is smooth and odd with $b(\pm\infty)=\pm2$ and $b'$ integrable.
+The contribution of $b$ to the sum minus the integral is
+$2+\int b'(z_i-y)E_v(y)\,dy$. The boundary term $2$ comes from
+the missing atom at plus infinity. The integral tends to $-4s$.
+In any fixed edge layer the contribution of $k$ is bounded:
+within its compact support there are boundedly many atoms separated
+by a positive rapidity gap, and the continuum principal value is
+bounded after subtracting its central constant.
+
+On a bulk window put $f=G_v'$ and $f_i=f(z_i)$. The derivatives
+of $f-a$ tend to zero locally; oddness of $k$ gives an $o(1)$
+error on replacing the continuum density $a$ by $f$. Introduce
+the local coordinate $u=G_v(y)-G_v(z_i)$, which puts the atoms
+at integers. Write $y(u)$ for its inverse. The singular test
+$k(z_i-y(u))$ has principal part $-2f_i/u$. After adding
+$(2f_i/u)\psi(u/f_i)$ with a compactly supported even cutoff
+$\psi$ equal to one near zero, the remainder $R_i$ has
+$R_i(0)=-f'(z_i)/f_i$ by the inverse Taylor formula. Both the
+lattice sum omitting zero and the principal value integral of
+the subtracted odd function vanish. The compact support of the
+remainder has length $O(f_i)$, and $\|R_i''\|_\infty=O(f_i^{-2})$.
+Indeed in the rescaled variable $u/f_i$ the inverse has four
+bounded derivatives and first derivative bounded away from zero,
+because $f/f_i$ is bounded above and below and its first three
+derivatives are bounded on the fixed rapidity window. Taylor's
+formula with integral remainder after cancellation at zero therefore
+bounds the $C^2$ norm in that variable. A midpoint sum on the unit
+cells costs $O(1/f_i)$, giving lattice minus continuum for $k$
+equal to $-R_i(0)+o(1)=\rho'(z_i)/\rho(z_i)+o(1)$. The symmetric
+principal value is unchanged by the smooth inverse since the two
+excision widths have ratio tending to one. This proves the force
+claim, including uniform boundedness by the bulk and edge alternatives.
+
+Apply harmonic averaging to $h_i B_i$ and integrate in $v$. The
+resulting displacement contribution is
+\[
+ \frac{2}{\alpha}\log N\int_{s_0}^{s_1}(2-4s)\,ds+o(\log N)
+       =\tfrac1{24}\log N+o(\log N).
+\]
+All convergence used in this integration is uniform by the sequential
+bulk and edge bounds above. The factor $(2\pi)^m$ in \eqref{cu:residue}
+changes by a constant. Adding deletion, displacement and determinant
+contributions gives $(1/2+1/24)\log N+o(\log N)$, proving the theorem.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/data-residue-accounting.pdf}
+\caption{The line of slope $13/24$ in log circumference is anchored at $N=7$. The right panel decomposes the measured change in $\log d_N$ from $N=7$ to $127$ into deletion of the largest vacuum root, motion of the remaining roots and the quantile determinant. The constant $\log(2\pi)$ cancels in this difference.}\label{fig:residue}
+\end{figure}
+
+\subsection{Reflection and the summed current}
+Set $t=e^{3il}$ and $p=e^{-2il}$. Each spin slot has three basis
+vectors $|+\rangle,|0\rangle,|-\rangle$ of charges $1,0,-1$.
+Let $S_{<j},S_{>j}$ be the diagonal sums of the charges on the
+respective sides of $j$. Define $f|+\rangle=|0\rangle$,
+$f|0\rangle=|-\rangle$, $f|-\rangle=0$ and
+\[
+ F=\sum_j t^{-S_{<j}} f_j t^{S_{>j}},\qquad
+ X=2t^{-2}\sum_j t^{2S_{<j}}(|+\rangle\langle-|)_j t^{-2S_{>j}} .
+\]
+Here $F$ is a spin operator; the distribution function $F(y)$ above
+is always written with its real argument. Let $v_\pm$ be the sum
+of the states with one occupied slot of charge $\pm1$ and write
+$v=v_-$. Write $T_\pm$ for the homogeneous untwisted rows in the
+two one-defect charge sectors. Let $\Psi,\Lambda$ be the lower and
+upper disk vacuum caps. The site-moment construction of \cite{caps}
+has right vacuum twist $i$, left vacuum twist $-i$, empty coefficients
+one and $\Lambda\Psi=1$. At homogeneous sites specifically,
+$\Lambda=\Psi^{\mathsf T}\mathcal D$, where $\mathcal D$ reverses the
+slots and negates each spin. Transpose is bilinear throughout.
+The vacuum caps are linear combinations of disk-matching tensors,
+with a cup in linear order having coefficients $p^m$ for left spin
+$m=\pm1$ and opposite right spin.
+
+\begin{proposition}[A finite Ward identity]\label{cu:ward}
+For all integer $H\ge0$ in the untwisted one-defect rows,
+\[
+     \Lambda FX T_-^H v=2t^{-2}v^{\mathsf T} T_-^H F\Psi .
+\]
+If $P$ is the simple dominant Perron projection in the physical
+one-defect sector, then
+\begin{equation}\label{cu:square}
+  |v^{\mathsf T}P F\Psi|^2
+       =\tfrac12\,|\Lambda FXP F\Psi|\,v^{\mathsf T}Pv .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In the link representation a basis pattern consists of noncrossing
+paired occupied ports and a single unpaired strand, with vacant
+ports elsewhere. For an unoriented pattern $\alpha$ the charge
+$\pm1$ spin tensors $i_\pm(\alpha)$ orient its unpaired strand
+accordingly and sum both orientations of each cup as in the
+local spin rule of \cite{caps}. We first prove on each pattern
+\begin{equation}\label{cu:glue}
+  \Lambda FX\, i_-(\alpha)=2t^{-2}\Lambda F\,i_+(\alpha).
+\end{equation}
+It suffices by linearity to fix a disk-matching covector
+$\lambda$, an insertion slot $j$ in $F$ and an occupied subset
+in the input to $\lambda F_j$. An ordinary open test covector
+$\beta_+$ pairs all occupied ports except one, which has forced
+spin $+$. Its cups have their ordinary coefficients and none
+encloses the unpaired slot in the linear order.
+
+We claim that the restriction of $\lambda F_j$ to charge $+1$ is
+a linear combination of these open tests. If $\lambda$ is vacant
+at $j$, the input must have spin $+$ at $j$. If it is occupied,
+the input must be vacant there and the partner of $j$ has forced
+spin $+$. In both cases the remaining cups in the matching are
+unchanged apart from the Cartan factors. For a cup enclosing the
+forced spin the two factors contribute $t^{-2m}$, so its ordinary
+weight is multiplied to $p^m t^{-2m}=-1$ for either $m=\pm1$.
+A cup lying on one side of the forced spin retains its ordinary weight.
+When the defect moves to the partner of $j$, the two positions are
+either both surrounded or both unsurrounded by any remaining cup,
+by noncrossing. Any factor from the forced spin itself is a scalar.
+To remove an innermost enclosing cup, write
+$C^{\mathsf T}=p\langle+,-|+p^{-1}\langle-,+|$.
+On three slots $a<d<b$ the identity
+\[
+ \langle-,+,+|+\langle+,+,-|=
+ p C^{\mathsf T}_{a,d}\langle+|_b+
+       p^{-1}\langle+|_a C^{\mathsf T}_{d,b}
+\]
+holds because $p^2+p^{-2}=0$. All intervening ordinary cups are
+spectators. The new defect is at $a$ or $b$ and the number of
+enclosing cups decreases by one. Iteration proves the claim.
+
+Let $\beta_-$ denote the same open test as $\beta_+$ with its forced
+spin reversed. Then $\beta_+X=2t^{-2}\beta_-$ on charge $-1$.
+Indeed a contribution of $X$ at either end of a cup requires both
+its pre-insertion spins to be negative. The two choices cancel by
+$p t^2+p^{-1}t^{-2}=0$. Interior spectator cups have zero total
+charge, and any string contribution outside this cup is common to
+both choices. At the unpaired slot all cups lie on one side or
+the other and their total charge on each side is zero, giving
+exactly the coefficient $2t^{-2}$.
+
+Finally $\beta_- i_-(\alpha)=\beta_+ i_+(\alpha)$.
+To verify this, draw the open cap with its defect extended straight
+to the far boundary and glue it to $\alpha$ on the cylinder.
+With a through strand, every closed component is contractible, and
+the two orientations of that closed component give total weight
+zero. Otherwise there is just the single crossing strand. Its two
+directions have equal spin weights by the local turn rule and the
+untwisted seam. More explicitly its lift is a simple arc between
+two parallel boundary lines with parallel upward tangents at the
+two ends. Continue it above the upper line and return to the start
+below the lower line, using orthogonal segments to the right of
+its entire horizontal range. This produces a simple closed curve
+with all $-2\pi$ of its exterior return turn contributed by four
+right angles. Its original arc therefore has turn zero.
+This proves the claimed equality of contractions, and the
+linear-span argument proves \eqref{cu:glue}.
+
+At twist one the same unoriented row histories give $T_\pm^H v_\pm$
+in their respective link-to-spin realizations. Apply \eqref{cu:glue}
+termwise. The reflection of the local row weights gives
+$\mathcal D T_+\mathcal D=T_-^{\mathsf T}$, because reversing the
+order reverses the order of local factors, and spin negation implements
+local transposition at twist one by the local spin rule. Directly
+$\mathcal D F\mathcal D=F^{\mathsf T}$ and $\mathcal D v_+=v_-$.
+Together with $\Lambda=\Psi^{\mathsf T}\mathcal D$ this proves the
+finite identity. Dividing by the Perron eigenvalue to the power $H$
+and taking $H\to\infty$ gives
+$\Lambda FXPv=2t^{-2}v^{\mathsf T}PF\Psi$.
+For a rank-one projection, the identity
+$(aPb)(cPd)=(aPd)(cPb)$ holds for all rows $a,c$ and columns
+$b,d$. Apply it with $a=\Lambda FX$, $b=F\Psi$, $c=v^{\mathsf T}$,
+$d=v$, and take absolute values. The seed-to-seed coefficient
+$v^{\mathsf T}Pv$ is positive in the unoriented realization,
+and $|2t^{-2}|=2$. This proves \eqref{cu:square}.
+\end{proof}
+
+
+
+\FloatBarrier
+\section{Extracting the current from a capped row moment}\label{gc:sec}
+To use the residue in a walk count we need its normalization as a physical
+matrix element. We compute the same coefficient for an extra, widely
+separated site twice, first from its two remote roots and then from
+the projected spin row.
+
+
+Fix a sufficiently large odd $N$. All limits in this section take place
+at fixed $N$. Let $l=\pi/8$, $q=e^{2il}$, $v_0=e^{il}$ and $t=e^{3il}$.
+The bracket in this section is $[u]=2\sin u$. Put $w=e^{-B}$,
+$\zeta=K^{-1}$ and $\zeta_c=t^{-2}$. Append a site at rapidity $iB$
+to $N$ sites at zero. The two rows used below have arguments $iB/2$
+and $l$. They commute, since they have the same spin twist. Write
+$P_N$ for the Perron projection on the finite charge $-1$ space.
+
+\begin{theorem}\label{gc:physical}
+With the empty cap coefficient set equal to one at both ends and with
+the current operators $F,X$ of Section~\ref{cu:section}, one has
+\[
+             |\Lambda FXP_NF\Psi|=d_N/\sqrt2 .
+\]
+\end{theorem}
+
+\subsection{The ordinary residue at a separated site}
+For clarity, the scalar single-root and pair factors of the absolute
+residue at sites $b_j$ are
+\[
+ V(u)=-\frac1{[u-l][u+l]},\qquad
+ G(u)=-\frac{[u]^2[u-2l][u+2l]}{[u-l][u+l]} .
+\]
+The numerator is the product of $V$ over every site and root, and of
+$G$ over unordered pairs of roots. The denominator $J$ is the
+determinant of the derivatives, in the additive root variables, of
+the logarithms of the multiplicative equations. Thus the homogeneous
+absolute residue is precisely $\mathcal A$ of \eqref{cu:residue}.
+For $k$ sites put $T^0_k=|\tau_k(1)|/k!$, in the common-twist
+trace convention of \cite[Eq.~(7.2)]{caps}.
+Neutral ordinary coefficients have modulus $|W/J|/T^0_k$. The exact
+normalization and its separated-site asymptotic are
+\begin{align}
+ T^0_k(\mathbf b)&=
+ \frac{|Z_k(\mathbf b)|^2}{(2\sqrt2)^k
+     \left|\prod_{a<b} H(b_a-b_b)H(b_b-b_a)\right|},
+ \quad H(u)=[2l-u][3l-u],\label{gc:trace}\\
+ T^0_{N+1}(0^N,iB)&=\frac{w^{2N}}{2\sqrt2}
+               T^0_N(0^N)(1+o(1)).\label{gc:normal}
+\end{align}
+Indeed $|H(iB)H(-iB)|\sim w^{-4}$.
+The leading site coefficient of the Laurent polynomial $Z_{N+1}$
+is $Z_N\prod_{j\le N}e^{-ib_j}$. Simultaneous inversion reverses its two ends. The interpolation proof
+of this symmetry at the fusion nodes is given in Proposition~\ref{tag:current}.
+With the finite sites zero this gives
+$|Z_{N+1}(0^N,iB)|\sim w^{-N}|Z_N(0^N)|$.
+At $K=i$ the ordinary vacuum carries the entire normalized
+coefficient at its eigenvalue, equal to one by the vacuum fixed
+equations and $\Lambda\Psi=1$. This is the normalization obtained by
+continuation in the proof of \cite[Prop.~10.4]{caps}.
+Hence $T^0_N(0^N)=\mathcal A(\boldsymbol Y)$ for its $N$ real roots.
+
+Let $L=-Kq$ and $\delta=L-1$. At generic $\zeta$ near $\zeta_c$ the
+regular full root list of the separated-site construction in
+Section~\ref{gp:section} consists in the limit of $M=N-1$ finite
+roots $iy_j$ and two roots $iB+i\eta_1,iB+i\eta_2$.
+Define $z_a=e^{-2\eta_a}$. Order the latter so that
+$|z_1|\ge|z_2|$. The equations for their sum and product there give
+\[
+ z_1+z_2=i\sqrt2/\delta+O(1),\qquad z_1z_2=-1+O(\delta).
+\]
+Here $\zeta=\zeta_c/(1+\delta)$. In particular
+$|z_1/z_2|\sim2/|\delta|^2$. Put
+$S(u)=[u+l]/[u-l]$ and $R(u)=[u-2l][u+l]/([u+2l][u-l])$.
+For the two remote variables the limiting log Jacobian is
+\[
+ J_* = k_1 k_2 + h(k_1+k_2),\quad
+ k_a=(\log S)'(i\eta_a)=4\sin(2l)V(i\eta_a),\quad
+ h=(\log R)'(i\eta_1-i\eta_2).
+\]
+Indeed $(\log R)'$ is even and each pair derivative enters both its
+own diagonal and the opposite off-diagonal with opposite signs.
+As $\delta\to0$, $|k_a|\asymp|\delta|$ while
+$h=O(z_2/z_1)$ by rationality of $R$ in $e^{2iu}$ and its nonzero
+limit at infinity. Also $|G(i\eta_1-i\eta_2)|\sim|z_1/z_2|$.
+Since $16\sin^2(2l)=8$, this proves
+\begin{equation}\label{gc:tworem}
+ \lim_{\delta\to0}|\delta|^2
+  \left|\frac{V(i\eta_1)V(i\eta_2)G(i\eta_1-i\eta_2)}{J_*}\right|
+        =\tfrac14 .
+\end{equation}
+
+Let $c(w,\zeta)$ denote the normalized physical capped coefficient of
+this ordinary full root list. Its isolation for generic data uses
+the root-polynomial comparison of Section~\ref{gp:section}.
+To identify the coefficient, first take the Riesz projector for the
+cluster near $L_+$ of the intermediate row. At $w=0$ its range is the
+graph of a linear map on the finite charge $-1$ space, as calculated
+below. In graph coordinates the restriction of the row at $l$ tends
+to $T^{\zeta t^2}(l;\mathbf0)$. In a neighbourhood of critical
+twist this restricted matrix has one simple eigenvalue close to the
+physical Perron root, by Theorem~\ref{gp:perron}. A second contour,
+applied inside the first range, therefore has rank one for sufficiently
+small $w$ at fixed generic $\zeta$. The selected full TQ character
+has the limiting values of both selected blocks by
+Section~\ref{gp:section}. Its coefficient in a generic row moment
+is exactly the cap contraction of this joint projector. Indeed no
+other space can carry that same character since it would lie in
+the same one-dimensional joint range. Regularity of the roots and isolation of both contours
+allow finite sites to coalesce: one first perturbs all $N$ finite
+sites generically, takes the equality of the individual coefficients
+in the joint moment, and then specializes. This operation uses
+continuity in the sites at fixed nonzero $w,\delta$. The vacuum
+caps themselves are regular there by \eqref{gc:normal} for all
+sufficiently small $w$.
+
+At fixed $\delta$ the full Jacobian approaches the product of its
+finite block and $J_*$. All entries between blocks tend to zero
+by the logarithmic derivative formulas. The scalar factors between
+blocks are obtained from $|V(u)|\sim e^{-2|\Im u|}$ and
+$|G(u)|\sim e^{2|\Im u|}$. The $M$ factors from finite roots to
+the extra site have log modulus $-2MB+2\Re\sum_j y_j+o(1)$.
+The $2N$ factors from the remote roots to ordinary sites contribute
+$-4NB-2N\Re(\eta_1+\eta_2)+o(1)$. The $2M$ root-pair factors
+contribute $4MB+2M\Re(\eta_1+\eta_2)-4\Re\sum_jy_j+o(1)$.
+Consequently, writing $a(\zeta)$ for the finite absolute residue,
+\[
+ \lim_{w\downarrow0}\frac{|c(w,\zeta)|}{w^2}
+  =2\sqrt2\,e^{-2\Re\sum_j y_j}|z_1z_2|\,
+    \frac{a(\zeta)}{\mathcal A(\boldsymbol Y)}
+    \left|\frac{V(i\eta_1)V(i\eta_2)G(i\eta_1-i\eta_2)}{J_*}\right|.
+\]
+Set $L_m=1+\zeta t^{4m}+\zeta^{-1}t^{-4m}$ and $g=L_+-L_0$.
+Direct differentiation gives $|g/\delta|\to2\sqrt2$.
+The finite roots at $\delta=0$ are symmetric, hence sum to zero,
+and $a(\zeta_c)/\mathcal A(\boldsymbol Y)=d_N$. We deduce
+\begin{equation}\label{gc:scalar}
+ \lim_{\zeta\to\zeta_c}|g|^2\lim_{w\downarrow0}|c(w,\zeta)|/w^2
+     =4\sqrt2\,d_N .
+\end{equation}
+Both limits may be taken through ordinary regular values.
+
+\subsection{The same coefficient from the spin row}
+Use the extra site $iB$ at the end and set $w=e^{-B}$,
+$r=\sqrt w$, $\zeta=K^{-1}$. The tag row has argument $u=iB/2$.
+The traced row is analytic in $w$. Indeed $r\mapsto-r$ shifts all
+local arguments by $\pi$ modulo $2\pi$. Each shifted local operator
+is conjugate to the original one by the auxiliary occupation sign
+($+1$ on $0$, $-1$ on the occupied spins), as follows from its
+displayed matrix entries. These conjugations cancel in the traced
+product since the diagonal twist commutes with the sign. Thus its
+convergent expansion at $r=0$ contains only even powers.
+Label blocks by the extra site spin $+,0,-$. At $w=0$ the tag
+diagonal on these spaces is
+$L_m=1+\zeta t^{4m}+\zeta^{-1}t^{-4m}$, and the only strictly
+off-diagonal block is $(-,+)$, equal to $2t^2\zeta^{-1}X$.
+Thus, for generic $\zeta$, the invariant tag block at $L_+$
+is parametrized by its $+$ component; its $-$ component is
+$D_\zeta X$ times that component, where
+$D_\zeta=2t^2\zeta^{-1}/(L_+-L_-)$. Its vacant component
+vanishes at $w=0$. At a fixed physical row the limiting induced
+row on the tag block is precisely the charge-minus-one transfer
+at twist $\zeta t^2$.
+
+Here are the first-order tag couplings from/to the vacant block.
+Write $A=-2i\sin(2l)$ and $v=e^{il}$, so $t=v^3$. The two
+vanishing weights of a finite site have
+$a_+=Ar+O(r^3)$, $b_+=A v^5r+O(r^3)$; at the extra site
+they have conjugate leading constants. Write $M$ for the finite-site
+monodromy at $iB/2$, with entries indexed by auxiliary outgoing and
+incoming spins. At leading order $M$ has diagonals
+$t^{-2S},1,t^{2S}$ and $M_{-,+}=X$.
+On input chain charge $S$, the two one-step increasing entries are
+\[
+ [r]M_{+,0}=A t^{1-S}F,\qquad [r]M_{0,-}=A t^S F.
+\]
+Here $[r]$ selects the linear coefficient; each such auxiliary
+increase uses one first-order site and diagonal entries elsewhere.
+The tag coefficients $A_{m',m}=[w]T_{m',m}$ consequently satisfy
+\[
+ A_{+,0}=|A|^2t(\zeta+t^{-2})F,\qquad
+ A_{0,-}=|A|^2(t+\zeta t^{-1})F
+\]
+on their respective zero and plus-one finite input charges. The
+first identity uses
+$T_{+,0}=\zeta a_- M_{+,0}+p^{-1} b_- M_{0,-}$ and the second
+uses $T_{0,-}=a_- M_{0,-}+\zeta p^{-1} b_-M_{+,0}$.
+
+For the other coupling put $V=A^{-1}[r]M_{0,+}$ and
+$V'=A^{-1}[r]M_{-,0}$ on input charge $-1$, so that
+$A_{0,+}=|A|^2(V+\zeta^{-1}v^{-7}V')$. Then
+\[
+ \Lambda V=(t^{-1}/2)\Lambda F X,\qquad
+ \Lambda V'=(t^2/2)\Lambda F X .
+\]
+To prove these contractions, first note that $\Lambda X=0$ because $X$ annihilates each ordinary
+disk cup on contraction ($pt^2+p^{-1}t^{-2}=0$) and the spectator
+strings split multiplicatively. In $FX$, let $P,Q$ denote terms
+where the $F$ site is to the left or right respectively of
+the $X$ site, and let $R$ denote its same-site terms; use $R'$
+for the same-site terms in $XF$. The string commutations give
+$XF=t^{-4}P+t^4Q+R'$. In $V$, a lone auxiliary decrease $+\to0$
+gives $\sum_jt^{2S_{<j}}(t^2|+\rangle\langle0|
++v^7|0\rangle\langle-|)_j$; a two-site term must first
+decrease $+\to-$ then increase $-\to0$, and is $t^{-1}P$.
+Similarly $V'$ is
+$\sum_j t^{2S_{<j}}(v^7|+\rangle\langle0|+
+|0\rangle\langle-|)_j+t^2Q$.
+The local terms of $R,R'$ are
+$2t^{-2}\sum_jt^{2S_{<j}}|0\rangle\langle-|_j$ and
+$2t^{-1}\sum_jt^{2S_{<j}}|+\rangle\langle0|_j$
+respectively. Substituting $t^4=-t^{-4}$ and contracting with
+$\Lambda X=0$ proves the two formulas. In particular
+$\Lambda A_{0,+}=0$ at $\zeta_c=t^{-2}$, since
+$t^{-1}+\zeta_c^{-1}v^{-7}t^2=0$.
+
+For fixed generic $\zeta$ put $g=L_+-L_0$. The first effective
+right cap component on the tagged $+$ block is
+$w(A_{+,0}\Psi/g+O_\zeta(1))+O_\zeta(w^2)$, where the
+term denoted $O_\zeta(1)$ is bounded also as $\zeta\to\zeta_c$.
+It comes from the first Taylor coefficient of the original
+$\Psi_{N+1}$, which is independent of $\zeta$.
+Indeed the limiting tag left projection onto its $+$ component
+annihilates $0,-$; its first off-diagonal from $0$ is obtained by
+dividing $A_{+,0}$ by $L_+-L_0$ in the projector equation.
+The effective upper cap is
+$w(\Lambda(A_{0,+}+A_{0,-}D_\zeta X)/g+O_\zeta(1))
++O_\zeta(w^2)$ for the same reason, using the limiting $-$
+component of a right tagged vector. Equivalently these formulas
+follow by solving the first-order Sylvester equations for the
+three tag blocks. All first-order block identifications are on
+fixed finite spaces. Boundedness of the vacuum cap expansions
+follows by the tagged vacuum row at its own twist: there the
+vacant block is spectrally separate from both occupied blocks,
+and the limiting vacant component is the shorter vacuum. Its
+simple fixed equations (or the rational vacuum caps and their
+endpoint recursion) give a regular expansion also at homogeneous
+finite sites; the extra-vacant components are even in $w$ and
+the occupied ones odd by site-sign covariance.
+
+Now $g$ has a simple zero at $\zeta_c$, while $D_{\zeta_c}\ne0$.
+Both displayed $F$ coefficients $A_{+,0},A_{0,-}$ have nonzero
+constant factors there. Therefore the limit of the tag-projected
+capped $H$-row amplitude, divided by $w^2$, then multiplied by
+$g^2$ and sent to $\zeta_c$, is a nonzero universal constant times
+$\Lambda FX (T^1_-)^H F\Psi$. We may additionally project the
+fixed physical row onto its branch near $\Lambda(l)$: for each
+fixed $N$ this branch is isolated and simple on the limiting tag
+block by Theorem~\ref{gp:perron}, and stays so nearby. The same
+finite-dimensional Riesz argument therefore identifies the double
+limit of its individual capped coefficient with a fixed nonzero
+constant times $\Lambda FX P_N F\Psi$.
+
+For the absolute constant, at $\zeta_c$ the modulus of the coefficient
+of $F$ in $A_{+,0}$ equals $4$, that in $A_{0,-}$ equals $2\sqrt2$,
+and $|D_{\zeta_c}|=1/\sqrt2$. The term contracted against
+$A_{0,+}$ tends to zero as computed above. The bounded cap Taylor
+coefficients multiplied by $g$ also tend to zero. For each fixed
+generic twist one may express the joint projection in the analytic
+coordinates of the $+$ cluster. The two cap coordinates in these
+coordinates vanish at $w=0$, so only their first derivatives and
+the zeroth-order restricted physical projector contribute at order
+$w^2$. This projector tends to $P_N$ as $\zeta\to\zeta_c$ by
+simplicity at twist one. Therefore the left side of \eqref{gc:scalar}
+is $8|\Lambda FXP_NF\Psi|$. Comparison proves Theorem~\ref{gc:physical}.
+\qed
+
+\FloatBarrier
+\section{Two tagged sites and a positive local source}\label{sec:tags}
+A walk starting at one midpoint chooses between two initial half-edges
+(Figure~\ref{fig:germs}). The tagged-site formulas keep the two
+contributions distinct until their common phase makes their sum a
+positive walk weight.
+\subsection{Fusion at a tagged physical site}\label{tag:sec}
+
+Write $l=\pi/8$, $p=e^{-2il}$, $\tau=e^{3il}$, and $x=(2\cos l)^{-1}$.
+Let $V$ have basis $|0\rangle,|+\rangle,|-\rangle$, with spin operator
+$s|m\rangle=m|m\rangle$. Write $\Psi_N(\mathbf b)$ for the twist-$i$
+disk cap on the ordered sites of rapidities $\mathbf b$, normalized by
+its empty coefficient, and $\mathcal U_N=Z_N\Psi_N$ for its polynomial
+normalization. We use the local gauge and the cyclic and fusion rules
+of \cite[Secs.~2 and 4, Eq.~(4.1)]{caps}. In particular, rotating the
+first site of spin $m$ to the end multiplies the corresponding
+component by $i^m$. The cap on an ordered pair of rapidities
+$(c+3l,c)$ is obtained by inserting
+\[
+ \Omega=|00\rangle+p|+,-\rangle+p^{-1}|-,+\rangle .
+\]
+Write $L|m_1,\ldots,m_N\rangle=|m_2,\ldots,m_N,m_1\rangle$ for
+the ordinary left rotation of the $N$ physical sites.
+
+\begin{proposition}[Exact homogeneous site measurement]\label{tag:read}
+For any covector $\ell$ on the physical spin-$(-1)$ sector, let
+\[
+ G_\pm(z,w)=
+ \ell\bigl(\langle+,0|\pm\langle0,+|\bigr)\mathcal U_{N+2}(z,w,0^N),
+ \qquad Z_*=(2\cos3l)[(2\cos l)(2\cos2l)]^N Z_N(0^N).
+\]
+Then
+\begin{align}
+ (G_++G_-)(-3l,0)
+ &=2Z_*p\,\ell L(|-\rangle\langle0|)_1\Psi_N(0^N),\label{tag:read1}\\
+ (G_+-G_-)(-3l,0)
+ &=2Z_*\,\ell L(|0\rangle\langle+|)_1\Psi_N(0^N).\label{tag:read2}
+\end{align}
+In particular $L$ drops out for a rotation-invariant covector.
+Both identities preserve the original circumference $N$.
+\end{proposition}
+
+\begin{proof}
+Rotate the first tag to the end. The new list has the spectator tag
+$w=0$ at the front and $(0,-3l)$ as its last pair. This ordered pair
+fuses to $\Omega$ and leaves a homogeneous $N$-site cap whose first
+slot is the spectator. If the two original tags have spins $(+,0)$,
+the last physical spin must be $-$ in the fused drawing. The fused
+coefficient is $p^{-1}$ and undoing the rotation costs $i^{-1}$.
+Their product is $p$. The spectator spin is zero, so the resulting
+physical vector is $pL(|-\rangle\langle0|)_1\Psi_N$. For tag spins
+$(0,+)$ the last physical spin is zero and both scalar factors are
+one, leaving $L(|0\rangle\langle+|)_1\Psi_N$. The two tagged
+coordinates are respectively half the sum and half the difference
+of the stated observations. Finally the $3l$ denominator fusion rule
+has $c=-3l$ and all $N$ spectator rapidities zero. Its factors per
+spectator are $2\cos(2l)$ and $2\cos l$, giving $Z_*$.
+\end{proof}
+
+For the physical cap with a singleton terminal summed over the row,
+rotation invariance holds at every finite propagation height because
+the homogeneous untwisted row commutes with $L$ and the summed terminal
+is invariant. If such covectors have a rescaled limit, it too is
+invariant. On a disk matching with site $1$ vacant the first local
+operator creates a defect at that site. If site $1$ is occupied, it
+is the left endpoint of the cup joining it to its partner $j$.
+The second operator retains precisely the term $p|+,-\rangle_{1,j}$
+of this cup, leaves site $1$ vacant, and places the defect at $j$.
+No remaining cup contains $j$ in the linear order, by noncrossing.
+Thus both components in \eqref{tag:read1}--\eqref{tag:read2}, after
+division by their common factor $2pZ_*$, have nonnegative evaluations
+against a physical one-defect covector. This argument also shows that
+the sum of these two nonnegative evaluations gives the total mass of
+the two starting directions when the cap and covector are realized
+by finite positive histories. Lemma~\ref{gs:match} carries this
+identification through the infinite lower-cap and Perron limits with
+a fixed midpoint source and the terminal summed.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ port/.style={circle,fill=white,draw=ink,inner sep=1.6pt},
+ start/.style={circle,fill=ink,inner sep=2.3pt},
+ edge/.style={draw=linkink,line width=1pt}]
+ \begin{scope}
+  \draw[gray,densely dashed] (-.45,0)--(3.45,0);
+  \foreach \xx in {1,2,3}{\node[port] at (\xx,0) {};}
+  \draw[edge,->] (0,0)--(0,.8);
+  \node[start] at (0,0) {};
+  \node[below] at (0,-.06) {$p_1$};
+  \node[align=center] at (1.45,-1.13) {Launch at the vacant port};
+ \end{scope}
+ \begin{scope}[xshift=5.2cm]
+  \draw[gray,densely dashed] (-.45,0)--(3.45,0);
+  \draw[edge] (0,0) .. controls (0,-1.00) and (2,-1.00) .. (2,0);
+  \draw[edge,->] (2,0)--(2,.8);
+  \node[start] at (0,0) {}; \node[above] at (0,.05) {$p_1$};
+  \node[port] at (1,0) {}; \node[port] at (2,0) {};
+  \node[right] at (2.06,.17) {$j$}; \node[port] at (3,0) {};
+  \node[align=center] at (1.45,-1.13) {Open the lower arc at $p_1$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The two initial half-edges at one fixed midpoint. The dashed
+line is the cut. In the right drawing the path first enters the lower
+region and returns to the cut at the partner $j$. The arrow gives the
+unpaired strand presented to the upper row. Other lower arcs are omitted.}
+\label{fig:germs}\end{figure}
+\begin{proposition}[First tagged coefficient]\label{tag:current}
+Let $f|+\rangle=|0\rangle$, $f|0\rangle=|-\rangle$, $f|-\rangle=0$
+and put $F=\sum_j\tau^{-S_{<j}} f_j\tau^{S_{>j}}$, where $S_{<j}$
+and $S_{>j}$ sum the physical spins strictly before and after $j$.
+At homogeneous sites with $Z_N(0^N)\ne0$,
+\[
+ \lim_{B\to\infty}e^B\,\langle+|_a\Psi_{N+1}(iB,0^N)
+      =c_* F\Psi_N(0^N),\qquad
+ c_*=\frac{-2i\sin(2l)\tau}{1-i\tau^2}\ne0 .
+\]
+Consequently, if the one-tag scalar
+$\ell\langle+|_a\mathcal U_{N+1}(z,0^N)$ equals
+$c_N\prod_{j=1}^{M}\cos(z-iy_j)$ with $M=N-1$ and $\sum_j y_j=0$,
+then exactly
+\begin{equation}\label{tag:normalization}
+ c_N=2^M c_* Z_N(0^N)\,\ell F\Psi_N(0^N).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+With the tag $a$ at the front, moving it to the end by the exchanges
+and rotating it back gives the vector equation
+\[
+ \Psi_{N+1}=
+ R_{a1}(iB)\cdots R_{aN}(iB)\,i^{s_a}\Psi_{N+1}.
+\]
+Indeed each adjacent exchange is $\check R=RP$, and the product of the
+permutations undoes the permutation of the sites in the cyclic
+covariance, leaving its factor $i^{s_a}$ on the incoming tag.
+
+Put $\epsilon=e^{-B}$ and $A=-2i\sin(2l)$. Directly in the five
+weights of \cite[Sec.~2.1]{caps}, at argument $iB$,
+\[
+ a=A\epsilon+O(\epsilon^3),\quad
+ b=Ae^{5il}\epsilon+O(\epsilon^3),\quad
+ h=1+O(\epsilon^2),\quad d=\tau^{-2}+O(\epsilon^2),\quad
+ e=\tau^2+O(\epsilon^2).
+\]
+With an entering auxiliary spin $m$ and physical spin $n$ its
+zeroth-order diagonal entry is $\tau^{-2mn}$. The only zeroth-order
+auxiliary change is $+\to-$. On entering $|-,+\rangle$ the flipped
+coefficient $d+p^2e$ vanishes. On charge-zero physical input, the
+coefficient of $\epsilon$ in the monodromy block from $0$ to $+$ is
+\[
+ A\sum_j \tau^{-2S_{<j}}
+         (|0\rangle\langle+|+\tau|-\rangle\langle0|)_j=A\tau F.
+\]
+Indeed there must be exactly one $0\to+$ site and all other sites
+must be diagonal. The local entries are $a$ and $bp$ respectively,
+and the sites to its left see auxiliary spin $+$. On an initial
+basis word of charge zero we have $S_{>j}=-S_{<j}-s_j$, which gives
+the second equality.
+
+The nonzero-denominator condition holds at the regular homogeneous
+vacua here. Indeed \cite[proof of Prop.~10.3]{caps} proves that the
+normalized vector is holomorphic on a neighbourhood of the homogeneous
+list. If an irreducible factor of its least common polynomial denominator
+vanished there, some component in reduced form would have an actual
+pole on a dense open subset of that divisor, meeting every
+neighbourhood of the point. This contradicts holomorphy.
+We next justify the endpoint normalization at the departing site.
+The polynomials $Z_n$ obey $Z_n(-\mathbf b)=Z_n(\mathbf b)$.
+For the induction proof, fix generic $b_2,\ldots,b_n$, $n\ge2$.
+At each $b_1=b_j\pm3l$ use symmetry to put the ordered pair
+$(c+3l,c)$ in the fusion recurrence (4.1) of \cite{caps}.
+Negating every site reverses that pair. The two factors per spectator
+are interchanged by $h\mapsto3-h$ and evenness of cosine, so induction
+from $Z_0=Z_1=1$ gives equality at all $2(n-1)$ nodes modulo $\pi$.
+After multiplication by $e^{i(n-1)b_1}$ the difference is a
+polynomial of degree at most $n-1$ in $e^{2ib_1}$. The nodes are
+distinct for generic spectators, hence the difference vanishes
+identically and then also after specializing the spectators.
+At $b_2=\cdots=b_n=0$, inversion identifies the two extreme
+Laurent coefficients. The highest coefficient, in the normalization
+of \cite[Secs.~4.5--4.6]{caps}, is $Z_{n-1}(0^{n-1})$. Thus
+$e^{-NB}Z_{N+1}(iB,0^N)\to Z_N(0^N)$.
+
+For fixed $N$, the endpoint rule of \cite[Sec.~4.5]{caps} now gives
+$\Psi_{N+1}=|0\rangle_a\Psi_N+O_N(\epsilon)$ and both occupied
+components are $O_N(\epsilon)$. Indeed these assertions hold
+generically for the other sites. Clearing the normalization gives
+identities on the leading coefficients of the Laurent polynomial
+$\mathcal U_{N+1}$, hence also at homogeneous spectators, where
+the leading denominator just proved is nonzero. On the $+$ component the physical charge is $-1$,
+so the limiting diagonal of the monodromy times the twist is $i\tau^2$.
+There is no zeroth-order block from $-$ to $+$. The $+$ component
+of the vector equation therefore gives
+$(1-i\tau^2)\langle+|_a\Psi_{N+1}=\epsilon A\tau F\Psi_N+O_N(\epsilon^2)$.
+The assumed cosine product has
+leading term $2^{-M}e^{MB}$ since its root sum is zero. Comparing
+the two coefficients proves \eqref{tag:normalization}.
+\end{proof}
+
+\subsection{Interpolation of both tagged components}\label{tag:interpolation}
+
+We isolate the spectral inputs about the untagged row. This specifies
+exactly where selection of a magnetic branch enters the tagged
+calculation. Let $M=N-1$, and suppose the homogeneous ordered real
+solution of \eqref{ct:real-eqn} is unique and its root Jacobian is
+nonsingular. Continue it locally to independently varying sites
+$\mathbf b$, and put $Q(z)=\prod_{j=1}^M\cos(z-iy_j)$, using the
+continued roots. The spectral input is that a simple common left
+eigenline of the untwisted physical charge-$(-1)$ row continues to
+this neighbourhood with eigenvalue $\Lambda(u)$ satisfying
+\begin{equation}\label{tag:site}
+ \frac{\Lambda(c)}{\prod_j d(c-b_j)}
+       =\frac{Q(c-3l)}{Q(c+3l)},\qquad c=b_j .
+\end{equation}
+Here $d(v)=\sin(3l-v)\sin(2l-v)/[\sin(2l+v)\sin(3l+v)]$ is the
+local double-through weight. Equation \eqref{tag:site} uses the
+three-term eigenvalue only at a permutation-point row, where only its
+first term survives. In the convention
+$\mathcal Q(u)=\prod_j\sin(u-iy_j-l)$ this term is
+$(-1)^M\prod_j d(c-b_j)\mathcal Q(c+2l)/\mathcal Q(c)$.
+The two expressions agree because $8l=\pi$.
+At generic points select any meromorphic nonzero covector on this
+line. Its scalar normalization multiplies all observations equally.
+
+\begin{lemma}[Uniqueness of the site interpolation]\label{tag:rank}
+With the spectral inputs just specified, on generic points of an
+algebraic curve of staggered sites through homogeneity the space
+of trigonometric polynomials $P(z)$ spanned by
+$e^{i(2j-M)z}$, $0\le j\le M$, and satisfying
+\[
+ P(c-3l)Q(c+3l)=P(c+3l)Q(c-3l)\qquad(c=b_1,\ldots,b_N)
+\]
+is spanned by $Q$. Consequently meromorphic polynomial identities
+implied by this uniqueness continue back to regular homogeneous
+values.
+\end{lemma}
+
+\begin{proof}
+Set $b_j=ijB$, $s=e^B$ and use the variables
+$a_k=e^{-2y_k}$. Exponentiating the logarithmic equations makes
+them algebraic over $s$. Indeed the one-site and two-root factors
+are ratios of $\sin(i(y_k-jB)\pm l)$ and
+$\sin(i(y_k-y_m)\pm hl)$ for $h=1,2$. Their denominators have no
+zeros at finite real rapidities. The nonsingular homogeneous root
+defines a smooth germ at $s=1$. Take the normalization of the
+projective closure of its irreducible component, with the $a_k$
+ordered by their original labels. The component is a curve since
+the root Jacobian is nonsingular at that point. Its real structure
+is conjugation of $(s,a_1,\ldots,a_M)$, which preserves the
+component because the original germ is real. The nonconstant
+projection to $s$ has finite degree and finitely many branch values.
+
+There are real points of this same component with the original
+counting labels at arbitrarily large regular $s$. Here are the
+details. With $p_k,r,R,\rho,F$ as in \eqref{ct:density} and
+Lemma~\ref{ct:real}, put $P_1(y)=\int_{-\infty}^y p_1(v)\,dv$.
+At the retained real points let
+\[
+ T_B(y)=\sum_{j=1}^N P_1(y-jB)+\sum_{k=1}^M R(y-y_k),
+ \qquad x_B(y)=\sum_{j=1}^N F(y-jB).
+\]
+Their labels are $T_B(y_k)=k-1/8$. As in the homogeneous identity,
+if $D(y)=\#\{k:y_k\le y\}-x_B(y)+1/2$, then
+$T_B+1/8=x_B+r*D$. Translation of each single-site continuum
+solution proves the identity. The staircase argument of
+Lemma~\ref{ct:real} therefore gives $|x_B(y_k)-k|\le5/14<1/2$
+uniformly in $B$.
+
+On every compact $s$-interval in $[1,\infty)$ the inverse quantile
+bounds keep all retained roots finite. They stay strictly ordered
+in any limit, since coinciding roots cannot carry different values
+of the continuous function $T_B$. In real points of the normalized
+curve the finite ordered positive-root locus with these labels is
+thus relatively closed over this interval. It is also open since
+the integer logarithmic labels vary continuously on the finite
+ordered nonsingular-denominator locus. For regular values $s_0,s_1$,
+the part of this locus between them is a compact one-dimensional
+manifold with boundary precisely the retained fibres at $s_0,s_1$, since the real locus of a smooth real curve is a one-dimensional manifold,
+and critical points of the projection in the interior introduce no
+boundary. Hence the two cardinalities agree modulo two. At $s=1$
+there is just the unique homogeneous ordered solution, with one
+preimage on the normalization by the nonsingular root Jacobian.
+This gives one point for regular $s$ sufficiently close to $1$
+as well, by compactness and the local inverse theorem. The parity
+is consequently odd at every larger regular $s$.
+
+For any such sequence $B\to\infty$ one has
+\begin{equation}\label{tag:sep}
+ y_k-kB\longrightarrow+\infty,\qquad
+ (k+1)B-y_k\longrightarrow+\infty\quad(1\le k<N).
+\end{equation}
+First $x_B(kB)=k-1/2+o(1)$ and
+$x_B((k+1)B)=k+1/2+o(1)$, by symmetry and the tails of $F$.
+The quantile bound and a uniform upper bound for $x_B'$ at this
+fixed $N$ place $y_k$ strictly between these sites, at distances
+bounded below. Suppose along a subsequence $y_k-kB\to C<\infty$.
+The only other root that can be within bounded distance of $kB$
+is $y_{k-1}$. Pass to a further subsequence and write
+$D_0=\lim(kB-y_{k-1})$, with $D_0=+\infty$ if absent or divergent.
+Using $P_1(\infty)=3/4$, $R(\infty)=1/4$ and $R(0)=1/8$, the
+equation at $y_k$ becomes
+\[
+ P_1(\infty)-P_1(C)=R(C+D_0)-1/4 .
+\]
+But $p_2\le\sqrt2\,p_1$ pointwise, directly from the kernel formulas.
+The right-hand side is at most
+$(\sqrt2-1)\int_{C+D_0}^\infty p_1$, strictly less than the left-hand
+side. Reflecting the sites and reversing the roots sends $y_k$ to
+$(N+1)B-y_{N-k}$ and preserves the labels by the even kernels.
+This excludes bounded distance to the site on the right as well.
+
+Write $X=e^{2iz}$. Up to its common monomial factor $Q$ has the
+distinct roots $-a_k$. Thus the ratio of a second solution to $Q$
+is a constant plus $\sum_k C_k/(X+a_k)$. At the sites
+$X_j=e^{-2jB}$ its values at $e^{\pm6il}X_j$ agree, which after
+subtraction and cancellation gives
+\[
+ \sum_k\frac{C_k}{X_j^2-\sqrt2 X_ja_k+a_k^2}=0,\qquad 1\le j\le N .
+\]
+Scaling rows and columns by nonzero factors gives entries
+$p_1(y_k-jB)$. In the first $M$ rows these entries are a common
+positive constant times $e^{-2|y_k-jB|}(1+o(1))$ by \eqref{tag:sep}.
+The diagonal product dominates their determinant. Indeed for any
+matching of the two ordered lists of $M$ points the sum of the
+absolute travel distances integrates the number of its pairs
+crossing a cut. At every cut the ordered matching realizes the
+minimum, the absolute imbalance of the two counts to its left.
+For any nonidentity permutation there is a prefix
+$\{1,\ldots,j\}$ not matched to itself. On the interval
+$(y_j,(j+1)B)$ the counts on both sides of the matching equal $j$,
+and this permutation has at least two extra crossings there.
+Its excess distance tends to infinity by \eqref{tag:sep}.
+There are finitely many permutations at fixed $N$. This proves
+the claimed nonzero minor. The interpolation matrix and its
+minors are meromorphic on the irreducible curve, after the harmless
+common monomial factors are cleared. The minor is nonzero at large
+regular points and hence generically. Since $Q$ is a solution,
+the kernel has dimension one there.
+\end{proof}
+
+\begin{proposition}[Two tagged polynomials]\label{tag:companion}
+Make the spectral assumptions above. On the homogeneous branch define
+\[
+ k_+(u)=\sin(u-3l)\frac{\cos(u/2-l)}{\cos(u/2)},\qquad
+ k_-(u)=\sin(u-3l)\frac{\sin(u/2-l)}{\sin(u/2)} .
+\]
+Then $\ell\langle+|_a\mathcal U_{N+1}(z,0^N)=c_N Q(z)$, with $c_N$
+given by \eqref{tag:normalization} for symmetric roots. Moreover
+\begin{align}
+ G_+(z,w)&=k_+(z-w)Q(z)Q(w)\{\phi(w)+\phi(z)\},
+        \label{tag:plus}\\
+ G_-(z,w)&=k_-(z-w)Q(z)Q(w)\{\phi(w)-\phi(z)\},
+        \label{tag:minus}\\
+ \phi(w)&=\tfrac12\{g(w)-g(w+2l)+g(w+4l)-g(w+6l)\},\nonumber\\
+ g(w)&=\frac{4x\cos(2l)c_N}{k_+(2l)}
+       \frac{Q(w+l)[2\cos(w+l)]^N}{Q(w)Q(w+2l)}.
+       \label{tag:g}
+\end{align}
+All removable singularities in the two polynomial observations are
+evaluated by continuation.
+\end{proposition}
+
+\begin{proof}
+Work first on the normalized curve in Lemma~\ref{tag:rank}.
+The common covector is meromorphic there, up to its scalar
+normalization. Indeed the generic kernel is a line since it is simple at
+homogeneity, and its coordinates may be taken from a nonzero row of
+an adjugate at the physical row. The commutation relations preserve
+this line. Its specified eigenvalues on the germ persist as
+meromorphic identities. Choose the covector section regular and
+nonvanishing at the homogeneous point.
+
+For the one-tag amplitude write
+$J(z)=\ell\langle+|_a\mathcal U_{N+1}(z,\mathbf b)$.
+Cap polynomiality and the occupied-slot endpoint bound
+\cite[Secs.~4.5--4.7]{caps} put $J$ in the $M+1$ dimensional
+space of the lemma. Put the physical site $c=b_1$ first.
+At $z=c+3l$ its normalized vector before applying $\ell$ is
+$pD$, where $D=|-\rangle_1\otimes\Psi_{N-1}(b_2,\ldots,b_N)$.
+At $z=c-3l$, rotate $z$ to the last place and first locate $c$
+immediately to its left, so the ordered pair $(c,z)$ fuses.
+The rotated physical vector from this fusion is $p^{-1}LD$.
+Bringing $c$ back to the front requires the physical exchange train
+\[
+ K=\check R_{12}(c-b_2)\cdots\check R_{N-1,N}(c-b_N).
+\]
+Undoing the rotation of the tag supplies $i^{-1}$, so the other
+normalized vector is $pKLD$. The permutation-point identity is
+$KL=T^1_N(c)$. Moving each permutation in $\check R=RP$ to
+the right cancels $L$ and leaves
+$R_{12}(c-b_2)\cdots R_{1N}(c-b_N)$, also the auxiliary trace
+with $R_{a1}(0)=P_{a1}$. The ratio of the $Z$ factors at the two
+fusions, minus argument over plus argument, is
+$\prod_{j\ne1}d(c-b_j)^{-1}$ by \cite[Eq.~(4.1)]{caps}.
+For example each spectator $b$ contributes the ratio
+$\cos(c-b-2l)\cos(c-b-l)/[\cos(c-b+l)\cos(c-b+2l)]$.
+Since $d(0)=1$, this proves
+$J(c-3l)/J(c+3l)=\Lambda(c)/\prod_j d(c-b_j)$, interpreted
+as a cross-multiplied identity even when a value vanishes.
+To obtain the same relation at any other site, exchange adjacent
+physical sites until it is first. The physical covector transports
+by the inverse intertwiner, which exists generically by unitarity.
+This changes neither the contracted observations nor their relation.
+By \eqref{tag:site} and Lemma~\ref{tag:rank}, $J=c_N Q$, first
+generically and then at homogeneous sites. No division by $J$ is
+needed. The endpoint calculation of Proposition~\ref{tag:current}
+fixes $c_N$ there.
+
+For two tags, let $V(z,w)$ be the two normalized contractions,
+ordered by the spin words $(+,0),(0,+)$ of the tags. For $z=c+3l$,
+exchange the first two tags and fuse $(z,c)$. In tag order $(w,z)$
+the vector of two contracted amplitudes before this exchange is
+\[
+ D(w)=
+ \begin{pmatrix}
+ \ell(|0\rangle\langle+|)_1\Psi_N(w,b_2,\ldots,b_N)\\
+ p\ell(|-\rangle\langle0|)_1\Psi_N(w,b_2,\ldots,b_N)
+ \end{pmatrix}.
+\]
+Thus $V(c+3l,w)=\check R(c+3l-w)D(w)$. At $z=c-3l$
+rotate $z$ to the last slot. The tag $w$ is a spectator at the front
+of the rotated list, and the same physical train $K$ moves $c$ back
+after $(c,z)$ has been fused. For each selected tag spin $m=0,1$,
+undoing the rotation changes its fusion coefficient from $p^{-m}$
+to $i^{-m}p^{-m}=p^m$. The physical $KL$ acts on the covector by
+$\Lambda(c)$. Hence $V(c-3l,w)=\Lambda(c)P D(w)$, where $P$
+interchanges the two tag coordinates. On this total-spin-one
+two-dimensional tag space $\check R=aI+hP$. Taking the sum or
+difference of its coordinates and using the denominator fusion rule,
+now with the additional spectator at $w$, gives
+\begin{equation}\label{tag:train}
+ G_\sigma(c-3l,w)=
+ \frac{\Lambda(c)}{\prod_jd(c-b_j)}\,
+ \frac{\sigma\,G_\sigma(c+3l,w)}
+ {d(c-w)(a+\sigma h)(c+3l-w)} ,
+ \qquad \sigma=+1,-1 .
+\end{equation}
+The reciprocal factors are meromorphic shorthand for the
+cross-multiplied equalities on all regular slices.
+
+Put $u=c+3l-w$. The following scalar relations remove the
+extra tag dependence.
+\[
+ \frac{\sigma}{d(u-3l)(a+\sigma h)(u)}
+  =\frac{\sin(u-l)\sin u}
+          {\sin(3l-u)(\sin u+\sigma\sin2l)}
+  =\frac{k_\sigma(u-6l)}{k_\sigma(u)},\qquad
+ a(u)+h(u)=\frac{k_+(u)}{k_+(-u)} .
+\]
+For the first equality use
+$(a+\sigma h)(u)=\sin(3l-u)(\sin2l+\sigma\sin u)/
+[\sin(2l+u)\sin(3l+u)]$ and
+$d(u-3l)=\sin(6l-u)\sin(5l-u)/
+[\sin(u-l)\sin u]$. Since $8l=\pi$ the numerator of the latter
+is $\sin(2l+u)\sin(3l+u)$. For the second equality split
+$\sin u+\sin2l=2\sin(u/2+l)\cos(u/2-l)$ and
+$\sin u-\sin2l=2\cos(u/2+l)\sin(u/2-l)$ in the two cases.
+The exchange ratio follows from the same sum formula and
+$\sin(2l+u)=2\sin(u/2+l)\cos(u/2+l)$.
+
+Consider $H(z,w)=G_+(z,w)/k_+(z-w)$ at fixed generic $w$.
+In either variable this is a Laurent polynomial in its half variable
+$e^{iz}$ or $e^{iw}$ with exponents between $-N$ and $N$.
+Indeed $G_+$ has exponents bounded by $N+1$ in absolute value.
+The possible finite poles of $H$ occur at $z-w=3l,11l,10l$
+modulo $2\pi$. At $3l$ the tag pair fuses to $\Omega$ and has no
+spin-one component. The site-sign covariance yields the same
+vanishing at $11l$. At $10l$ it reduces to vanishing of the
+antisymmetric tag component at $2l$, since the rank-two fused
+insertion sends $|+\rangle$ to $x(|+,0\rangle+|0,+\rangle)$.
+All three zeros of $k_+$ are simple. Dividing by $k_+$ reduces the
+extreme growth orders by one at both ends. The tag exchange and the
+second scalar relation give $H(z,w)=H(w,z)$. Its simultaneous
+$\pi$-shift in both variables negates $H$, because precisely one tag
+is occupied, and the two $Z$ sign prefactors cancel.
+
+By \eqref{tag:train}, $H(z,w)$ satisfies the site interpolation tests
+of Lemma~\ref{tag:rank} in $z$. The same is true of $H(z+\pi,w)$.
+Indeed $G_+(z+\pi,w)=(-1)^N G_-(z,w)$ by the single-site parity
+and the degree parity of $Z_{N+2}$, while $k_+(u+\pi)=-k_-(u)$.
+On taking the part of $H$ of parity $M$ in $z$, its degree is
+at most $M=N-1$. The lemma therefore makes this part $Q(z)P(w)$.
+Simultaneous antiperiodicity makes $P$ of the opposite parity.
+Since $H$ is symmetric and the two individual parities must differ,
+the other part is $P(z)Q(w)$. Set $\phi=P/Q$. Its shift by $\pi$
+negates it. We have obtained \eqref{tag:plus}, and the single-site
+shift just displayed yields \eqref{tag:minus} with the indicated sign.
+
+Finally specialize $z=w+2l$. Each of the two tag components is $x$
+times the shorter normalized one-tag component at $w+l$, by the
+rank-two fusion. Equation (4.1) of \cite{caps} supplies the raw
+normalization multiplier $(2\cos2l)\prod_j2\cos(w+l-b_j)$.
+Thus $\phi(w)+\phi(w+2l)=g(w)$ with the numerator in \eqref{tag:g}
+replaced at arbitrary sites by
+$Q(w+l)\prod_j2\cos(w+l-b_j)$. If $S$ acts by shifting $w$ by $2l$,
+then $S^4\phi=-\phi$. Multiplying by $1-S+S^2-S^3$ gives
+the displayed formula for $\phi$. These are meromorphic identities
+on the same irreducible curve and therefore hold on taking the
+homogeneous limit. In this last step the written expressions for
+$g,\phi$ are regular at generic $z,w$ since the limiting $Q$ is
+nonzero as a polynomial. The resulting polynomial identities
+extend to all $z,w$.
+\end{proof}
+
+\begin{corollary}\label{tag:local}
+For the untwisted one-defect Perron covector, the two local source
+terms satisfy exactly the observation formula \eqref{ct:twotag} at
+every sufficiently large odd width. Here $A_N=|\ell F\Psi_N|$ and
+$|K_+/K_-|=\tan(3l/2)\cot(5l/2)<1$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{gp:perron} supplies the spectral inputs above, including
+simplicity on the full charge-$(-1)$ space and the continuation to
+independently varying sites. The site evaluation \eqref{tag:site}
+follows by setting $u=c$ in \eqref{gp:tq}. The homogeneous positive
+Perron covector is invariant under ordinary rotation. Indeed rotating a
+positive Perron covector of the one-defect link matrix gives a positive
+multiple of it, and $L^N=I$ makes this multiple one. The corresponding
+spin row at twist one implements the same rotation. Equivalently choose
+the Perron covector obtained by propagating the rotation-invariant
+sum of all singleton terminals.
+
+Let $D=4\cos l\cos(2l)$ and $c_0=4x\cos(2l)/k_+(2l)$. With the
+notation of Proposition~\ref{ct:local}, \eqref{tag:g} gives
+$\phi(-3l)=c_0c_N F_-$. Define $F_0$ by the same four-shift sum
+at zero with the constant $c_0c_N$ removed, so
+$\phi(0)=c_0c_NF_0$. At odd widths the shifted denominators are
+nonzero, including $Q(4l)$, since the symmetric list has even
+cardinality and contains no zero. Inserting
+\eqref{tag:normalization} and $Z_*=(2\cos3l)D^N Z_N$ into
+\eqref{tag:plus}--\eqref{tag:minus} at $(-3l,0)$ yields
+\[
+ \frac{G_\pm(-3l,0)}{Z_*}
+   =\frac{k_\pm(-3l)c_0c_*}{2\cos3l}\,
+     (\ell F\Psi_N)
+      \frac{2^M Q_0Q_3}{D^N}(F_0\pm F_-).
+\]
+The physical sum is positive and the two terms have the same phase
+by Proposition~\ref{tag:read}. For example the first term contains
+the empty lower matching, which launches a defect with strictly
+positive Perron pairing. Thus $G_+\ne0$, and the displayed formula
+gives $\ell F\Psi_N\ne0$. Removing the phase of $\ell F\Psi_N$ from
+both observations gives \eqref{ct:twotag} with
+$K_\pm=k_\pm(-3l)c_0c_* /(2\cos3l)$, without changing their moduli.
+The common-phase statement gives $U^{\rm loc}_N=|G_+/Z_*|$ and
+$|G_-|\le|G_+|$. Finally the definitions of $k_\pm$ give the
+stated ratio, and the strict inequality follows because
+$0<3l/2<5l/2<\pi/2$.
+\end{proof}
+
+\FloatBarrier
+\section{Bridge renewal on the cylinder}\label{sec:bridge}
+A cut crossed once separates a terminal bridge from the part of a walk
+containing its starting vertex. The height tilt gives the exact cost of
+removing that bridge, after which a lift to the plane compares the
+remaining end with the planar end mass.
+\subsection{Renewal normalization for a localized cylinder source}\label{cg:local}
+
+Take a cylinder with $N$ horizontal port spacings in its circumference.
+Write $b_{N,h}$ for the mass of strict bridges from a given bottom
+port to the entire opposite cut $h$ rows higher, with $b_{N,0}=1$;
+let $i_N(I)=x^{|I|}$ on irreducible cylindrical bridges. Let $\rho_N$ be the inverse radius of convergence of
+$\sum_h b_{N,h}z^h$. Then
+\begin{equation}\label{cg:rate}
+ c\le -N\log\rho_N\le C .
+\end{equation}
+Indeed the narrow-channel lower bound of \cite[Lemma~7.2 and Sec.~7]{uniformmarked} gives
+$b_{N,h}\ge cN^{-1/4}e^{-Ch/N}$ for $h\ge N$. For the reverse
+bound let $Z_{N,h}$ be the essential-polygon gas of that section at
+activity $-\sqrt2$. Its positive flux gives $b_{N,h}\le Z_{N,h}$.
+A path joining both cuts hits every essential polygon by separation
+on the cylinder. Deleting all polymers intersecting this path thus
+leaves the empty partition $1$. The deletion-ratio estimate of
+the same section yields
+\[
+ Z_{N,h}^{-1}\ge\exp\left(\sqrt2
+        \sum_{\ell\ {\rm essential}}x^{|\ell|}\right).
+\]
+The proposition on essential polygons in a slab supplies weight
+at least $c_0$ for each complete slab of height $C_0N$. Choose
+disjoint such slabs, with spacing of one row; their unrooted
+polygons are distinct. Hence $b_{N,h}\le C e^{-c h/N}$.
+The root test proves \eqref{cg:rate}.
+
+At fixed $N$ the bridge series is rational. A row transfer stores the
+partial pairing of occupied rim ports and its single defect attached
+to the initial port. Components left below the rim are either paired
+arcs or the strand attached to that port. Upon adding a row all closed
+loops are discarded, whether contractible or essential; a final
+singleton port accepts the path. Gluing row portions with disjoint
+interiors multiplies the vertex weights, and cutting any path at all
+rows recovers its configurations uniquely. Only finitely many port
+pairings are possible at fixed $N$. Thus $b_{N,h}$ is a finite
+matrix element of powers of one transfer (using the horizontal
+half-step shift on alternating rows), which proves rationality.
+This also identifies $\rho_N$ with the growth factor observed by
+the positive seed and free terminal.
+
+\begin{lemma}\label{cg:small}
+The weights $F_N(I)=\rho_N^{-J(I)}i_N(I)$, where $J$ is height in
+rows, have total mass one. Put $a=3/4$. Uniformly in $1\le u\le N$,
+$F_N(J\ge u)\le C u^{-a}$. For $1\le u\le c_0 N$,
+$F_N(u/C_0\le J\le u)\ge c_1 u^{-a}$ with suitable constants.
+\end{lemma}
+
+\begin{proof}
+For $0<z<1$ the unique decomposition into cylindrical irreducibles
+gives
+\[
+ \sum_{h\ge0}b_{N,h}\rho_N^{-h}z^h
+   =\left(1-\sum_I i_N(I)\rho_N^{-J(I)}z^{J(I)}\right)^{-1}.
+\]
+The left side is rational with nonnegative coefficients and radius
+one. Its singularity at $1$ (Pringsheim's theorem) is consequently
+a pole. Thus it diverges as $z\uparrow1$, proving normalization by
+monotone convergence. Write
+$p$ for the planar critical irreducible law. We use $p(J\ge u)+p(D\ge u)\le C u^{-a}$ and
+$1-E_p e^{-J/u}\asymp u^{-a}$ from the proposition on joint
+increment estimates in \cite{renewal}. These imply
+$p(J\ge u)\ge c' u^{-a}$: at scale $A u$ the Laplace lower bound is
+$c A^{-a}u^{-a}$, while the contribution from $J<u$ is at most
+$E_p\min(J,u)/(A u)\le C A^{-1}u^{-a}$. Choose $A$ sufficiently
+large since $a<1$. In particular,
+choosing $C_0$ sufficiently large gives
+$p(u/C_0\le J\le u)\ge c u^{-a}$ for large $u$. The one-row
+pieces cover bounded $u$ after adjusting the constants. Every planar
+irreducible of diameter below $N/3$ projects to a simple cylindrical
+irreducible, with inverse given by its lift at the fixed port.
+Its tilted weight is at least its planar weight. Subtracting the
+retained mass at heights $<u$ from one gives
+$F_N(J\ge u)\le p(J\ge u)+p(D\ge N/3)$. Retaining this same subset
+in the annulus gives its lower bound after choosing $c_0$ small.
+\end{proof}
+
+\begin{proposition}\label{cg:tilt-tail}
+There is an absolute $K$ such that, with $T=N(\log(2+N))^K$,
+\[
+ E_{F_N}[e^{J/T};\,J\ge c_*T]\le C N^{-a},
+ \qquad F_N(J\ge t)\le C N^{-a}e^{-t/T}\quad(t\ge T).
+\]
+Moreover $m_N:=E_{F_N}J=N^{1/4+o(1)}$.
+Here $c_*>0$ is a sufficiently small absolute constant.
+\end{proposition}
+
+\begin{proof}
+Use the three-bridge bound in Lemma~\ref{gu:chain}, whose proof
+uses only the small-scale estimates of Lemma~\ref{cg:small}. We
+record the height induction since a large-height cutoff under the
+tilted law is essential. For an irreducible of height $t>T$ choose
+uniformly a cut in the middle third. It has at least three crossings.
+After its first hit let $i$ be a later point of minimum height and
+$j$ an earlier point of maximum height up to $i$, with fixed tie
+rules. Then the three successive pieces are an ascending bridge, a
+descending retreat of span $S=j-i$, and an ascending bridge; $i,j$
+hereafter denote their heights. Make the bounded extremal port
+repairs of \cite[Section on fast bridges, turning decomposition]{mass}.
+They modify finitely many edges at the two turns and recover the
+input from the three outputs and bounded local records. That
+construction operates in the immediate incident faces, and therefore
+preserves its inverse on the cylinder for $N$ larger than the repair
+diameter. The two outermost ports are untouched. At each turn the adjacent-port repair in the lemma
+\emph{Converting endpoints to ports} of \cite[Section~5]{renewal}
+preserves disjointness through one quarter of the smaller span of
+the two weak bridges, for all sufficiently large smaller spans.
+In particular the truncated first-hit tests of Lemma~\ref{gu:chain}
+are valid. Bounded spans need no turn penalty. For a fixed output tuple the chosen middle-third cut
+was between $i-O(1)$ and $j+O(1)$; the sum of its choice probabilities
+is at most $C(1+S)/t$. The sum of the three repaired heights is
+$t+2S+O(1)$. Expressing each as a list with product measure $F_N$
+leaves the factor $\rho_N^{2S+O(1)}\le C e^{-cS/N}$ from the
+original tilt.
+
+When $S\ge t/10$, multiplication by $e^{t/T}$ still leaves
+$Ce^{-c't/N}$. For fixed $t$ there are polynomially many possible
+repaired heights (all are at most $t+O(1)$). The total tilted
+weight of a full list stopped at a given height is at most one,
+by its interpretation as a renewal probability. Prescribing the
+relative ports at a turn and anchoring the input root determines
+all three placements from the piece shapes and bounded local
+records. Thus the total at $t>T$ from this case is
+$O(\sum_{t>T}(1+t)^C e^{-c't/N})=O_A(N^{-A})$ if $K>1$.
+
+If $S<t/10$, both $i$ and $t-j$ exceed $t/5$ for large $t$.
+Only the first ascending piece crosses the rows below $i-O(1)$.
+Its first irreducible, from the original root, must reach at least
+this high, as a single crossing at an earlier seam would be a single
+crossing in the original bridge. Read the last ascending piece
+backwards at its original terminal port for the analogous conclusion.
+The marked irreducibles have heights $J_1,J_2\in[c_*t,.9t]$ and
+$J_1+J_2\ge t-S-O(1)$. The unmarked portions of the ascending
+pieces have heights at most $S+O(1)$ and, together with the retreat,
+form the chain of Lemma~\ref{gu:chain}. If a marked irreducible reaches
+a turn, its empty neighbour entails no turn test. Otherwise the
+necessary tests are those at the two ends of the remaining chain.
+The marked increments lie on separate lists and can be summed
+independently after the other constraints on them are dropped.
+Set $Y(M)=E_{F_N}[e^{J/T};\, c_*T\le J\le M]$. For $T<t\le M$,
+the two marked increments then give at most $Y(.9M)^2$.
+The unassigned part of $e^{t/T}$ is at most $C e^{S/T}$, absorbed
+into the retreat damping. For $1+S$ in a dyad at $s$, the bound in
+Lemma~\ref{gu:chain} and the cut-choice factor give a total at most
+\[
+ \begin{aligned}
+ &\frac{C Y(.9M)^2}{T}
+ \sum_{s\ {\rm dyadic}}s(\log(2+s))^C(1+s/N)^3
+                      \min(1+s,N)^a e^{-cs/N}\\
+ &\hspace{25mm}\le \frac{C N^{1+a}(\log(2+N))^{C'}}{T} Y(.9M)^2 .
+ \end{aligned}
+\]
+There is no additional sum over $t$, which the three piece shapes,
+two marked increments and bounded repair records already determine.
+For $J\le T$ the portion of $Y$ is at most $e F_N(J\ge c_*T)
+\le C N^{-a}$ by Lemma~\ref{cg:small}. Choose $K>C'+2$.
+Starting at $M=T$ and inducting over $M=T(1/.9)^k$, the displayed
+inequality gives $Y(M)\le 2C N^{-a}$ uniformly: the nonlinear term
+under this induction bound is $O(N^{-a}/\log^2 N)$. Monotone
+convergence followed by exponential Markov gives the two tail claims.
+Integrate the small-scale upper tail to $N$ and use $CN^{-a}$
+from $N$ to $T$, followed by the exponential tail. This gives
+$m_N\le C N^{1-a}(\log N)^K$. The annular lower bound at a small
+multiple of $N$ gives $m_N\ge c N^{1-a}$.
+\end{proof}
+
+Fix a source vertex $d$ in the elementary layer between cuts $0$
+and $1$. Let $M_H(d)$ be the mass from $d$ to any port at height
+$H\ge1$, with all interior vertices below that cut and no lower wall.
+Let $G_t(d)$ be the submass in $M_t(d)$ with no intermediate cut
+$1,\ldots,t-1$ crossed once. Define
+\[
+ C_N(d)=\sum_{t\ge1}\rho_N^{-t}G_t(d).
+\]
+Reflection followed by a lattice translation defines the downward
+version. For a midpoint $p$ of a vertical edge let $M_H(p)$ be the
+corresponding mass with either initial germ, the walk never revisiting
+this starting midpoint. Place the two incident vertex types relative
+to the same terminal cut; changing the height origin between types
+introduces integer shifts of at most one.
+
+\begin{proposition}\label{cg:lower}
+For $0<\xi<1/3$ and every $A<\infty$ the planar end mass satisfies
+\[
+ U(N^{4/3-\xi})\le C_\xi C_N(d)+O_{\xi,A}(N^{-A}).
+\]
+Whenever the geometric caps $C_N(d)$ are finite,
+\[
+ \lim_{H\to\infty}\rho_N^{-H}M_H(d)=C_N(d)/m_N .
+\]
+For a midpoint $p$ and either adjacent type $d$ the positive physical
+one-site coefficient
+$U_N^{\mathrm{site}}=\lim_{H\to\infty}\rho_N^{-H}M_H(p)$ satisfies
+$C_N(d)\asymp m_N U_N^{\mathrm{site}}$. All comparability constants
+are uniform in $N$.
+\end{proposition}
+
+\begin{proof}
+Cut a walk from $d$ at the first single crossing among the cuts from
+$1$ up to its terminal cut, counting the terminal port as a crossing.
+Before that row is a cap counted by $G_t(d)$; afterwards a strict
+bridge, possibly empty. Conversely its two open regions are disjoint,
+so every such concatenation is valid, the terminal abscissa of the
+cap fixing the root of the bridge. Consequently
+\[
+ \rho_N^{-H}M_H(d)=
+      \sum_{t\le H}\rho_N^{-t}G_t(d) V_N(H-t),\qquad
+ V_N(h)=\rho_N^{-h}b_{N,h}\le1 .
+\]
+The renewal limit is $V_N(h)\to1/m_N$. To verify it directly,
+the increment generating function is continuous on the closed unit
+disk, as its nonnegative coefficients sum to one. It cannot equal
+one at a point of the unit circle other than $1$, since the height
+$1$ has positive mass. The rational renewal series consequently has
+no other poles on that circle. Its pole at one is simple because
+$V_N(h)\le1$, and multiplying the generating identity by $1-z$ and
+letting $z\uparrow1$ identifies its coefficient as $1/m_N$, using
+$(1-z^J)/(1-z)\uparrow J$. Subtracting $(1/m_N)/(1-z)$ leaves a
+rational series with radius larger than one, proving the limit.
+Dominated convergence in the last convolution proves
+the assertion for finite caps. In the infinite case finite partial
+sums show divergence of the left side by Fatou's lemma, giving the
+same limit in the extended reals.
+
+For either vertex type delete the first edge of a path starting
+there. This bounds its mass $M_H$ by $3x$ times the largest opposite-type
+mass at heights $H+s$, $|s|\le1$, because deletion removes one visited
+vertex and the three neighbour placements differ by a translation
+and a bounded row shift. Applying the cap limit and
+$\rho_N^{\pm1}=O(1)$ compares both type coefficients in both directions
+(including simultaneous infinitude). For the midpoint mass, deleting
+the initial half-edge embeds its two germ classes in the vertex-source
+masses from its two neighbours. Conversely, fix either incident
+vertex $d$ and call its neighbour across $p$ the vertex $d'$.
+If a path from $d$ starts along $dd'$, remove the initial half-edge
+from $d$ to $p$, deleting the weight at $d$. If its initial edge is
+different, prepend the half-edge from $p$ to $d$. In this case the
+path cannot use $dd'$ later since that would revisit $d$. The images
+are simple with opposite initial germs and each transformation has a
+unique inverse within its class. Weights differ by at most a constant.
+Thus $M_H(p)$ lies between a constant times either one of these vertex
+masses and a constant times their sum. The limit defining the midpoint
+coefficient exists: split again at the first singleton among
+$1,\ldots,H$, defining $G_t(p)$ in the same way. Fatou's lemma and
+the vertex upper bound imply $\sum_t\rho_N^{-t}G_t(p)<\infty$ when
+the vertex caps are finite; dominated convergence in the midpoint
+convolution then gives its limit. This proves the stated comparison.
+
+To compare with the plane, put $T'=N^{4/3-\xi}$ and
+$L=\lfloor N^{4/3-\xi/2}\rfloor$. The full-box susceptibility bound
+of \cite[Prop.~3.1]{mass} gives
+$\sum_{j\le m}r_j\le C(1+m)^C$: every end of length $m$ or less
+lies in a box of size $O(m)$, and its initial half-edge can be
+deleted at bounded cost. Thus the discounted mass of lengths above
+$L$ is bounded by
+$\sum_{k\ge0} C(2^kL)^C\exp(-2^kL/T')=O_A(N^{-A})$.
+For lengths at most $L$, take the common ambient box of side $O(L)$.
+By the proposition on the uniform temporal modulus in
+\cite[Prop.~8.7]{mass}, outside an exceptional set of critical mass
+$O_A(N^{-A})$ the diameter is at most
+$C L^\eta(1+L)^{3/4}<N/3$ for a sufficiently small $\eta>0$
+depending on $\xi$. The estimates refer to unnormalized critical
+mass; discounting only lowers it. Initial half-edges and bounded
+changes of scale can be included by decreasing $\eta$.
+
+Project the retained end to the cylinder. Width below one circumference
+makes it simple and preserves the crossing number at every cut. Rotate
+through $\pi$, reverse its orientation, and translate its vertex end
+to a fixed source of the appropriate type. The original root becomes
+a free upper port. Every intervening cut was a positive cut of the
+plane end, hence not singly crossed. This is a cap. From the fixed
+source, its endpoint port and the unique lift relative to that port
+recover the original rooted planar end, so there is no factor of $N$.
+The possibly different row origins are bounded shifts, and there are
+just two vertex types. The discounted weight is at most the critical
+weight, which is at most the tilted cap weight since $\rho_N<1$.
+Summing gives a bound by $C\sum_d C_N(d)$ plus the negligible error.
+Use the preceding type comparison to obtain the assertion for either
+specified $d$.
+\end{proof}
+
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/data-cylinder-renewal.pdf}
+\caption{Tilted bridge and first-return masses at circumferences 3, 5 and 7. The dashed lines give $v^{\mathsf T}P_Nv/N=1/m_N$. The right panel excludes singleton cuts at every intermediate row. Open symbols give independent graph enumerations at the first two heights and also at height three for width 3.}\label{fig:renewal}
+\end{figure}
+
+\subsection{Three turns and the height tilt on the cylinder}\label{gu:sec}
+
+Use row units, circumference $N$, Perron factor $\rho_N$ and tilted
+irreducible law $F_N$ as in the cylindrical renewal calculation.
+We use the cylinder rate estimate \eqref{cg:rate}, the elementary bounds
+of Lemma~\ref{cg:small} on the height $J$ under $F_N$, and the planar
+first-hit estimate \cite[Cor.~6.5]{mass}. Write $\alpha=3/4$. In particular
+$F_N(J\ge u)\le Cu^{-\alpha}$ for $1\le u\le N$, and for
+$1\ll u\le c_0N$ an annulus $[u/C_0,u]$ has mass at least
+$c_1u^{-\alpha}$. Heights one and two have uniformly positive masses. For the
+latter take a strip of two layers, cross its middle cut at three
+successive ports, and join the successive pairs by the three-centre
+arches on alternating sides. Start to the left and finish to the
+right of these joins with nearest-port stems in their respective
+layers. The three crossings make the resulting two-layer bridge
+irreducible. Its shape and the one-layer bridge are fixed and fit at
+all sufficiently large widths. In this subsection each bridge carries the product
+of its $F_N$ weights, equivalently its critical weight times
+$\rho_N^{-h}$ at height $h$. An empty bridge is allowed where specified.
+
+\begin{lemma}\label{gu:chain}
+Consider a retreat of height $S$ between two strict bridges of
+heights $f_1,f_2$. At each turn the two relative port roots are
+adjacent and the two arms are required to stay disjoint up to their
+first visits to distance $c\min(h_i,h_j)/\log(2+s)$ at a turn
+between heights $h_i,h_j$, for a fixed $c>0$ (round down to rows).
+The pieces
+are anchored successively. For a dyad $s\le 1+S<2s$, suppose
+$0\le f_i\le C s$. The total tilted mass of these triples is at most
+\begin{equation}\label{gu:three}
+ C\log^C(2+s)(1+s/N)^3\min(s,N)^\alpha .
+\end{equation}
+If an independent irreducible of height $J$ is included, and one
+also requires $S-J-O(1)\le f_2\le S+O(1)$, the bound improves to
+\begin{equation}\label{gu:matched}
+ C\log^C(2+s)(1+s/N)^3.
+\end{equation}
+Both estimates permit bounded local port changes at the turns and a
+bounded number of one-row pieces of bounded total weight in place
+of pieces of bounded height.
+\end{lemma}
+
+\begin{proof}
+We adapt the turn estimate in \cite{renewal} to capped heights and
+keep track of its logarithmic losses.
+First, for any $u\le N$ and $q\ge1$ the tilted height tail gives
+$P(J_1+\cdots+J_q\ge u)\le C\min(1,q u^{-\alpha})$. Truncate
+each term at $u$ and use $E\min(J,u)\le C u^{1-\alpha}$.
+We also need the atom inequality
+\begin{equation}\label{gu:hatom}
+ \sup_v P(J_1+\cdots+J_q=v)\le
+ C\min(q,N^\alpha)^{-1/\alpha}.
+\end{equation}
+For $C_1/N\le|\theta|\le c_2$ choose $u=c_3/|\theta|$ in the
+annulus estimate and pair with a fixed bounded atom on an
+independent copy. Choosing $c_3$ small and $c_2$ smaller gives a
+positive cosine deficit on this event. Hence the absolute value of
+the characteristic function is at most $\exp(-c|\theta|^\alpha)$.
+On compact frequencies separated from zero modulo $2\pi$, the
+two consecutive atoms give a uniform gap. The untreated frequencies
+have total width $O(1/N)$. Inversion and integration give
+$C(q^{-1/\alpha}+N^{-1})$ for $q\le N^\alpha$. For larger $q$
+use any subgroup of $\lfloor N^\alpha\rfloor$ increments.
+
+Bin the heights $h_i$ of the three pieces at $R_i\ge1$, using $R_i=1$
+also for empty pieces. Thus $R_i\le Cs$. Set
+\[
+ D_i=\min(R_i,N)^\alpha,\qquad L_i=\max(1,R_i/N).
+\]
+Bin positive piece counts at $k_i$, with $k_i\le h_i\le Cs$,
+and put $d_i=\min(k_i,D_i)$. At a bounded piece with a finite
+one-row weight and no count use $D_i=d_i=L_i=1$. We claim a
+bound for each bin of the form
+\begin{equation}\label{gu:node}
+ C\log^C(2+s)\ \prod_i L_i\frac{d_i^2}{D_i}
+        \prod_{ij}\frac1{\min(d_i,d_j)} .
+\end{equation}
+The second product runs over the two turns, with factors one
+at empty pieces. At any chosen node of unbounded count, one can
+retain the independent height of a group of at least $c k_i$ slots
+for a further interval test. Bounded counts permit the corresponding
+trivial bound with a constant.
+
+Fix the actual counts temporarily. At a turn $ij$ let
+$v=\min(R_i,R_j,N)$ and $d=\min(d_i,d_j)$. Put
+$L=C_2\log^4(2+s)$ with a sufficiently large fixed $C_2$.
+When $v\le C\log^2(2+s)$, dropping this turn costs at most a
+logarithmic power relative to $d^{-1}$. Otherwise take more than
+$3\log(Cs+2)/\log L$ consecutive, equally spaced thresholds within
+a sufficiently small fixed multiple of $v/\log(2+s)$. The integer gaps can
+be taken at least $c v/\log^2(2+s)$ after increasing the preceding
+cutoff. Read the lists near the turn, reversing the individual
+bridge shape and its order when its terminal end is read first.
+Reversal and exchange of the two boundary lines preserve the
+irreducible law. The counts to the first renewal at or beyond the
+thresholds are increasing and bounded by $Cs$. The product of the
+ratios of successive counts over all thresholds and both arms
+is at most $(Cs)^2$. Consequently there is one consecutive threshold
+pair at which both ratios are at most $L$. Fix such a pair and
+dyadically bin the two counts at the earlier threshold. Let $b$ be
+the smaller dyadic count. The threshold and bin labels at the two
+turns cost at most a power of $\log(2+s)$.
+
+On either side the first $\ell=\lfloor b/L^2\rfloor$ slots have
+not yet reached the lower threshold. Their heights are at most $v$
+and their joint tilt is at most $\rho_N^{-2v}\le C$. Their lifted
+shapes from the adjacent ports are two planar histories which are
+disjoint. Indeed each history stops before the lower threshold,
+and a strict renewal portion reaches its maximal height at its
+terminal renewal. Thus the entire tested history stays within the
+range of the required disjointness. The cylinder allows arbitrary
+horizontal winding. Once the neighboring starting lifts are chosen,
+a meeting of their plane histories would project to a meeting on
+the cylinder. No bound on their horizontal diameter is needed. A cylindrical irreducible lifts to a planar irreducible:
+lifting preserves all row-crossing counts and simplicity. Therefore
+their necessary event costs at most
+$C\log^C(2+s)/(1+\ell)$ under the original product law, including
+the bounded tilt on these histories. To see this estimate directly
+for planar lists, put
+$w=(\ell/(C_3\log(2+\ell)))^{1/\alpha}$ for large $\ell$.
+The probability that either list has failed to reach $w$ by the
+end of the history is $O(\ell^{-2})$, using exponential Markov
+and the planar height Laplace deficit. If both lists reach $w$,
+their parts up to first visits there must be disjoint. The cited
+first-hit bound costs at most $Cw^{-\alpha}\log^2(2+w)$.
+A fixed bounded separation in place of one satisfies the same
+bound with a fixed multiplier: prepend two deterministic disjoint
+strict bridges from neighboring ports to the designated separation
+on a row a bounded distance higher. To construct these, extend
+both by parallel one-row crossings and, on as many of those rows
+as needed, use the left displacement choice on the left arm and
+the right choice on the right arm, growing their separation by one.
+Doing so has a strictly positive, uniformly bounded-below weight
+for bounded separations. The prefixed two walks are independent
+infinite bridge walks conditioned on their fixed initial lists.
+Disjointness above the added row then implies first-hit disjointness
+from the original neighboring ports.
+The test for the finite histories may be bounded by this probability
+under independent infinite lists. Bounded $\ell$ costs a constant.
+This proves the stated history cost, hence a cost at most
+$C\log^C(2+s)/b$.
+
+If $b\ge d/L^4$ this already pays $1/d$ with logarithmic losses.
+Otherwise choose the incident list with smaller count bin. Its slots
+from $\ell+1$ up to $\lceil2Lb\rceil$ must cumulatively rise by
+at least the threshold gap, since they include the later threshold
+renewal. This deterministic group has at most $CLb$ slots and is
+a small fraction of the count at its node. The tilted sum-tail bound
+at $c v/\log^2(2+s)$ costs at most $C\log^C(2+s)b/v^\alpha$,
+hence at most $C\log^C(2+s)b/d$. Multiplying with the history
+bound pays the turn factor. Histories and such rapid groups at
+opposite ends occupy disjoint coordinate sets, by their size
+bounds and the fixed large constant in $L$.
+
+At a node, the two histories gain in total at most a small fixed
+fraction of $R_i$. Partition the remaining coordinates outside the
+rapid groups into eight groups of nearly equal size. At least one
+of the rapid or ordinary groups must gain $c R_i$. Fix its label.
+For an ordinary carrier the sum-tail estimate at
+$c\min(R_i,N)$ costs $C\min(1,k_i/D_i)$. If the carrier is a
+rapid group at the turn with count label $b$, use that larger
+height test on it instead of the threshold-gap test. Its cost
+is at most $C\log^C(2+s)b/D_i$, which pays both factors by
+\[
+ b/D_i\le \min(1,k_i/D_i)\, b/\min(d_i,d_j).
+\]
+The history or rapid tests at the other turns remain on disjoint slots.
+
+For large enough counts there are still ordinary groups of size
+at least $ck_i$ disjoint from the carrier. One gives a damping
+factor $C\exp[-c k_i/(D_iL_i)]$, since it has total height at most
+$CR_i$ and
+$1-Ee^{-J/R_i}\ge c/(D_iL_i)$. For this last inequality use the
+annulus at a small multiple of $\min(R_i,N)$, or a bounded atom if
+the scale is bounded. Another ordinary group remains independent
+for an optional height test, with upper atom $C d_i^{-1/\alpha}$
+by \eqref{gu:hatom}. If a count is bounded, the incident turn
+factors are bounded, and the full list can carry the required
+height with its sum-tail cost. Its optional atom estimate costs a
+constant. There are at most $C k_i$ choices of the actual count
+in a bin. The identity needed to collect these costs is the
+inequality
+\[
+ k_i\min(1,k_i/D_i)e^{-c k_i/(D_iL_i)}
+       \le C L_i d_i^2/D_i .
+\]
+It follows immediately for $k_i\le D_i$ and from $u e^{-cu}\le C$
+in the other case. The actual events are contained in the retained
+tests on these disjoint groups. Remaining restrictions may thus be
+discarded after the labels are fixed. This proves \eqref{gu:node}
+and the assertion on the height test.
+
+The product of $d_i^2$ divided by the two adjacent minima is
+coordinatewise increasing. Raise each $d_i$ to $D_i$ in the
+unmatched estimate. For the three nodes in their path order the
+middle, retreat scale has $D_2\asymp K=\min(s,N)^\alpha$, and
+$D_1,D_3\le CK$. Thus
+\[
+ \frac{D_1D_2D_3}{\min(D_1,D_2)\min(D_2,D_3)}\le CK.
+\]
+Together with $L_i\le C(1+s/N)$ and at most a logarithmic power
+of bins, this proves \eqref{gu:three}.
+
+For \eqref{gu:matched}, first take $J\ge c_4s$ with a small fixed
+$c_4$. This costs at most $C/K$ by the tilted tail at
+$\min(c_4s,N)$ and is independent of the three-node integration.
+Otherwise $f_2$ is comparable to $s$ at unbounded $s$. Now
+$D_2,D_3\asymp K$. Set $M=\max(d_2,d_3)$.
+In \eqref{gu:node} raise the last two $d_i$ to $M$ and the first
+to $D_1$. The product apart from the $L_i$ and logarithms is at
+most $CM^2\max(M,D_1)/K^2\le CM$. At a node attaining $M$ use the
+reserved group. For fixed $J$ and all other coordinates, the
+constraint on the difference $S-f_2$ fixes an interval with
+$O(1+J)$ admissible heights there. This adds
+$C\min(1,(1+J)M^{-1/\alpha})$. Its mean over the independent $J$
+is at most $C/M$ by integrating the truncated height tail up to
+$M^{1/\alpha}\le CN$. For a cutoff larger than $N$ use the tail
+at $N$ on the remaining fixed multiple of $N$. The factors cancel.
+This proves \eqref{gu:matched}.
+\end{proof}
+
+\subsection{The cylindrical cap compared with planar ends}\label{gu:cap-sec}
+
+Fix a source vertex of a given triangular type on the infinite cylinder.
+Use the indexing of Proposition~\ref{cg:lower}, in which the
+fixed source lies between cuts zero and one and $t\ge1$ is the
+terminal cut. A cap from this vertex ends at a free port on its final
+upper cut, has all centres strictly below that cut, and has no singly
+crossed positive cut between the source and the final cut. Use the
+convention that \emph{every} strictly intervening cut is tested,
+including the nearest cut when it intervenes. Its lower excursion is
+unrestricted. Let $G_{N,t}$ be its critical mass at terminal distance
+$t$ in rows, and set
+\[
+ C_N=\sum_t \rho_N^{-t}G_{N,t},\qquad
+ B(M)=\sum_{t\le M}\rho_N^{-t}G_{N,t}.
+\]
+Indices differ from geometric distances in row units by a bounded
+type-dependent quantity. All the bounds below are unchanged by that
+bounded offset. Let $U(n)$ retain its meaning in
+Section~\ref{ct:fixed}, the planar mass of no-renewal half-ends from
+one port weighted by $x^L\exp(-L/n)$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/cylinder-lift.pdf}
+\caption{A 20-vertex bridge on a cylinder of six ports per row and its lift to the planar lattice. Colored dashes trace the far side. The vertical dashed line marks the seam. Once a planar lift of the initial port is chosen, each successive edge has a unique lift. The comparison below uses the same operation on cylindrical caps.}\label{fig:lift}
+\end{figure}
+
+\begin{theorem}\label{gu:planeupper}
+For the critical honeycomb cylinder and each fixed $\xi>0$,
+\[
+             C_N\le N^{o(1)} U(N^{4/3+\xi}) .
+\]
+The estimate holds for either source type.
+\end{theorem}
+
+\begin{proof}
+We first prove that the large-depth sum is finite with a polynomially
+accurate cutoff. Write $T=N\log^K(2+N)$ as in
+Proposition~\ref{cg:tilt-tail}. Any rooted cylindrical path in a
+slab of $u$ rows has at most $CN(1+u)$ vertices. Its lift from its
+specified initial vertex is simple and lies in a planar box of side
+$CN(1+u)$. The full-box susceptibility in \cite{mass} therefore
+bounds its unrestricted critical weight by a fixed polynomial in
+$N$ and $1+u$. The same bound holds for a bounded number of pieces,
+including a polynomial sum over markings and anchors in the slab.
+The total \emph{tilted bridge} mass at a specified height, with a
+fixed root and a free terminal port, is at most one, since it is
+the mass of a renewal at this height under $F_N$.
+
+Call $D\ge0$ the depth of the deepest vertex below the source.
+Cut the cap at a lowest vertex, with deterministic tie rule. Its
+branch $B$ from the minimum to the top is a strict bridge of height
+$D+t+O(1)$ after bounded repair at its lower extremum. The other
+branch $A$ goes from the minimum to the source. Let $Y$ be the
+maximum attained on $A$ above the source. For $Y<t/2$, only $B$
+crosses the rows above the source by more than $Y+O(1)$. The
+irreducible at the top of $B$ must have height at least
+$t/2-O(1)$, as the rows below that height measured from the top
+have no singleton. This assertion is used at $t\gg1$ with enough
+room to exclude the bounded repair. Give $B$ its full tilt, leaving
+a factor at most $C\rho_N^D$ from the cap tilt. Read its last
+irreducible from the free top port by translation and reversal,
+and its other pieces from the bottom. Equivalently start at the
+fixed lower anchor, sum over the height of an initial tilted list
+and append a final irreducible of the required height. The first
+list costs at most $1+D+t$ and the last costs at most
+$C N^{-\alpha}\exp(-ct/T)$ for large $t/T$. The possible position
+of the lower anchor and the branch $A$ cost a polynomial in
+$N,1+D+t$ by the preceding slab estimate.
+
+For $Y\ge t/2$ split $A$ also at a point of its maximum.
+From the minimum to this point there is a second strict subbridge
+after bounded repairs, of height $D+Y+O(1)$. The two bridge weights
+at specified heights, after the one cap tilt, therefore cost at
+most $C\rho_N^{2D+Y}$. Drop all avoidance tests between the
+separate pieces and use the polynomial slab bound on the remaining
+parts. The number of permitted rounded values for the extreme
+heights is polynomial too. The local extrema repairs used here
+are the port extension of \cite[lemma on converting endpoints to
+ports]{renewal}: at an extremal triangle extend along its outward
+half-edge, or trim to the preceding port if that triangle does
+not border the cut. They have bounded multiplicity and alter
+heights and weights by bounded factors. They take place in a
+bounded patch, equally on the cylinder for sufficiently large $N$.
+
+Summing first over $D$ with the factor $\rho_N^D\le e^{-cD/N}$,
+then over $t$ with $\exp(-ct/T)$ or $\exp(-ct/N)$, absorbs the
+polynomials. Choosing a fixed $K_1>K+2$ gives
+\begin{equation}\label{gu:precut}
+ \sum_{t>N\log^{K_1}(2+N)}\rho_N^{-t}G_{N,t}
+                          =O_A(N^{-A})\qquad(A<\infty).
+\end{equation}
+For bounded $t$ use the same two-branch split with the trivial
+bound one on the tilted terminal increment in the first case.
+The summable factor $\rho_N^D$ still controls $D$, proving finiteness.
+
+We next reduce the effective cutoff to $R=\epsilon N\log N$, for
+arbitrarily small fixed $\epsilon>0$. For a cap of height $t>R$,
+choose a cut uniformly in its middle third. It is crossed more than
+once. After the first visit to that cut find a minimum of the
+remaining path, and before this minimum find a maximum, using fixed
+tie rules. Denote the heights of the maximum and minimum by $j$ and
+$i$ in source coordinates. The first portion from the source to
+the maximum stays below $j$ but may go below the source. The middle
+portion is a descending weak bridge of span $S=j-i$. The last portion
+is an ascending weak bridge. Indeed after the first hit the minimum
+gives a lower bound on all remaining heights, while all heights
+before the first hit are below the chosen cut. Apply the local joint
+port repair at both turns as in the turning-extremum decomposition
+of \cite{mass,renewal}. The first portion needs the upper extremal
+repair alone, which takes place far from its source. The relevant joint repair is the lemma
+\emph{Converting endpoints to ports} in \cite[Sec.~5]{renewal}.
+For two weak bridges it keeps their first portions disjoint to one
+quarter of the smaller span. Its proof at a maximum changes only
+the face at the pivot: the two highest triangles used there have
+both incident descending bonds whenever they are internal to the
+path. At the upper turn of a cap the path from the source can
+dip arbitrarily low. It still has that uppermost local geometry,
+and its initial source lies at least $t/3-O(1)$ rows away from
+the repair. The lower end of the subsequently retained strict
+bridge of height $f_1$ is a singleton or the repaired end itself.
+The prefix tested downwards from the turn never reaches that other
+end, since it stops at distance at most a small multiple of
+$f_1/\log(2+s)$. At the minimum the reflected argument applies.
+The two turn patches are disjoint for large $S$ and bounded $S$
+has only bounded turn factors. For circumference exceeding the
+diameter of a repair face the same local incidence and recovery
+hold on the cylinder, even if a segment winds. In terms of the
+original first portion, the tested distance is also below
+$t/3-O(1)$ for large $s$, because $f_1\le j+O(1)\le t+O(1)$.
+The source and the final port stay fixed. For any specified pieces
+and local records the chosen cut was in $[i-O(1),j+O(1)]$, giving
+weight at most $C\min(1,(1+S)/t)$ after averaging.
+
+Cut the first portion at its first singleton between the source and
+its repaired upper port, using that terminal port if necessary.
+This yields a cap of height $t_1$ of the same source type and a
+bridge of height $f_1$ ending at the upper turn. Since all positive
+rows below $i-O(1)$ were crossed only by the first portion, none
+is a singleton there. Thus $t_1\ge i-O(1)$, also when $i$ is
+nonpositive, and $0\le f_1\le S+O(1)$. In the final ascending
+portion retain its last irreducible of height $J$. Above $j+O(1)$
+only this final portion crosses the rows and no singleton is
+allowed. Thus $J\ge t-j-O(1)$. The remaining bridge from the
+lower turn has height $f_2=t-i-J+O(1)$, giving
+\[
+  S-J-O(1)\le f_2\le S+O(1).
+\]
+If the final ascending portion is nonempty it has a last irreducible.
+Here its span is at least $t/3-O(1)$ because $i$ is below the chosen
+cut. Both relative bridges adjoining the retreat inherit the necessary
+initial disjointness for Lemma~\ref{gu:chain}. Indeed each is
+already a strict bridge reaching its own height from the turn. Its
+first-hit portion up to the stated logarithmic fraction of the smaller height
+is contained in the originally disjoint portions at this turn.
+An empty residual bridge entails no turn test.
+
+Multiplying the full tilt of these five pieces gives total signed
+height in the exponent equal to $t+2S+O(1)$, with each piece tilted
+by its nonnegative height. Thus an upper bound for the original
+weight includes a factor $C e^{-cS/N}$ outside their tilted
+weights. The anchored pieces and the bounded inverse records determine
+all translations, including the free final port. They determine $t$
+up to a bounded choice. These two facts permit summation over the
+pieces without a separate factor for either position or height.
+
+If $S\ge t/10$, the resulting sum over all $t>R$ is at most
+\[
+ C C_N\sum_{\substack{s\ {\rm dyadic}\\s\ge c R}}
+       \log^C(2+s)(1+s/N)^3 e^{-cs/N}
+       \le C_\epsilon N^{-c'\epsilon} C_N .
+\]
+Here use \eqref{gu:matched}, summed over the independent final
+irreducible and the remaining three-node chain, after summing the
+initial cap with its own unrestricted weight. Polynomial powers
+in the dyadic ratio and logarithms are absorbed by a fixed fraction
+of the exponential at $R/N=\epsilon\log N$.
+
+If $S<t/10$ and $R<t\le M$, the inequalities
+$i\le 2t/3+O(1)$ and $j\le i+S$ give
+$t_1\le j+O(1)\le0.9M$ and $J\ge ct$. For all large $N$ the final
+irreducible, summed independently, costs at most $CN^{-\alpha}$
+by Lemma~\ref{cg:small}. Apply \eqref{gu:three}, include the
+cut-choice factor, and sum the retreat scales. The resulting
+coefficient on $B(0.9M)$ is at most
+\[
+ \frac{C N^{-\alpha}}{R}
+   \sum_{s\ {\rm dyadic}} s\log^C(2+s)(1+s/N)^3
+                   \min(s,N)^\alpha e^{-cs/N}
+ \le C_\epsilon\log^C(2+N).
+\]
+For $s\le N$ use a geometric series and for $s>N$ use exponential
+decay on the doubled scale. It follows that
+\[
+ B(M)\le B(R)+C_\epsilon\log^C(2+N)B(0.9M)
+                  +C_\epsilon N^{-c'\epsilon}C_N .
+\]
+By \eqref{gu:precut} it suffices to start at
+$M=N\log^{K_1}(2+N)$. At most $O_\epsilon(\log\log N)$ iterations
+reach $R$. Their total multiplicative cost is
+$\exp(O_\epsilon((\log\log N)^2))=N^{o_\epsilon(1)}$.
+The coefficient $N^{-c'\epsilon+o_\epsilon(1)}$ on $C_N$ can be
+absorbed. Consequently
+\[
+ C_N\le N^{o_\epsilon(1)} B(R)+O_A(N^{-A}).
+\]
+
+On the last range $\rho_N^{-t}\le N^{C\epsilon}$. We estimate the
+critical, untilted caps there. For any cap of total vertical span
+$u$, extract its strict subbridge from its global minimum to its
+terminal point on the highest cut. Its mass at that height is at
+most $C\rho_N^u$, and all remaining pieces, anchors and rounded
+depths cost only a polynomial in $N,1+u$. Summing over
+$u>N\log^{K_2}(2+N)$ for any fixed $K_2>1$ therefore incurs
+$O_A(N^{-A})$. The remaining caps have lifts of diameter at most
+$CN^2\log^{K_2}(2+N)\le N^3$ by the cylindrical vertex bound.
+Reverse a lifted cap, exchange upper and lower half-planes by a
+lattice isometry, and translate its upper port to the fixed plane
+root. Its single-crossing tests become those of a no-renewal
+half-end. A cut beyond its terminal vertex is crossed an even
+number of times because both ends are on the same side. Every
+cut between root and terminal was tested in the cap. The resulting
+end determines the original cap by placing its terminal vertex
+back at the prescribed cylinder source and projecting modulo $N$.
+This has at most constant multiplicity if both source types or
+bounded row conventions are included.
+
+The uniform local length theorem of \cite[Thm.~8.1]{mass} in a planar box of
+side $C N^3$ bounds the vertex length at span $u$ by
+$(CN^3)^\delta(1+u)^{4/3}$, outside absolute critical mass
+$O_A(N^{-A})$ for each $\delta>0$. The root and half-edge
+conventions cost only a bounded factor. With $\delta<\xi/6$ and
+$u\le N\log^{K_2}(2+N)$ this is at most $N^{4/3+\xi}$ for all large
+$N$. For such lengths the thermal factor is at least $e^{-1}$.
+Thus $C_N\le N^{C\epsilon+o_\epsilon(1)}U(N^{4/3+\xi})+O_A(N^{-A})$.
+The one-vertex end gives a bounded positive lower bound on $U$.
+Since $\epsilon>0$ is arbitrary, the assertion follows.
+\end{proof}
+
+\subsection{The geometric meaning of the two tagged components}
+\label{gs:sec}
+
+Let $T_0=T^i(l;\mathbf0)$ act on spin zero, and let
+$T_-=T^1(l;\mathbf0)$ act on charge $-1$. Put
+$v=\sum_{j=1}^N|-_j\rangle$, with the other slots vacant in each
+summand, and let $o=|0,\ldots,0\rangle$. Write
+\[
+       A=(|-\rangle\langle0|)_1,\qquad
+       D=(|0\rangle\langle+|)_1,\qquad p=e^{-2il}.
+\]
+Let $p_1$ be the fixed horizontal rim port at site one. For
+$Q\ge0$, $H\ge1$, denote by $M_{H,Q}^{\uparrow}$ and
+$M_{H,Q}^{\downarrow}$ the respective masses from $p_1$ to the
+free cut $H$, with first half-edge above or below the rim.
+All centres are in the open cylinder between cuts $-Q$ and $H$.
+The starting midpoint cannot be traversed a second time.
+
+\begin{lemma}\label{gs:match}
+For every sufficiently large width, and every $Q,H$ as above,
+\[
+ \begin{aligned}
+  M_{H,Q}^{\uparrow}&=v^{\mathsf T}T_-^H A T_0^Q o,\\
+  M_{H,Q}^{\downarrow}&=p^{-1}v^{\mathsf T}T_-^H D T_0^Q o .
+ \end{aligned}
+\]
+In particular, with $P_N$ the Perron projection of the physical
+one-defect row, choose the covector in the tagged observations
+as $\ell_N=v^{\mathsf T}P_N$. Then in the notation of
+Proposition~\ref{tag:read},
+\[
+ U_N^{\rm site}=
+ \ell_N(A+p^{-1}D)\Psi_N
+ =\left|G_+(-3l,0)/Z_*\right|.
+\]
+Here $U_N^{\rm site}$ uses the single starting midpoint and free
+terminal port of Proposition~\ref{cg:lower}. The doubly summed
+seed coefficient is $v^{\mathsf T}P_Nv=N/m_N$.
+\end{lemma}
+
+\begin{proof}
+The physical row of \cite[section on positive boundary mass and
+winding polygons]{caps} is the row of split rhombi on the triangular
+tiling with horizontal side of length one. The translation between
+rows is $e^{i\pi/3}$, giving precisely one row of vertical height
+$\sqrt3/2$ and the staggered port positions of the bridge convention.
+Its scalar weights are $(a,b,h,d,e)=(x,x^2,x^2,x^2,0)$ at $u=l$.
+Consequently each visited triangle centre receives $x$, and cutting
+a vertical honeycomb edge at a port introduces no weight.
+At twist $i$ both sorts of closed loops have weight zero. Projecting
+an annular lower history from the empty bottom to the disk matching
+tensor forgets its arc homotopies. It preserves its positive scalar
+weight, as follows from the annular-to-disk intertwining in
+\cite[section on the fixed-width annular gap and the cap ends]{caps}.
+Thus $T_0^Q o$ is a sum over actual lower arc histories weighted by
+their vertex weights, with the tensor of the ordered disk matching
+as the value of each history.
+
+For a vacant port one, $A$ produces the single defect at one with
+every other disk cup unchanged. For an occupied port one, write
+$j$ for its partner. Port one is the left endpoint of this cup in
+the chosen linear order. Applying $D$ selects the orientation term
+$p|+,-\rangle_{1,j}$, leaves port one vacant, and gives the defect at
+$j$. All other cups keep their coefficients. No remaining cup has
+the defect strictly between its endpoints, by noncrossing. In both
+cases the resulting tensor after division by the indicated scalar
+has the ordinary one-defect boundary realization: draw the surviving
+cups below the rim in disk order and continue the defect vertically
+to an auxiliary bottom cut below this drawing. There is positive
+clearance from all the cups because none encloses the defect.
+
+Now fix a particular upper tile history ending with just one occupied
+port. In this auxiliary realization there is one through strand.
+Every closed component is contractible, as an essential simple cycle
+would separate the two ends of that strand. The sum over the two
+orientations of each contractible loop vanishes. If there is no
+closed component, the through strand has turn zero in the straightened
+stream tangent convention. Indeed its lift is simple, lies between
+two parallel support lines, and has equal end directions. Close it
+outside its horizontal range using one extension above, one below,
+and a return down the exterior side. Four right angles on this
+return account for all $2\pi$ of the closed turning angle, with
+its orientation sign. Thus the untwisted spin weight of the open
+strand, apart from its local scalar weights, is one.
+
+For the actual lower history the combinatorial condition that a
+closed component appears after gluing depends only on the endpoint
+pairings and the unpaired port. Thus a disconnected upper and lower
+history is discarded even when its closed component was essential
+in the original annular realization. In a surviving history all
+lower and upper arcs lie in the single simple walk from $p_1$ to
+its terminal. The components were disjoint on each side and their
+interiors occupy disjoint layers. Conversely cutting any such walk
+at the rim gives the unique two tile histories and its initial
+germ. The positive lower scalar already counts the full lower
+history, including the arc opened at port one when present.
+Summation over upper final singleton states is exactly $v^{\mathsf T}$.
+These statements establish both finite equalities.
+
+The same cited cap-end result gives $T_0^Q o\to\Psi_N$ with empty
+coefficient one at fixed width. Thus exhaustion gives the finite
+upper-height mass with no lower wall. The primitive one-defect
+transfer at twist one has
+$\rho_N^{-H}v^{\mathsf T}T_-^H\to v^{\mathsf T}P_N$ in the physical
+realization. Let $H\to\infty$ and use the first equality of
+Proposition~\ref{tag:read} added to its second. For the
+rotation-invariant covector $\ell_N$ their sum gives
+$G_+(-3l,0)/Z_*=\ell_N(pA+D)\Psi_N$. This is $p$ times the
+nonnegative sum of the two germ masses. Finally $v^{\mathsf T}T_-^H v$
+sums the strict bridge over all $N$ initial ports. From any one
+specified port its mass is $b_{N,H}$, and
+$\rho_N^{-H}b_{N,H}\to1/m_N$ by the tilted renewal limit. This
+proves the last assertion.
+\end{proof}
+
+
+
+\FloatBarrier
+\section{From one site to every length}\label{ct:fixed}
+The two outermost singly crossed cuts in Figure~\ref{fig:portrait} recover
+two ends and a bridge whose lengths add exactly. For the upper bound
+we track length in a separate group of bridge increments so the estimate
+holds at each integer length.
+Use horizontal cuts through rows of midpoints of vertical edges.
+A port is such a midpoint. A half-plane end starts at a given
+bottom port, has all its vertices above that cut, and stops at a vertex.
+A no-renewal end has no positive cut crossed at precisely one edge.
+Write $r_j$ for the total critical weight of these ends with $j$
+vertices and $U(t)=\sum_j r_j e^{-j/t}$. A strict bridge runs from a
+fixed lower port to any port on a higher cut, with every vertex
+strictly between the cuts. Write $V_k$ for the critical weight of
+all strict bridges with $k$ vertices, summed over upper cuts and
+ports. Each vertex has weight $x$. Counts of vertices add exactly
+when pieces are joined at ports.
+
+Here is one sufficient quantitative version of the four-bridge
+estimate used in the fixed-length calculation. Set $a_0=9/16$.
+Given $\epsilon>0$, suppose that for every sufficiently large $n$
+the $n$-step walks, apart from a family of total critical weight
+at most $C_\epsilon n^{-2}$, admit a cover by at most
+$C_\epsilon n^\epsilon$ classes. A class has $1\le p\le4$
+span parameters $K_1,\ldots,K_p\ge1$ and count parameters
+$1\le d_i\le K_i$. The $K_i$ increase to a maximum and then
+decrease, and $K_*:=\max K_i\ge n^{a_0-\epsilon}$. The required
+bound on the weight of the class is
+\begin{equation}\label{ct:four}
+  C_\epsilon n^\epsilon U(n)^2
+  \frac{\prod_{i=1}^p d_i^2}
+       {\prod_{i=1}^p K_i\prod_{i=1}^{p-1}\min(d_i,d_{i+1})}
+       (\max_i d_i)^{-1/a_0}.
+\end{equation}
+In the bridge decomposition $K_i$ is the $3/4$ power of a binned
+span and $d_i$ is the binned number of irreducibles capped at
+$K_i$. The last factor is a concentration estimate on the vertex
+length of a reserved group of increments. The following proposition establishes the required bound, including
+the exact-length factor.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/four-bridges.pdf}
+\caption{A schematic height profile of the four-bridge cover, read in traversal order. The four bridge pieces meet at the three marked extrema. Their vertical spans determine the parameters in \eqref{ct:four}. The drawing suppresses the bounded local changes at the turns.}\label{fig:four}
+\end{figure}
+
+\begin{proposition}[The four-bridge cover]\label{ct:cover}
+For the honeycomb walk, the classes with bound \eqref{ct:four}
+exist for each $\epsilon>0$ under the fixed-length span and
+full-box estimates of \cite{mass} and the independent-coordinate,
+port-repair and renewal estimates of \cite{renewal}.
+\end{proposition}
+
+\begin{proof}
+We work modulo translations, retaining the color of the initial
+vertex and the orientation of the walk. Thus the number of walks
+under consideration is at most twice the number from the fixed
+root. Given $\delta>0$, walks of vertical span below
+$n^{3/4-\delta}$ have critical mass $O(n^{-2})$. Indeed
+\cite[Corollary~1.2]{mass} gives probability $O_{\delta,k}(n^{-k})$
+under the uniform $n$-step law for any $k$, and the total mass
+$b_n$ is at most a fixed polynomial by its full-box bound in a box
+of side $O(n)$ about the root.
+
+Apply the minimum split and bounded port modification used to
+prove the small endpoint-height estimate in \cite[Section~6]{renewal}.
+When an endpoint attains the minimum use it, reversing first if
+necessary. Otherwise split at an internal minimum and read the
+two pieces upwards from their common vertex. The cited local
+modification gives one half-plane end in the first case and two
+disjoint half-plane ends with adjacent initial ports in the second.
+Its changes in vertex count are bounded, as is the inverse
+multiplicity with the initial port anchored. For each end choose a
+highest vertex, taking its terminal vertex in case that vertex
+attains the maximum. Apply the same split and repair with the
+height reversed. The branch down to the old bottom port is a
+strict bridge $A_i$. Its old port already has a strict cut and
+is kept. At an internal maximum there is a second, descending end
+starting at the adjacent top port. Factor it at all its once-crossed
+cuts into a possibly empty strict bridge $B_i$ followed by one
+no-renewal end. At a terminal maximum there is just the bridge
+$A_i$. The port changes in this description are precisely the
+bounded end changes of the lemma on converting endpoints to ports
+in \cite[Sec.~5]{renewal}. At the remote bottom end of a
+large-span branch the pre-existing cut lies outside the modification
+at the maximum. If the branch has bounded span, retain its complete
+bounded-span pieces separately as described below. All operations
+are recoverable up to a fixed number of choices since there are at
+most two original ends and two maxima. The attachments fix all
+translations up to the common anchor.
+
+In their path order the complete nodes are
+$B_1,A_1,A_2,B_2$ when all are present. A missing branch or a missing
+outer bridge simply shortens this list. At the upper turns the
+adjacent departures of $B_i$ and $A_i$ stay disjoint to first
+visits to a fixed fraction of the smaller span by the cited joint
+port repair. At the lower turn the departing $A_i$ satisfy the
+same condition: the bottom repair gave disjoint ends, and trimming
+their opposite tips changes only a bounded number of layers near
+each maximum. The height of $B_i$ is at most the height of $A_i$
+plus a constant since the descending arm stays above the original
+bottom cut. The larger $A_i$ height equals the original vertical
+span up to an additive constant. If a middle node has bounded span,
+the outer node on its side has bounded span too. Such a terminal
+group may be omitted from the turn tests. Its ordinary positive
+height bridges have total mass at most $\sum_{h\le C}B_h=O(1)$
+with $B_h$ the fixed-height bridge mass. The one-row exceptions
+allowed in the port-repair lemma have bounded total mass by that
+same lemma. Fix these pieces up to translation during the
+length test, then sum their weights afterwards. For large $n$ at
+least one large-span node remains.
+
+Bin the remaining spans at dyadic $H_i$ and counts of irreducibles
+at dyadic $k_i$, so $K_i=H_i^{3/4}$ and $d_i=\min(k_i,K_i)$.
+For an outer $B_i$ with adjacent middle node $A_i$, replace its
+dyadic span scale by $\min(H_{B_i},H_{A_i})$. Since the actual
+heights obey $h_{B_i}\le h_{A_i}+O(1)$, this adjustment changes the
+scale by at most a fixed factor. The adjusted bins retain fixed
+multiplicative endpoints as required in \cite[Prop.~5.10]{renewal}.
+Each outer scale is now at most its adjacent middle scale, so the
+$K_i$ are unimodal in path order. With the discarded span event removed,
+$K_*\ge c n^{(3/4)(3/4-\delta)}$. Choose $\delta$ small enough
+that $K_*\ge n^{a_0-\epsilon}$ for large $n$. The number of bins
+is at most a fixed power of $1+\log n$ since the number of nodes
+is at most four, all spans are $O(n)$, and all counts are $O(n)$.
+Choose deterministic tie conventions, or take the resulting bins
+as an overlapping cover.
+
+Use the discounted activity $z=xe^{-1/n}$ on the input. Its
+critical weight is at most a fixed constant times its discounted
+weight at this prescribed length. Fix the zero, one or two no-renewal
+remainders up to translation and drop their avoidance tests against
+the nodes. Their total $z$-weight is at most $CU(n)^2$ since
+$U(n)\ge z$ and $n\ge1$. Drop the discount on the retained bridge
+nodes. After the bounded local records and exterior pieces are fixed,
+the total vertex length of these nodes is restricted to an interval
+of bounded size by the original length $n$. Apply the proposition
+\emph{Independent coordinates at a turn} of \cite[Section~5]{renewal}
+to this open chain with its indicated adjacent-turn tests. For
+arbitrarily small $\eta>0$ it bounds the count-bin and turn weights
+by $C_\eta n^{C_1\eta(p+1)}$ times the fraction in \eqref{ct:four}.
+All bins include the choices of the actual increment counts.
+At a node with maximal $d_i=D$, that proposition reserves an
+independent group of at least $c k_i$ increments when $k_i$ is large.
+It explicitly permits a proved concentration estimate for an additive
+statistic of this group. Conditional on the other increments, the
+total length condition leaves an interval of bounded size for the
+length of the group. The half-length atom bound in
+\cite[Lemma~3.1 and Proposition~2.4]{renewal} costs at most
+$C k_i^{-1/a_0}\le C D^{-1/a_0}$ in this interval.
+When the count at the chosen node is bounded, this factor can be
+inserted by enlarging the constant. No displacement of the
+reserved group has been conditioned upon.
+
+Take the internal $\eta$ small enough that $C_1\eta(p+1)\le\epsilon$.
+The number of bins and finite local alternatives is separately
+$O_\epsilon(n^\epsilon)$. This gives precisely the per-class bound
+and multiplicity used in \eqref{ct:four}, with the arbitrary
+external $\epsilon$ obtained by choosing the internal slacks first.
+\end{proof}
+
+\begin{theorem}[Transfer from an end mass to the count]\label{ct:fixed-thm}
+Suppose the assumptions of Proposition~\ref{ct:local} hold for
+every sufficiently large odd $N$, and $A_N=N^{31/48+o(1)}$.
+Suppose there are positive quantities $m_N=N^{1/4+o(1)}$ and
+$C_N\asymp m_N U^{\rm loc}_N$ such that, for each fixed
+$0<\xi<1/3$ on those widths,
+\begin{equation}\label{ct:capbounds}
+ U(N^{4/3-\xi})\le O_\xi(1) C_N+O_\xi(N^{-1}),\qquad
+ C_N\le N^{o_\xi(1)} U(N^{4/3+\xi}).
+\end{equation}
+Here $o_\xi(1)$ tends to zero at fixed $\xi$. Then
+$U(t)=t^{25/64+o(1)}$. With the fixed-length span and renewal
+inputs of \cite{mass,renewal} one has, along all lengths,
+\begin{equation}\label{ct:exponents}
+   c_n=\mu^n n^{11/32+o(1)},\qquad \chi(t)=t^{43/32+o(1)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{ct:local} gives the exponents $13/48$ for
+$U^{\rm loc}_N$ and $25/48$ for $C_N$. For the upper bound on
+$U(t)$ take the least odd width $N\ge t^{1/(4/3-\xi)}$. For the
+lower take the greatest odd width $N\le t^{1/(4/3+\xi)}$. By
+monotonicity of $U$, \eqref{ct:capbounds} bounds the upper and lower
+logarithmic orders at infinity by $(25/48)/(4/3-\xi)$ from above
+and $(25/48)/(4/3+\xi)$ from below. Letting $\xi\downarrow0$ gives
+the first conclusion. Put $u=25/64$ and $R(t)=\sum_{j\le t}r_j$.
+Then $R(t)\le eU(t)$. For $0<\delta<1$, split $U(t^{1-\delta})$
+at $j=t$. The tail is at most $e^{-t^\delta/2}U(2t^{1-\delta})$.
+This gives $R(t)\ge t^{(1-\delta)u+o(1)}$ and hence
+$R(t)=t^{u+o(1)}$.
+
+The exact-length renewal theorem in
+\cite[Thm.~3.2 and the proof of Thm.~3.3]{renewal}
+gives $V_k\ge c k^{a_0-1}$ at each sufficiently large even $k$.
+In fact the critical irreducible law gives each shape its vertex
+weight. Its half-length renewal mass at $k/2$ is consequently
+exactly the sum over nonempty strict bridges of $k$ vertices by the
+unique decomposition at their singly crossed cuts.
+
+We use the two-end placement of \cite[Lemma~6.2]{renewal}, now at one
+prescribed total length. Let $m$ be even. At least half of $R(m/4)$ comes from one parity.
+Choose two no-renewal ends with lengths $j_1,j_2\le m/4$ of this
+parity. Start at the first end's terminal vertex, traverse the
+reflected end up to its starting port, follow a strict bridge of
+$k=m-j_1-j_2$ vertices, and traverse the second end above the
+upper port. In this description the reflected end occupies the
+lower half-plane, and is traversed from that half-plane to its port.
+At the gluing cuts use translated or reflected copies matching the
+ports. Such identifications preserve weights, since the honeycomb
+is invariant under translations along rows and reflection in a cut
+through vertical-edge midpoints. The three open vertex sets occupy
+disjoint slabs. The lower and upper gluing cuts are respectively the
+lowest and highest singly crossed cut of the resulting walk. Indeed
+cuts strictly outside the bridge slab lie in one of the two ends,
+where singleton crossings are excluded. Thus the two cuts recover
+all three ordered pieces. If walks are rooted at $o$ by a lattice
+symmetry, the preimage multiplicity remains bounded by an absolute
+constant. For example, record the orientation of the fixed upward
+direction after re-rooting, the color of the original initial vertex,
+and the reflection choice for each end. With this finite record one
+undoes the rotation or reflection and then translates the recovered
+lower port to its prescribed position. The remaining translation is
+unique. Each resulting walk has $m$ vertices and $m-1$ edges.
+Its edge weight differs from the product vertex weight by the fixed
+factor $x^{-1}$. Since $m/2\le k\le m$ and $k$ is even, this gives
+\begin{equation}\label{ct:sewing}
+  b_{m-1}\ge c' m^{a_0-1} R(m/4)^2.
+\end{equation}
+With $R(t)=t^{u+o(1)}$ this gives logarithmic lower order
+$2u+a_0-1$.
+For even $n$ use $c_{n+1}\le 2c_n$ for $n\ge1$, by erasing the last
+edge and bounding its possible extensions.
+
+For the upper bound use Proposition~\ref{ct:cover} and write $D=\max_i d_i$. Increasing any $d_i$ by
+a factor $s\ge1$ increases its numerator square by $s^2$ and its
+at most two adjacent denominator factors by at most $s^2$ together.
+The fraction in \eqref{ct:four} is therefore coordinatewise increasing.
+Replace $d_i$ by $q_i=\min(D,K_i)$, preserving the maximum. For
+a unimodal positive list with maximum $D$,
+$\prod_i q_i/\prod_i\min(q_i,q_{i+1})=D$, with the denominator taken
+over adjacent pairs. This follows by cancelling entries toward a
+chosen maximum from the two ends. The fraction is at most
+$D\prod_i(q_i/K_i)\le D^2/K_*$. Since $a_0>1/2$ and $D\le K_*$,
+including the length factor gives at most $K_*^{1-1/a_0}$.
+Summing the cover, using $1-1/a_0<0$, and then letting $\epsilon$
+decrease to zero gives $b_n\le n^{2u+a_0-1+o(1)}$. The exception
+$n^{-2}$ is negligible here. Now $2u+a_0-1=11/32$.
+Finally, for any $s>-1$,
+$\sum_{n\ge1} n^s e^{-n/t}\asymp_s t^{s+1}$ for $t\ge2$.
+The interval $t\le n\le2t$ supplies the lower bound. For the upper
+sum first to $t$ by the integral test, then sum over
+$2^kt<n\le2^{k+1}t$ with the factor $e^{-2^k}$.
+Apply this comparison with $s=11/32\pm\epsilon$ and take
+$\epsilon\downarrow0$ to obtain \eqref{ct:exponents}.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{gc:main}]
+Use $\ell=v^{\mathsf T}P_N$ throughout the one-site measurements.
+Theorem~\ref{gp:perron} identifies the simple physical one-strand
+projection. The exact residue identity (Theorem~\ref{gc:physical})
+and the finite Ward identity \eqref{cu:square} give
+$A_N^2=d_N(v^{\mathsf T}P_Nv)/(2\sqrt2)$. The $N$ initial ports
+and the renewal limit in Proposition~\ref{cg:lower} give
+$v^{\mathsf T}P_Nv=N/m_N$. By Theorem~\ref{cu:ratio} and
+Proposition~\ref{cg:tilt-tail} this yields $A_N=N^{31/48+o(1)}$.
+Corollary~\ref{tag:local} verifies the two observations and their
+inequality in Proposition~\ref{ct:local}. For the positive
+localized mass use Proposition~\ref{cg:lower} and the finite
+port identification of Lemma~\ref{gs:match}. The cap comparison
+\eqref{ct:capbounds} follows from Proposition~\ref{cg:lower}
+and Theorem~\ref{gu:planeupper}. Theorem~\ref{ct:fixed-thm}
+now gives both exponents for
+$\chi(t)=\sum_n c_n x^n e^{-n/t}$. On putting $z=xe^{-1/t}$,
+the relation $1-z/x\sim 1/t$ gives the stated susceptibility limit.
+\end{proof}
+
+\begin{corollary}\label{cor:two-walks}
+Let $P_n$ be the probability that two independent uniform $n$-step
+walks from $o$ have only their common starting vertex in common.
+Then $P_n=n^{-11/32+o(1)}$.
+\end{corollary}
+\begin{proof}
+Reverse the first walk and continue along the second. The result is a
+$2n$-step self-avoiding walk with midpoint $o$, and splitting there
+is inverse to the construction. The number of such walks is $c_{2n}$.
+Indeed the group of honeycomb translations together with its coset
+by a half-turn about an edge midpoint acts simply transitively on
+vertices. Each orbit of a walk has a unique representative with
+fixed initial vertex and a unique representative with fixed midpoint.
+Thus $P_n=c_{2n}/c_n^2$, and Theorem~\ref{gc:main} gives the claim.
+\end{proof}
+
+\subsection*{Finite checks}
+The repository runs each numerical comparison as a separate command.
+Table~\ref{tab:finite} gives four widths at which both the spin
+calculation and the root calculation fit in full charge sectors.
+The two local weights $u_N,d_N^{\rm germ}$ in the final column are
+the upward and downward starting directions of Figure~\ref{fig:germs}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\textbf{Independent measurements at fixed circumference.}
+The capped current divided by the residue ratio is compared with
+$1/\sqrt2$. The tag ratio is $(u_N+d_N^{\rm germ})/(u_N-d_N^{\rm germ})$.
+Values are rounded for display.}\label{tab:finite}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$N$ & $\rho_N$ & $|v^{\mathsf T}P_N F\Psi|$ &
+$|\Lambda FXP_NF\Psi|/d_N$ & tag ratio \\
+\midrule
+3 & 0.82973417 & 2.2965094 & 0.70710678 & 3.4741149\\
+5 & 0.89342465 & 3.2883133 & 0.70710678 & 5.8754251\\
+7 & 0.92247534 & 4.1384109 & 0.70710678 & 8.2511912\\
+9 & 0.93909673 & 4.9021035 & 0.70710678 & 10.6203980\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Direct enumeration on twelve finite slabs gives 24 scalar masses
+that can be compared individually with the spin row, one for each
+initial half-edge. As an integer test of sewing,
+\texttt{end-sewing} finds 10,864 sewable translation classes at
+15 vertices. Another test removes the colors from the 235-edge
+opening portrait and reconstructs its three pieces from the cuts.
+Figures~\ref{fig:quantile}, \ref{fig:escape}, \ref{fig:residue} and
+\ref{fig:renewal} show four further comparisons. The repository README gives a command,
+its expected output and the numerical criteria for each test. The
+limits in Theorem~\ref{gc:main} require the estimates in the proof.
+
+\FloatBarrier
+\section{Closing remarks}\label{gc:remarks}
+The same exponent describes a finite-length experiment. Take two
+independent uniform $n$-step walks from the same vertex. Splitting a
+$2n$-step walk at its midpoint gives their probability of avoiding
+one another after the common start as $c_{2n}/c_n^2$
+(Corollary~\ref{cor:two-walks}). At exponential order all factors of
+$\mu$ cancel. The power $-11/32$ therefore measures a cost of mutual
+avoidance directly.
+
+Three limits in the argument play different roles. Projection to the
+one-strand state uses infinitely many rows at fixed circumference.
+The cylinder--plane estimate then sends the circumference to infinity.
+Finally, the bridge of prescribed length controls a single coefficient
+of the generating function. In particular, a sharper estimate for the
+susceptibility alone would still leave work to do to obtain a limiting
+amplitude for $c_n$.
+
+The geometric step uses the three-valent honeycomb lattice, its
+critical row weights, and a cut through one family of parallel
+edges. Extending the counting argument to a different planar lattice
+would require a replacement for the identity measuring the two
+initial half-edges as well as the corresponding renewal estimates.
+The continuum scaling limit raises a further question about the law
+of the curve conditioned on its endpoints.
+
+\clearpage
+\appendix
+\section{Results used from the literature}\label{app:inputs}
+The source locations below specify the hypotheses and normalizations
+needed to apply each specialized input. Quotation marks identify
+source wording. Displays and surrounding statements specify the form
+used here, including any change of variables. The final subsection
+records the versions of the general analytic theorems used in the proof.
+\input{appendix/transfer}
+\input{appendix/geometry}
+\input{appendix/standard}
+
+\clearpage\phantomsection\addcontentsline{toc}{section}{References}\begin{thebibliography}{99}
+\bibitem{dcs} H.~Duminil-Copin and S.~Smirnov.
+The connective constant of the honeycomb lattice equals $\sqrt{2+\sqrt2}$.
+\emph{Annals of Mathematics} \textbf{175} (2012), 1653--1665.
+\href{https://doi.org/10.4007/annals.2012.175.3.14}{DOI}.
+
+\bibitem{caps} OpenAI. \emph{Cap-selected amplitudes and triangle chords for honeycomb walks}. Preprint, 26 September 2026. \href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Cap-selected-amplitudes-and-triangle-chords-for-honeycomb-walks-September-26-2026/main.pdf}{Version cited}.
+
+\bibitem{uniformmarked} OpenAI. \emph{Uniform marked polygon estimates and sharp finite bridge moments}. Preprint, 26 September 2026. \href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Uniform-marked-polygon-estimates-and-sharp-finite-bridge-moments-September-26-2026/main.pdf}{Version cited}.
+
+\bibitem{mass} OpenAI. \emph{Mass and covering exponents for fixed-length honeycomb walks}. Preprint, 26 September 2026. \href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Mass-and-covering-exponents-for-fixed-length-honeycomb-walks-September-26-2026/main.pdf}{Version cited}.
+
+\bibitem{renewal} OpenAI. \emph{Renewal and changes of law for critical honeycomb walks}. Preprint, 26 September 2026. \href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Renewal-and-changes-of-law-for-critical-honeycomb-walks-September-26-2026/main.pdf}{Version cited}.
+
+\bibitem{nienhuis} B.~Nienhuis.
+Exact critical point and critical exponents of $O(n)$ models in two dimensions.
+\emph{Physical Review Letters} \textbf{49} (1982), 1062--1065.
+\href{https://doi.org/10.1103/PhysRevLett.49.1062}{DOI}.
+
+\bibitem{mdsa} A. Morin-Duchesne and Y. Saint-Aubin. A homomorphism between link and XXZ modules over the periodic Temperley--Lieb algebra. \emph{J. Phys. A} \textbf{46} (2013), 285207. \href{https://doi.org/10.1088/1751-8113/46/28/285207}{DOI}.
+\bibitem{degennes} P.-G. de Gennes.
+Exponents for the excluded volume problem as derived by the Wilson method.
+\emph{Phys. Lett. A} \textbf{38} (1972), 339--340.
+\href{https://doi.org/10.1016/0375-9601(72)90149-1}{DOI}.
+
+\bibitem{jensen} I. Jensen.
+Honeycomb lattice polygons and walks as a test of series analysis techniques.
+\emph{J. Phys. Conf. Ser.} \textbf{42} (2006), 163--178.
+\href{https://doi.org/10.1088/1742-6596/42/1/016}{DOI}.
+
+\bibitem{lsw} G.~F. Lawler, O. Schramm and W. Werner.
+On the scaling limit of planar self-avoiding walk.
+In \emph{Fractal Geometry and Applications: A Jubilee of Beno\^it Mandelbrot},
+Part~2, \emph{Proc. Sympos. Pure Math.} \textbf{72}, AMS, 2004, 339--364.
+\href{https://arxiv.org/abs/math/0204277}{arXiv}.
+
+\bibitem{dyhr} B. Dyhr, M. Gilbert, T. Kennedy, G.~F. Lawler and S. Passon.
+The self-avoiding walk spanning a strip.
+\emph{J. Stat. Phys.} \textbf{144} (2011), 1--22.
+\href{https://doi.org/10.1007/s10955-011-0258-z}{DOI}.
+
+\bibitem{madrasslade} N. Madras and G. Slade.
+\emph{The Self-Avoiding Walk}. Birkh\"auser, Boston, 1993.
+
+\bibitem{kato} T. Kato. \emph{Perturbation Theory for Linear Operators}.
+Second edition, Springer, Berlin, 1976.
+
+\bibitem{flajolet} P. Flajolet and R. Sedgewick.
+\emph{Analytic Combinatorics}. Cambridge University Press, 2009.
+\href{https://ac.cs.princeton.edu/home/}{Authors' edition}.
+
+\bibitem{collection} OpenAI. \emph{Mathematical manuscripts and supporting proof artifacts}.
+Repository description at the revision used in this paper.
+\href{https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/README.md}{Pinned description}.
+\bibitem{hatcher} A. Hatcher. \emph{Algebraic Topology}.
+Cambridge University Press, 2002.
+\href{https://pi.math.cornell.edu/~hatcher/AT/ATpage.html}{Author's edition}.
+
+\bibitem{seneta} E. Seneta. \emph{Non-negative Matrices and Markov Chains}.
+Second edition, Springer, New York, 1981.
+
+\bibitem{conway} J.~B. Conway. \emph{Functions of One Complex Variable I}.
+Second edition, Springer, New York, 1978.
+
+\bibitem{forster} O. Forster. \emph{Lectures on Riemann Surfaces}.
+Graduate Texts in Mathematics~81, Springer, New York, 1981.
+\end{thebibliography}\end{document}

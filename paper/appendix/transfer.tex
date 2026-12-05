@@ -1,0 +1,175 @@
+\subsection{Transfer matrices, cap moments and real roots}\label{app:spin-inputs}
+
+The first six entries use the numbering of \emph{Cap-selected
+amplitudes and triangle chords for honeycomb walks} \cite{caps}.
+Its residue formulas use $[w]=2\sin w$. Integer shifts in spectral
+arguments denote multiples of $l=\pi/8$.
+
+\paragraph{Local row, exchanges and physical paths.}
+Sections 2.1--2.3 and 3.2 give the local spin rule reproduced in
+Section~\ref{gp:section}. Its specialization is
+\[
+ (a,b,h,d,e)(l)=(x,x^2,x^2,x^2,0).
+\]
+Each visited triangle contributes $x$ to the walk in the split
+rhombus. Summing the two orientations gives a contractible loop
+weight zero and a winding loop weight $\zeta+\zeta^{-1}$.
+At fixed twist, \textquotedblleft these operators commute at all regular
+row arguments\textquotedblright. With $P$ the slot exchange and
+$\check R=RP$, the source gives
+$R(rl)=E_r E_r^{t}P$ ($r=2,3$),
+$R_{12}(u)R_{21}(-u)=I$, and
+\[
+ T^\zeta(u;\ldots,A,B,\ldots)\check R_{j,j+1}(A-B)
+ =\check R_{j,j+1}(A-B)T^\zeta(u;\ldots,B,A,\ldots).
+\]
+Cyclic permutation multiplies the site moved to the end by
+$\zeta^{s_1}$, and shifting a site by $\pi$ conjugates by its
+occupation sign. These relations supply the exchanges in
+Propositions~\ref{tag:read} and~\ref{tag:companion}. Section~2.2
+specifies $E_2|m\rangle=x(|m0\rangle+|0m\rangle)$ for $m=\pm1$,
+$E_2|0\rangle=|00\rangle+xC$ and $E_3(1)=|00\rangle+C$.
+
+\paragraph{The disk vacuum, an endpoint and fusion.}
+At twist $i$, Sections 4.1--4.2 construct a unique fixed vector
+in the disk-matching subspace at generic sites, with empty coefficient
+one. Its equation is $T^\zeta(u)\Psi_N=\Psi_N$ for every regular
+$u$ ($\zeta=i$). Its components are rational in $y_j=e^{ib_j}$.
+Section 4.5 takes one site to zero or infinity in its multiplicative
+coordinate with all spectators generic and fixed. The limiting cap
+has this site vacant and equals the shorter cap on all others.
+Sections 4.5--4.7 give the symmetric normalization $Z_N$, the Laurent
+polynomial $\mathcal U_N=Z_N\Psi_N$, and the coefficient of $y_j^{N-1}$
+in $Z_N$, namely $Z_{N-1}\prod_{k\ne j}y_k^{-1}$. Occupation in slot
+$j$ bounds the $y_j$ exponents of that component of $\mathcal U_N$
+between $-(N-2)$ and $N-2$. At adjacent sites $(d_0+rl,d_0)$,
+equation (4.1) reads
+\[
+ \Psi_N|_{\rm pair}=E_r\Psi_{\rm red},\qquad
+ Z_N|_{\rm pair}=2\cos(rl)\prod_{j\ {\rm other}}\prod_{h'=1}^{r-1}
+                 2\cos(b_j-d_0-h'l)\, Z_{\rm red}.
+\]
+For $r=2$ the replacement is one site $d_0+l$ and for $r=3$ both
+sites are deleted. Proposition~\ref{tag:current} establishes the
+endpoint normalization at homogeneous spectator sites.
+
+\paragraph{The neutral residue, common twist and capped moments.}
+Lemma 5.1 and equations (6.1)--(6.3) specify the ordinary trace with
+$N$ sites and $N$ roots, the factors $V,G$, the logarithmic Jacobian
+$J$, and the three-term function $L/d_{\rm full}$ recalled after
+\eqref{gp:tq}. For independent generic twists the source writes
+\[
+ \tau(f)=\sum_{D_i=-K_i}\frac{Wf}{J},\qquad
+ W=\prod_{i,b}V(t_i-b)\prod_{i<j}G(t_i-t_j),\qquad
+ J=\det(\partial_{t_j}\log D_i).
+\]
+The sum uses regular configurations with distinct shift orbits.
+For sites in distinct shift orbits, Proposition 6.1 extends the
+trace of each regular Laurent polynomial holomorphically across a
+generic common twist. The excluded resonances include
+$(-K)^r=q^{\pm r^2}$ for $1\le r\le N$. Corollary 6.2 expresses the
+specialized trace as a finite sum of evaluations and derivatives on
+the root torus. Its support points satisfy the cleared three-term
+relation, giving $L=P$ as rational functions there, where $P$ is
+the Laurent polynomial part of $L$. At a regular transverse point
+the contribution is \textquotedblleft the ordinary trace term
+$Wf/J$\textquotedblright.
+
+Section 7 gives $\Lambda\Psi=1$ with right twist $i$ and left twist
+$-i$. The upper covector is obtained by reversing the site list and
+tensor slots, transposing and negating the spins. The two normalizations
+in equations (7.2) and (8.1) are
+\begin{align*}
+ \tau_N(1)&=\frac{N!\,Z_N^2}{(2\sqrt2)^N
+  \displaystyle\prod_{\{b,b'\}\subset\mathbf b}H(b-b')H(b'-b)},\\
+ \Lambda\prod_{a=1}^hT^{K^{-1}}(u_a;\mathbf b)\Psi
+ &=\frac{\tau\bigl(\prod_{a=1}^h P(u_a)/d_{\rm full}(u_a)\bigr)}
+          {\tau(1)} .
+\end{align*}
+Theorem 8.1 is a meromorphic identity for every integer $h\ge0$,
+including repeated row arguments. These are the scalar inputs for
+the two projections in Theorem~\ref{gc:physical}.
+
+\paragraph{The vacuum roots and their edge estimates.}
+For all $N\ge N_0$ and $|\delta|\le1/4$, Proposition 9.1 states that
+the equations $T(y_i)=i-\tfrac12+\delta$, $1\le i\le N$,
+\textquotedblleft have exactly one ordered real solution\textquotedblright.
+Writing $s=4\delta/3$, its quantiles obey $|x_i-(i-1/2+s)|\le0.21$
+and $0.09\le x_i\le N-0.09$. Throughout this box the quantile
+Jacobian has a uniformly bounded inverse and the positive diagonal
+dominance margin in equation (9.4). Equation (9.1) and its density
+formula give $\widehat\rho(t)=(2\cosh(lt)-1)^{-1}$ and tail rate
+$\alpha=8/3$. Equation (9.3) and the estimates in the proof leading
+to (9.10) give $\|r\|_1<0.295$ and, for $h(v)=r(\log(v)/\alpha)$,
+\[
+ \operatorname{TV}(h)<0.95,\qquad
+ \int_0^\infty |h(v)|\,\frac{dv}{v}<0.786,\qquad
+ Q\operatorname{TV}_{[Q,\infty)}(|h(v)|/v)<0.5668\quad(0<Q<1).
+\]
+These numerical bounds are on the kernel itself.
+Theorem~\ref{gp:perron} applies them to the system with $N-1$ roots
+and proves its Jacobian bound.
+
+\paragraph{Selecting the neutral amplitude.}
+Proposition 10.1 gives $F_i\equiv1$ and $D_j=-i$ at the vacuum
+for positive multiplicative site parameters, with consecutive labels
+$j-1/2+1/4$. In Lemma 10.2, at generic sites and twist sufficiently
+near the homogeneous vacuum with $N\ge N_0$ and generic row argument
+near $l$, the ordinary term has coefficient $N!a(\mathbf b,K)/\tau(1)$,
+$a=W/J$, and an isolated exponential base. Its proof shows that for
+generic twist two equal rational row functions have root-polynomial
+quotient invariant under $z\mapsto iz$. Section~\ref{gp:section}
+checks the absence of a complete quarter-turn orbit for the new
+separated-site configuration.
+
+For fixed $N\ge N_0$, homogeneous sites, $0\le\theta\le\pi/2$ and
+$l\le u\le l+\epsilon_N$, Proposition 10.3 gives a simple strictly
+dominant positive annular eigenvalue, a strict gap on its nonempty
+submatrix, and vacuum caps holomorphic in the sites near zero.
+The positive-fugacity row is primitive. At zero loop weights its
+projection on disk matchings forgets the annular homotopy of arcs,
+and the homogeneous cap is the limit from an empty end. At $K=i$
+the neutral normalization is $\lambda=c_{\rm phys}=1$.
+For the physical row $u=l$ and the same range of twists,
+Proposition 10.4 and equation (10.5) give
+\[
+ c_{\rm phys}(\theta)=\frac{(W/J)_\theta}{(W/J)_{\pi/2}},\qquad
+ \lambda=F_\theta(l),\qquad K=e^{i\theta}.
+\]
+The continuation in Section~\ref{gp:section} begins at this neutral
+equality. Lemma~\ref{gs:match} uses the empty-end limits for the two
+initial germs.
+
+\paragraph{Vacuum force and displacement.}
+Equation (11.1) gives $g'*\rho=L_1'$ with symmetric principal value.
+For bulk sequences with $N\to\infty$, $\min(i,N+1-i)\to\infty$ and
+$|\delta|\le1/4$, equations (11.2)--(11.3) give
+\[
+ \int_{\mathbb R}\varphi(z)(E(y_i+z)+s)\,dz\longrightarrow 0,
+ \qquad h_i=\partial_\delta x_i\longrightarrow4/3 .
+\]
+Here $E$ is the discrepancy of the vacuum roots, $\varphi$ is smooth
+with compact support, and $(r^{(m)}*E)(y_i+z)\to0$ locally uniformly
+in $z$ for every $m\ge1$. Theorem~\ref{cu:ratio} uses these estimates
+on the vacuum side of the deletion and displacement calculation.
+
+\paragraph{The dense link--spin determinant.}
+Morin-Duchesne and Saint-Aubin, Definition 3.1, formula (12), and
+Theorems 4.5--4.6 \cite{mdsa} give the dense intertwiner for $k$
+occupied ports. In their parameters $u=e^{i\lambda/2}$, $v=e^{i\mu}$,
+$\Lambda=\pi-\lambda$, the determinant of $I_k^d$ is, up to sign,
+\[
+ \prod_{j=1}^{(k-d)/2}
+ \bigl[2i\sin\bigl(\Lambda(j+d/2)-\mu k\bigr)\bigr]^{
+   \binom{k}{(k-d)/2-j}} .
+\]
+The sine argument uses the source's parameters, with $k$ in place of
+its $N$. Away from the determinant zeros the link module maps
+isomorphically onto the $S^z=d/2$ subspace. At $d=1$, $v=1$,
+$u=p^{\pm1}$, the modulus of each sine is $1/\sqrt2$.
+Theorem~\ref{gp:perron} takes the direct sum over occupied subsets and
+verifies the dilute row intertwining on that sum. The source
+determinant is \href{https://arxiv.org/pdf/1203.4996#page=26}{Theorem
+4.5, p.~26}. The conclusion \textquotedblleft is an isomorphism
+between modules\textquotedblright{} appears in
+\href{https://arxiv.org/pdf/1203.4996#page=28}{Theorem 4.6, p.~28}.

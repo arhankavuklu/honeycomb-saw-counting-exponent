@@ -1,0 +1,51 @@
+\subsection{General analytic tools}\label{app:tools}
+For reference, the following are the versions of the classical
+theorems invoked in the argument, stated in the notation used here.
+
+\paragraph{Fixed points and finite matrices.}
+A continuous self-map of a nonempty compact convex subset of a
+finite-dimensional real vector space has a fixed point (Brouwer,
+applied in its affine hull) \cite{hatcher}. This gives existence in the quantile
+boxes of Lemma~\ref{ct:real}. For a primitive nonnegative matrix $T$,
+the Perron--Frobenius theorem gives a simple positive eigenvalue $r$
+strictly exceeding the moduli of all its other eigenvalues, and
+$r^{-h}T^h\to P$ with $P$ its rank-one spectral projection \cite{seneta}. For a
+holomorphic finite matrix family $T(w)$, a closed contour $\Gamma$
+in the resolvent set defines the holomorphic projection
+$(2\pi i)^{-1}\oint_\Gamma (zI-T(w))^{-1}\,dz$ while the contour
+continues to separate the same eigenvalues. Its rank is locally
+constant. We use this fact first on the tagged cluster and then on
+the simple eigenvalue inside that cluster. See \cite[Ch.~II]{kato}.
+
+\paragraph{Holomorphic limits and positive series.}
+If $f$ is holomorphic on a disk of radius $R$ with $f(0)=0$, the
+Borel--Carath\'eodory inequality gives
+$\max_{|z|\le r}|f(z)|\le 2r\max_{|z|\le R}\Re f(z)/(R-r)$
+for $0<r<R$ when $f$ is holomorphic on a neighbourhood of the closed
+outer disk. A locally bounded sequence of holomorphic functions on
+a connected domain converging pointwise on a set with an interior
+accumulation point converges locally uniformly (Vitali). These
+statements apply to the normalized logarithms in Section~\ref{gp:section}
+\cite{conway}.
+Pringsheim's theorem says that a power series with nonnegative
+coefficients and finite positive radius $R$ has a singularity at the
+real point $R$. In Section~\ref{cg:local} the series is rational, so
+this singularity is a pole. See \cite[Thm.~IV.6]{flajolet}.
+
+\paragraph{Continuations and summation.}
+An invertible root Jacobian gives a unique holomorphic local branch by
+the implicit function theorem. A nonconstant meromorphic function
+on a connected compact Riemann surface is a finite branched covering
+of the sphere \cite{forster}. These are used on the smooth projective normalizations
+in Sections~\ref{gp:section} and~\ref{tag:interpolation}.
+Near a fixed point of an antiholomorphic involution one may choose a
+coordinate in which the involution is conjugation. The real fixed set
+is a one-manifold there, and the boundary of a compact one-manifold
+has even cardinality. This gives the parity argument for continuation
+of the ordered roots. In the scalar root sums we use Fourier
+inversion, the residue theorem and
+$\log(n!)=(n+\tfrac12)\log n-n+O(1)$.
+Monotone convergence for nonnegative sums and dominated convergence
+under a summable bound justify the passages to the limit in the
+renewal sums. The arithmetic renewal limit used here is derived
+at fixed width in Proposition~\ref{cg:lower}.

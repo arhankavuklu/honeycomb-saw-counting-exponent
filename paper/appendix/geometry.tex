@@ -1,0 +1,230 @@
+\subsection{Critical weight, cylinder polygons, and planar walks}
+\label{imp:geometry}
+
+\paragraph{Critical weight.}
+Theorem~1 of Duminil-Copin and Smirnov states
+\textquotedblleft For the hexagonal lattice,
+$\mu=\sqrt{2+\sqrt2}$.\textquotedblright{}
+Thus $x=\mu^{-1}$ is the critical weight per edge of a rooted vertex
+walk. For a bridge cut at edge midpoints the multiplicative convention
+assigns weight $x$ to each visited vertex.
+\cite[p.~1654]{dcs}
+
+\paragraph{A cylinder crossing and an essential polygon.}
+In the narrow-channel lemma, fix the large constant $A$, a strip of
+admissible height $H$, one starting port, and an integer $M\ge1$
+with $H/M\ge R_0$. For bridges whose transverse displacement throughout
+is at most $4AH/M$, the quoted lower bound for the critical mass is
+\[
+                       e^{-CM}(H/M)^{-1/4}.
+\]
+Choose $M$ of order $H/N$, with a constant large enough for the
+channel to fit in one period. This gives the crossing lower bound
+for $H\ge N$ and large $N$ used in \eqref{cg:rate}.
+In a horizontal slab $S$ of height $CN$ on the circumference-$N$
+cylinder the next result gives
+\[
+  \sum_{\substack{\gamma\subset S\\
+                \gamma\text{ simple essential polygon}}}
+                \kappa^{\ell(\gamma)}\ge c.
+\]
+The constants are absolute for sufficiently large $N$. The polygons
+are unrooted and unoriented, and $\kappa=x$. Disjoint slabs provide
+distinct contributions to the deletion bound below.
+\cite[Lemma~7.2 and Prop.~7.3, pp.~54--55]{uniformmarked}
+
+\paragraph{Sign, deletion, and flux.}
+For every finite cylinder of integer period $N\ge1$ and row height
+$h\ge1$, every $0\le\beta'\le3/8$, and every subfamily $\mathcal A$
+of available polygons, the unnumbered proposition
+\emph{Positivity on all polygon subsets} states $Q(\mathcal A)>0$.
+At $\beta'=3/8$ the contractible weight is zero and the essential
+weight is $-\sqrt2\,\kappa^{|\ell|}$. Equation~(7.4) and the
+one-source flux identity immediately following it read
+\[
+\begin{aligned}
+ H_H(\gamma;t)&\ge
+ \exp\!\left(t\sum_{\ell\ {\rm essential},\ \ell\cap\gamma\ne\varnothing}
+                              \kappa^{|\ell|}\right),\\
+ 1&=B_H^{\rm cy}/Z_H(\sqrt2)
+       +c\sum_{\gamma\ {\rm arch}}\kappa^{|\gamma|}
+                     H_H(\gamma;\sqrt2).
+\end{aligned}
+\]
+The source uses $Z_H(t)$ for essential activity $-t$, with
+$0\le t\le\sqrt2$. Its $H_H$ is the partition function after
+deleting the polygons hit by $\gamma$, divided by $Z_H(t)$. The
+positive arch terms bound $B_H^{\rm cy}$ by $Z_H(\sqrt2)$.
+For a crossing the surviving partition is one. These inputs enter
+\eqref{gp:pressure} and \eqref{cg:rate}.
+\cite[Sec.~7, pp.~58--59]{uniformmarked}
+
+\paragraph{Walks of fixed length and walks in a box.}
+For a uniform $n$-edge walk, every lattice-normal projection has
+span at least $n^{3/4-\delta}$ off an event of probability
+$O_{\delta,k}(n^{-k})$, for each $\delta,k>0$ and all sufficiently
+large integer $n$. The source specifies \textquotedblleft each unit
+normal to a direction of triangular-lattice edges\textquotedblright.
+Its full-box bound is
+\[
+                        S(H)\le C_0(1+H)^{C_1}.
+\]
+Here $S(H)$ maximizes over starting vertices the total critical mass
+of walks confined to a box of side $H$, with length and endpoint
+free. Every $n$-step walk fits in a box of side $O(n)$ about its
+start. Choosing $k$ after $C_1$ converts the exceptional probability
+to the absolute mass bound in Proposition~\ref{ct:cover}. The box
+estimate also bounds the cost of anchored finite pieces in
+Proposition~\ref{cg:lower} and Theorem~\ref{gu:planeupper}.
+\cite[Cor.~1.2 and Prop.~3.1, pp.~2, 7]{mass}
+
+\paragraph{First visits and the cut at a turning point.}
+For independent infinite planar renewal walks launched at neighboring
+ports, $S_2(h)$ is the probability that their paths stay disjoint up
+to their respective first visits to height $h$. The source bound is
+\[
+                    S_2(h)\le Ch^{-\alpha}(1+\log h)^2,
+                    \qquad h\ge1,\qquad \alpha=3/4.
+\]
+Lemma~\ref{gu:chain} applies this bound to lifted prefixes on which
+the accumulated cylinder tilt is bounded. Proposition~\ref{cg:tilt-tail}
+uses the one-turn case of the source's \emph{Turning-extremum
+decomposition}. For $2^d$ ascending pieces, a fixed decomposition of
+a weak bridge of height in $[H,2H]$ has total level-choice weight
+at most $C_d\prod_\ell(s_\ell/H)$, where $s_\ell$ is the dyadic
+scale of a retreat and scale one includes bounded and empty retreats.
+The port repair in \cite[Lemma~5.9]{renewal} below supplies
+fixed-fraction disjointness for incident weak bridges.
+\cite[Cor.~6.5 and Lemma~7.2, pp.~40--41]{mass}
+
+\paragraph{Length and diameter under critical mass.}
+For $H\ge2$, $\tau,A>0$ and a fixed starting vertex, the source uses
+the unnormalized measure $\mu_H$ of walks with diameter at most
+$C_0H$, weighted by critical edge length. Outside a set of
+$\mu_H$-mass at most $C_{\tau,A}H^{-A}$, its two subwalk bounds are
+\[
+       |\sigma|\le H^\tau(1+s(\sigma))^{4/3},
+       \qquad
+       \operatorname{diam}(\sigma)\le H^\tau(1+l)^{3/4}.
+\]
+The first formula uses vertical span $s(\sigma)$ in band units.
+The second uses $l$ edges. Both estimates are simultaneous in
+the choice of subwalk, with a union bound if both exceptional
+sets are removed. Theorem~\ref{gu:planeupper} uses the first bound
+to limit the length of a lifted cap of bounded vertical span.
+Proposition~\ref{cg:lower} uses the second to limit the diameter
+of a planar end of bounded length before projection to the cylinder.
+\cite[Thm.~8.1 and Prop.~8.7, pp.~45, 57]{mass}
+
+\subsection{Bridge increments, exact length, and the turning chain}
+\label{imp:renewal}
+
+\paragraph{The planar irreducible law.}
+In the notation of \cite{renewal}, $\rho=x$, $H$ is row height, $D$
+is diameter, and $L$ counts visited vertices. A strict bridge has
+a fixed initial port and a free terminal port. For its fixed-height
+mass, Theorem~2.1 gives
+$c h^{-1/4}\le B_h\le C h^{-1/4}$ for all sufficiently large $h$.
+The discussion following the theorem gives bounded-height finiteness,
+as used in our four-piece cover. Proposition~2.2 states
+\textquotedblleft The masses $p(\gamma)$ sum to one.\textquotedblright{}
+The mass of each irreducible is $\rho^{L(\gamma)}$. The proposition's
+factorization is
+\[
+ b(s,u)=\frac1{1-\mathbb E_p e^{-sH-uL}},\qquad s>0,\quad u\ge0.
+\]
+Independent samples from this law supply the planar comparison in
+Lemmas~\ref{cg:small} and~\ref{gu:chain}. Normalization of the
+tilted cylinder law is proved in Lemma~\ref{cg:small}.
+\cite[Thm.~2.1 and Prop.~2.2, p.~5]{renewal}
+
+\paragraph{Height, diameter, and half-length tails.}
+The parts of Proposition~2.4 used here are
+\[
+ \begin{aligned}
+  1-\mathbb E_p e^{-sH}&\asymp s^\beta,&
+  p(H>x)+p(D>x)&\le Cx^{-\beta},\\
+  p(L>n)&\le Cn^{-\alpha},&
+  1-\mathbb E_p e^{-uL}&\asymp u^\alpha ,
+ \end{aligned}
+ \qquad \beta=\tfrac34,\quad \alpha=\tfrac9{16}.
+\]
+These hold for small positive $s,u$ and large thresholds. The symbol
+$x$ inside the quoted probability is a real tail threshold.
+Lemma~\ref{cg:small} uses the height and diameter bounds.
+The length bounds apply also to $X=L/2$ by constant rescaling.
+The proof of Theorem~3.3 supplies the lattice span:
+\textquotedblleft $X=L/2$ has atoms at $1$ and $2$ and has span
+one.\textquotedblright{}
+\cite[Prop.~2.4 and proof of Thm.~3.3, pp.~6, 11]{renewal}
+
+\paragraph{A prescribed length.}
+Suppose $X$ is a positive integer random variable of span one with
+$\mathbb P(X>x)\le Cx^{-a}$ for large $x$ and
+$cu^a\le1-\mathbb E e^{-uX}\le Cu^a$ for small positive $u$,
+where $0<a<1$. For $S_k$ a sum of $k$ independent copies, the
+conclusions used in Proposition~\ref{ct:cover} and
+Theorem~\ref{ct:fixed-thm} are
+\[
+  \sup_j\mathbb P(S_k=j)\le C_1 k^{-1/a}\quad(k\ge1),\qquad
+  V_m:=\sum_{k\ge1}\mathbb P(S_k=m)\ge c_2 m^{a-1}
+         \quad(m\text{ sufficiently large}).
+\]
+For $X=L/2$ the reserved group pays the atom factor at $a=9/16$.
+In the proof of Theorem~3.3 the source specializes the lower bound to
+\[
+ V_m=\sum_{k\ge1}\mathbb P_p\!\left\{\sum_{i\le k}L_i=2m\right\}
+       \ge c m^{\alpha-1},\qquad \alpha=9/16.
+\]
+Here the source indexes $V_m$ by half-length. In
+Section~\ref{ct:fixed} our $V_{2m}$ indexes exactly the same mass
+by the number of vertices.
+\cite[Lemma~3.1, Thm.~3.2 and proof of Thm.~3.3, pp.~9--11]{renewal}
+
+\paragraph{Endpoint repair and splitting.}
+For a simple segment between its extreme endpoint heights,
+Lemma~5.9 states \textquotedblleft If its span is sufficiently large,
+bounded endpoint changes convert it into a strict port bridge.\textquotedblright{}
+At a turn joining two such segments it gives adjacent ports, with
+disjointness through a fixed positive fraction of the smaller span.
+Each end changes by a bounded number of sites, with bounded inverse
+multiplicity. Short segments can give one-row
+pieces of bounded mass with exponential length tail. The proof of
+Lemma~6.3 also makes a common internal minimum into two half-plane
+ends. Its conclusion reads \textquotedblleft The resulting ends start
+at adjacent ports and remain disjoint.\textquotedblright{}
+A minimum at an endpoint gives one half-plane end after the bounded
+type-dependent modification. Reflection gives the maximum operation.
+Lemma~6.1 factors a half-plane end uniquely into irreducibles
+and a remainder with no positive renewal boundary. Its thermal
+identity is $H_N=U_N/q_N$, with $q_N=1-\mathbb E_p e^{-L/N}$.
+Here $N$ is the thermal length scale. Lemma~6.2 sews two such planar
+remainders onto opposite sides of a nonempty bridge and obtains
+$Z_N\ge(q_N^{-1}-1)U_N^2$. Equation~\eqref{ct:sewing} uses the
+same recoverable placement at prescribed total length. The minimum
+split and the half-plane factorization enter Proposition~\ref{ct:cover}.
+Lemma~\ref{cg:small} and Theorem~\ref{gu:planeupper} perform their
+cylinder factorizations at the actual one-crossing cuts.
+\cite[Lemmas~5.9, 6.1--6.2 and proof of 6.3, pp.~26, 34--36]{renewal}
+
+\paragraph{Independent increments left at a turn.}
+Proposition~5.10 treats a planar chain of $m$ bridge nodes, at most
+two tested ends per node, and disjoint departures to a fixed fraction
+of each smaller incident height. At node $i$ the height belongs to
+$[cR_i,CR_i]$ and the increment count to $[k_i,2k_i)$. All scales and
+counts are at most $C_0h$. Write $K_i=R_i^{3/4}$,
+$\kappa_i=\min(k_i,K_i)$ and $s_{ij}=\min(\kappa_i,\kappa_j)$.
+The bound, summed over the actual counts in these bins, is
+\[
+  h^{C_1\eta(m+1)}\prod_i\frac{\kappa_i^2}{K_i}
+                     \prod_{ij\ {\rm tested}}s_{ij}^{-1}
+\]
+for sufficiently small fixed $\eta>0$ and sufficiently large $h$
+depending on $\eta$. Each large-count node retains an independent
+group of at least $ck_i$ increments for a concentration test. The
+source expressly allows \textquotedblleft another additive statistic,
+such as length\textquotedblright{}. Proposition~\ref{ct:cover}
+applies the half-length atom bound to such a group with the other
+coordinates fixed. Lemma~\ref{gu:chain} derives the estimates for
+the height-tilted cylinder lists separately.
+\cite[Prop.~5.10, pp.~26--27]{renewal}
