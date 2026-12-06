@@ -1,7 +1,5 @@
 # The counting exponent for self-avoiding walks on the honeycomb lattice
 
-**Arhan Kavuklu** · Research preprint for independent review
-
 [Read the paper (PDF)](paper/honeycomb-counting-exponent.pdf) · [How this proof came about](docs/how-the-proof-came-about.md) · [Run the checks](#install-and-run) · [LaTeX source](paper/honeycomb-counting-exponent.tex)
 
 How many $n$-step walks can start at one honeycomb vertex without visiting any vertex twice? The exponential growth rate is known exactly. This paper proposes that the remaining factor has power **$11/32$**, giving the susceptibility exponent **$43/32$**. The argument depends on specific results from four OpenAI preprints. Appendix A identifies each input and its hypotheses. The 33 reproducible checks in this repository test finite cases of the argument. [Four preprints at the revision used in the paper](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints)
