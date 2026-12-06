@@ -333,3 +333,9 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error proof-roadmap.tex
 The distributed PDFs use a fixed build timestamp. To use the same
 timestamp, set `SOURCE_DATE_EPOCH=1796428800` and `FORCE_SOURCE_DATE=1`
 in the environment when running `latexmk`.
+
+## AI use
+
+Arhan Kavuklu chose the problem, directed the investigation and selected proof steps for computational testing. He credits GPT-6.2 Astra (OpenAI) with the main ideas and proofs and reports consulting Claude Opus 5.5 (Anthropic) and Gemini 4 Neon (Google) to assess the argument as it developed.
+
+AI agents helped implement and review the numerical checks and prepare the figures. For example, the code for Figure 1 generates the 6,000-step walk from a fixed seed. A separate check reads the saved steps, verifies that every vertex is distinct, and recovers the bridge from the two outermost rows crossed exactly once. The command `python -m checks pivot-portrait` reproduces that check. [Walk generator](checks/sample_portrait.py) · [Verification code](checks/walks.py)
