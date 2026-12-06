@@ -10,7 +10,7 @@ How many $n$-step walks can start at one honeycomb vertex without visiting any v
 
 ## From one starting point to the count
 
-The quantity accessible on a cylinder sums a current over the whole rim. Counting walks requires a positive weight for walks starting at one specified midpoint. The proposed proof introduces a variable at a marked site. Two evaluations built from the same polynomial connect the summed current to that local weight, at a cost of $N^{-3/8+o(1)}$ for circumference $N$. [The breakthrough in Arhan’s words](docs/how-the-proof-came-about.md#the-breakthrough)
+The quantity accessible on a cylinder sums a current over the whole rim. Counting walks requires a positive weight for walks starting at one specified midpoint. The proposed proof introduces a variable at a marked site. Two evaluations built from the same polynomial connect the summed current to that local weight, at a cost of $N^{-3/8+o(1)}$ for circumference $N$. [The breakthrough idea](docs/how-the-proof-came-about.md#the-breakthrough)
 
 ![Phase and constant-modulus curves of the tagged amplitude at width 13, beside cylinder diagrams showing the summed rim current and the two possible first steps from one midpoint.](paper/figures/tagged-source.png)
 
