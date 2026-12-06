@@ -8,10 +8,6 @@ How many $n$-step walks can start at one honeycomb vertex without visiting any v
 
 **Two cuts at two scales.** Cover up the colours. The lowest and highest rows crossed exactly once still pick out the bridge. The grey box at the start of the long walk shows the footprint of the short walk at the same scale. The sample was chosen so all three pieces are visible. [Vector figure](paper/figures/walk-portrait.pdf) · [Check both decompositions](#walks-on-the-graph)
 
-## AI use
-
-Arhan’s account begins with a question he had while reading a preprint about the **diameter** of a typical walk. Could those same tools say how many walks there are? He describes his work with GPT-6.2 Astra, his discussions with Claude and Gemini, the point where the argument stalled, and the estimates he would most like experts to examine. [Read *How this proof came about*](docs/how-the-proof-came-about.md)
-
 ## From one starting point to the count
 
 The quantity accessible on a cylinder sums a current over the whole rim. Counting walks requires a positive weight for walks starting at one specified midpoint. The proposed proof introduces a variable at a marked site. Two evaluations built from the same polynomial connect the summed current to that local weight, at a cost of $N^{-3/8+o(1)}$ for circumference $N$. [The breakthrough in Arhan’s words](docs/how-the-proof-came-about.md#the-breakthrough)
