@@ -56,7 +56,9 @@
 {\centering
 {\fontsize{20}{24}\selectfont\bfseries\color{ink} The counting exponent for self-avoiding walks\\[3pt] on the honeycomb lattice\par}
 \smallskip
-{\large\paperauthor\par}}
+{\large\paperauthor\footnote{Code for all numerical checks and an account of
+how AI was used in this work:\newline
+\url{https://github.com/arhankavuklu/honeycomb-saw-counting-exponent}.}\par}}
 \begin{abstract}
 The susceptibility exponent of honeycomb self-avoiding walks is $43/32$
 assuming the four September 2026 preprint results specified below.
@@ -72,7 +74,7 @@ no renewal cut. Two such ends and an exact-length bridge supply
 the pointwise lower bound. A decomposition into at most four bridges
 supplies the upper bound at the same length.
 \end{abstract}
-\begin{center}
+{\centering
  \includegraphics[width=\linewidth]{figures/walk-portrait.pdf}
  \captionsetup{hypcap=false}\captionof{figure}{\textbf{The same two cuts at two scales.}
  \textbf{(a)} The lowest and highest rows crossed exactly once (dashed) split
@@ -83,7 +85,7 @@ supplies the upper bound at the same length.
  $25/64$ governs the critical mass of no-renewal ends and $11/32$ the
  normalized walk count $c_n/\mu^n$.}
  \label{fig:portrait}
-\end{center}
+\par}
 
 \section{The count and the susceptibility}\label{gc:intro}
 At each step a walk has to remember every vertex it has already visited.
