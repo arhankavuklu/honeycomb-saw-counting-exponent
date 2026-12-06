@@ -11,7 +11,7 @@ python -m checks portrait-walk
 python -m checks pivot-portrait
 ```
 
-For walks starting at one vertex of the regular honeycomb lattice, the anonymous manuscript derives $c_n=\mu^n n^{11/32+o(1)}$ at every length, with $\mu=\sqrt{2+\sqrt2}$. Summing over length gives susceptibility exponent $43/32$. The derivation uses transfer, polygon, full-box and renewal results from four September 2026 preprints. The manuscript’s appendix records the imported results, their hypotheses and exact source locations. The four preprints are pinned to [this source revision](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints). This repository supplies finite graph counts, independent evaluations of the formulas and the source of the illustrations.
+For walks starting at one vertex of the regular honeycomb lattice, the manuscript by Arhan Kavuklu derives $c_n=\mu^n n^{11/32+o(1)}$ at every length, with $\mu=\sqrt{2+\sqrt2}$. Summing over length gives susceptibility exponent $43/32$. The derivation uses transfer, polygon, full-box and renewal results from four September 2026 preprints. The manuscript’s appendix records the imported results, their hypotheses and exact source locations. The four preprints are pinned to [this source revision](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints). This repository supplies finite graph counts, independent evaluations of the formulas and the source of the illustrations.
 
 ## Install and run
 
