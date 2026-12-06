@@ -16,7 +16,11 @@ Arhan’s account begins with a question he had while reading a preprint about t
 
 ## From one starting point to the count
 
-The quantity accessible on a cylinder sums a current over the whole rim. Counting walks requires a positive weight for walks starting at one specified midpoint. The proposed proof introduces a variable at a marked site. Two evaluations built from the same polynomial connect the summed current to that local weight, at a cost of $N^{-3/8+o(1)}$ for circumference $N$. [The tagged-source figure and its explanation](docs/how-the-proof-came-about.md#the-breakthrough)
+The quantity accessible on a cylinder sums a current over the whole rim. Counting walks requires a positive weight for walks starting at one specified midpoint. The proposed proof introduces a variable at a marked site. Two evaluations built from the same polynomial connect the summed current to that local weight, at a cost of $N^{-3/8+o(1)}$ for circumference $N$. [The breakthrough in Arhan’s words](docs/how-the-proof-came-about.md#the-breakthrough)
+
+![Phase and constant-modulus curves of the tagged amplitude at width 13, beside cylinder diagrams showing the summed rim current and the two possible first steps from one midpoint.](paper/figures/tagged-source.png)
+
+*At circumference 13, the white dots show the zeros fixed by the Bethe roots. The arrow indicates the global reading. The diamonds are the real parameter shifts used in the calculation. [Vector figure](paper/figures/tagged-source.pdf)*
 
 ![Proof roadmap tracking the summed current through localization and the passage to the plane, then showing where sewing and the four-bridge cover give matching counting powers.](paper/figures/proof-roadmap.png)
 
