@@ -4,6 +4,8 @@
 
 How many $n$-step walks can start at one honeycomb vertex without visiting any vertex twice? The exponential growth rate is known exactly. This paper proposes that the remaining factor has power **$11/32$**, giving the susceptibility exponent **$43/32$**. The argument depends on specific results from four OpenAI preprints. Appendix A identifies each input and its hypotheses. The 33 reproducible checks in this repository test finite cases of the argument. [Four preprints at the revision used in the paper](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints)
 
+**Status.** Experts in the field have not yet checked this proof. I ran repeated adversarial reviews of the final manuscript with Gemini 4 Neon, Claude Opus 5.5 and GPT 6.2 Astra. None reported a problem that breaks the argument, provided the four preprints are correct with the hypotheses listed in Appendix A. These reviews do not replace reading by experts, and reports of errors are welcome.
+
 ![A 235-edge walk on the honeycomb lattice beside a 6,000-step pivot sample. In each walk, two dashed lines separate the rust ends from a teal bridge.](paper/figures/walk-portrait.png)
 
 **Two cuts at two scales.** Cover up the colours. The lowest and highest rows crossed exactly once still pick out the bridge. The grey box at the start of the long walk shows the footprint of the short walk at the same scale. The sample was chosen so all three pieces are visible. [Vector figure](paper/figures/walk-portrait.pdf) · [Check both decompositions](#walks-on-the-graph)
