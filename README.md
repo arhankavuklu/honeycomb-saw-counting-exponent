@@ -1,17 +1,26 @@
 # The counting exponent for self-avoiding walks on the honeycomb lattice
 
-[Read the paper (PDF)](paper/honeycomb-counting-exponent.pdf) · [Proof roadmap (PDF)](paper/figures/proof-roadmap.pdf) · [LaTeX source](paper/honeycomb-counting-exponent.tex) · [Rebuild the figures and paper](#rebuild-the-figures-and-paper)
+**Arhan Kavuklu** · Research preprint for independent review
 
-![Two honeycomb walks run from left to right. Dashed cuts separate rust ends from a teal bridge. A grey rectangle touches the filled start dot of the longer walk and shows the footprint of the shorter walk at the same scale.](paper/figures/walk-portrait.png)
+[Read the paper (PDF)](paper/honeycomb-counting-exponent.pdf) · [How this proof came about](docs/how-the-proof-came-about.md) · [Run the checks](#install-and-run) · [LaTeX source](paper/honeycomb-counting-exponent.tex)
 
-The opening figure puts a 235-edge example walk beside a 6,000-step pivot sample chosen so that both ends and the strict bridge are visible. In each panel the dashed lines mark the lowest and highest rows crossed exactly once. At the filled start dot in panel (b), the grey rectangle gives the footprint of the walk in panel (a), 33.5 by $6\sqrt{3}$ edge lengths. Both cuts can be recovered from the uncolored sequence of steps. [Figure 1 (PDF)](paper/figures/walk-portrait.pdf)
+How many $n$-step walks can start at one honeycomb vertex without visiting any vertex twice? The exponential growth rate is known exactly. This paper proposes that the remaining factor has power **$11/32$**, giving the susceptibility exponent **$43/32$**. The argument depends on specific results from four OpenAI preprints. Appendix A identifies each input and its hypotheses. The 33 reproducible checks in this repository test finite cases of the argument. [Four preprints at the revision used in the paper](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints)
 
-```sh
-python -m checks portrait-walk
-python -m checks pivot-portrait
-```
+![A 235-edge walk on the honeycomb lattice beside a 6,000-step pivot sample. In each walk, two dashed lines separate the rust ends from a teal bridge.](paper/figures/walk-portrait.png)
 
-For walks starting at one vertex of the regular honeycomb lattice, the manuscript by Arhan Kavuklu derives $c_n=\mu^n n^{11/32+o(1)}$ at every length, with $\mu=\sqrt{2+\sqrt2}$. Summing over length gives susceptibility exponent $43/32$. The derivation uses transfer, polygon, full-box and renewal results from four September 2026 preprints. The manuscript’s appendix records the imported results, their hypotheses and exact source locations. The four preprints are pinned to [this source revision](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints). This repository supplies finite graph counts, independent evaluations of the formulas and the source of the illustrations.
+**Two cuts at two scales.** Cover up the colours. The lowest and highest rows crossed exactly once still pick out the bridge. The grey box at the start of the long walk shows the footprint of the short walk at the same scale. The sample was chosen so all three pieces are visible. [Vector figure](paper/figures/walk-portrait.pdf) · [Check both decompositions](#walks-on-the-graph)
+
+## AI use
+
+Arhan’s account begins with a question he had while reading a preprint about the **diameter** of a typical walk. Could those same tools say how many walks there are? He describes his work with GPT-6.2 Astra, his discussions with Claude and Gemini, the point where the argument stalled, and the estimates he would most like experts to examine. [Read *How this proof came about*](docs/how-the-proof-came-about.md)
+
+## From one starting point to the count
+
+The quantity accessible on a cylinder sums a current over the whole rim. Counting walks requires a positive weight for walks starting at one specified midpoint. The proposed proof introduces a variable at a marked site. Two evaluations built from the same polynomial connect the summed current to that local weight, at a cost of $N^{-3/8+o(1)}$ for circumference $N$. [The tagged-source figure and its explanation](docs/how-the-proof-came-about.md#the-breakthrough)
+
+![Proof roadmap tracking the summed current through localization and the passage to the plane, then showing where sewing and the four-bridge cover give matching counting powers.](paper/figures/proof-roadmap.png)
+
+Each planar end contributes the power $25/64$. Sewing two ends to a bridge of prescribed length gives the lower-bound power $2(25/64)-7/16=11/32$. A four-bridge cover gives the matching upper bound. The resulting claim is $c_n=\mu^n n^{11/32+o(1)}$ for $\mu=\sqrt{2+\sqrt{2}}$. The roadmap links each step to the relevant statement in the paper. [Vector roadmap](paper/figures/proof-roadmap.pdf) · [Paper, Figure 2 and Table 1](paper/honeycomb-counting-exponent.pdf#page=3)
 
 ## Install and run
 
@@ -40,11 +49,13 @@ In the tables, $a$ and $r$ denote absolute and relative tolerances in componentw
 
 ## Exponent slopes and transfer amplitudes
 
+![Measured walk-count and susceptibility slopes across finite windows, with dashed lines at the predicted exponents.](paper/figures/data-exponent-slopes.png)
+
 The coefficient check uses the 106 exact counts of rooted honeycomb walks from Jensen's enumeration. The table is included so the checks run offline. The command also enumerates the first 17 counts directly on the graph. [Bundled table and attribution](checks/data/honeycomb_counts.txt) · [Jensen’s paper](https://doi.org/10.1088/1742-6596/42/1/016) · [OEIS A001668](https://oeis.org/A001668)
 
 For the walk count, the observable is $b_n=c_n/\mu^n$, with the exact honeycomb value $\mu=\sqrt{2+\sqrt2}$. The check computes $\log(b_k/b_j)/\log(k/j)$ separately for even and odd lengths. The six secants agree with the reference values to absolute tolerance $10^{-8}$. At the two longest windows they are about 0.006 below the predicted $11/32$.
 
-For susceptibility, let $s=(1-z/x)^{-1}$, where $x=1/\mu$, and take the log slope from $s$ to $2s$. The printed intervals enclose the secant of the **infinite** series. Their width measures the uncertainty from the unenumerated tail. Each nonempty prefix rules out one of the suffix’s three equiprobable first steps, giving $c_{m+n}\le(2/3)c_m c_n$. The finite-check section of the paper derives both tail bounds from this inequality. The code evaluates the polynomials in rational arithmetic, brackets $x$ between rationals $10^{-20}$ apart, and rounds the final endpoints outwards to five decimal places. As a holdout check, the program applies the coefficient bounds from the first 52 steps to all 53 known later coefficients. Assertions also check both displayed endpoints. On $s=6$ to $12$, finite-scale drift from $43/32$ is larger than the entire truncation interval. [Plot of both measurements](paper/figures/data-exponent-slopes.pdf)
+For susceptibility, let $s=(1-z/x)^{-1}$, where $x=1/\mu$, and take the log slope from $s$ to $2s$. The printed intervals enclose the secant of the **infinite** series. Their width measures the uncertainty from the unenumerated tail. Each nonempty prefix rules out one of the suffix’s three equiprobable first steps, giving $c_{m+n}\le(2/3)c_m c_n$. The finite-check section of the paper derives both tail bounds from this inequality. The code evaluates the polynomials in rational arithmetic, brackets $x$ between rationals $10^{-20}$ apart, and rounds the final endpoints outwards to five decimal places. As a holdout check, the program applies the coefficient bounds from the first 52 steps to all 53 known later coefficients. Assertions also check both displayed endpoints. On $s=6$ to $12$, finite-scale drift from $43/32$ is larger than the entire truncation interval. [Vector plot of both measurements](paper/figures/data-exponent-slopes.pdf)
 
 ```console
 $ python -m checks exponent-slope
@@ -106,7 +117,8 @@ python -m checks.width_amplitudes --max-width 15
 | `cap-lifts` | Lift cylindrical caps to planar ends, reverse the construction, and count by length, source color and final port. Exclude collisions after projection. | Exact |
 | `slab-sources` | Compare the two initial half-edge masses from graph search with the spin row on twelve finite slabs. | $a=10^{-12},~r=10^{-11}$ |
 
-**Commands and expected output**
+<details>
+<summary>Commands and expected output</summary>
 
 ```console
 $ python -m checks portrait-walk
@@ -137,6 +149,8 @@ $ python -m checks slab-sources
 slab-sources: 12 finite slabs, 24 graph/spin masses; atol=1e-12, rtol=1e-11
 ```
 
+</details>
+
 ## Spin rows and link patterns
 
 | Check | Assertion | Precision |
@@ -148,7 +162,8 @@ slab-sources: 12 finite slabs, 24 graph/spin masses; atol=1e-12, rtol=1e-11
 | `link-transfer` | Enumerate every row-edge subset, verify strong connectivity and a self-loop, construct both charge embeddings, and compare the full geometric and spin transfers. | Relative norm $3\times10^{-12}$, rank cutoff $10^{-11}$ |
 | `dense-determinant` | Compare the occupied-site link determinant with its trigonometric product and test the predicted null direction at $\lambda=\pi/3$. | Log-modulus $a=3\times10^{-10}$, smallest/largest singular value $\le2\times10^{-12}$ at the singular angle |
 
-**Commands and expected output**
+<details>
+<summary>Commands and expected output</summary>
 
 ```console
 $ python -m checks local-inversion
@@ -177,6 +192,8 @@ k=9  dimension=126  three determinant products agree
 k=3,5,7,9  critical matrices singular at lambda=pi/3
 ```
 
+</details>
+
 ## Real roots and scalar residues
 
 | Check | Assertion | Precision |
@@ -191,7 +208,8 @@ k=3,5,7,9  critical matrices singular at lambda=pi/3
 | `jacobian-traces` | Compare the log determinant from a trace series with a Cholesky calculation for both lists at four widths. | Series tail $<10^{-11}$, $a=3\times10^{-11}$ |
 | `remote-pair` | Solve the remote quadratic in the prime field, check both full equations, exclude singular root ratios and reconstruct the entire Jacobian. | Exact in $\mathbb F_{41}$ |
 
-**Commands and expected output**
+<details>
+<summary>Commands and expected output</summary>
 
 ```console
 $ python -m checks bethe-jacobian
@@ -225,6 +243,8 @@ $ python -m checks remote-pair
 F_41: roots=(16,37), Jacobian=[[4,13],[33,25]], determinant=40.
 ```
 
+</details>
+
 ## Physical projection and renewal
 
 | Check | Assertion | Precision |
@@ -237,7 +257,8 @@ F_41: roots=(16,37), Jacobian=[[4,13],[33,25]], determinant=40.
 | `remote-projection` | Solve for the caps on the longer chain and isolate the tagged projection. Check the normalized coefficient first as the separation $B$ increases at each detuning, then as the detuning decreases. | Cap equations $2\times10^{-11}$ relative, $B=13$ references $a=10^{-6}$, last sample within $2\times10^{-4}$ of 1 |
 | `renewal-plateau` | Compare singleton returns predicted by the row with direct enumeration, check renewal convolution, the truncated mean and the large-height plateau through $16N$ rows. | $a=6\times10^{-12}$ on renewal identities and enumerated masses |
 
-**Commands and expected output**
+<details>
+<summary>Commands and expected output</summary>
 
 ```console
 $ python -m checks magnetic-spectrum
@@ -282,6 +303,8 @@ N=5: return mass=1.00000000  truncated mean=1.09813819  Perron plateau=0.9106322
 N=7: return mass=1.00000000  truncated mean=1.16278902  Perron plateau=0.86000124
 ```
 
+</details>
+
 ## Rebuild the figures and paper
 
 The ten standalone figures are included under [paper/figures](paper/figures). The geometry renderer needs pdfLaTeX, TikZ, the `standalone` class and Latin Modern fonts. The data renderer uses the pinned Python environment. The reference TeX toolchain is TeX Live 2025, with pdfTeX 1.40.26 and PGF/TikZ 3.1.10.
@@ -310,10 +333,12 @@ OPENBLAS_NUM_THREADS=1 python paper/figures/tagged_source.py
 
 The map samples the phase of $J(z)/J(0)$ on a 1600-by-800 grid. Its contours, zero markers, real shifts and cylinder diagrams are vector graphics. The seven diamonds show the shifts entering $F_-$, and the local mass comes from the fused pair $(z,w)=(-3\pi/8,0)$. The `tagged-polynomial` command checks the reading shown in the figure.
 
-The cover preview can be regenerated with Poppler 25.03.0.
+The four PNG previews used in the README and author’s account were exported from the vector PDFs with Poppler 26.05.0. Run this from the repository root.
 
 ```sh
-pdftocairo -png -singlefile -r 300 -antialias best paper/figures/walk-portrait.pdf paper/figures/walk-portrait
+for figure in walk-portrait tagged-source proof-roadmap data-exponent-slopes; do
+  pdftoppm -png -singlefile -r 240 -aa yes -aaVector yes "paper/figures/$figure.pdf" "paper/figures/$figure"
+done
 ```
 
 The two-source port diagram is drawn directly in the manuscript with TikZ. To compile the paper and its appendix, run `latexmk` from the paper directory. It reruns pdfLaTeX until the cross-references settle.
@@ -334,8 +359,8 @@ The distributed PDFs use a fixed build timestamp. To use the same
 timestamp, set `SOURCE_DATE_EPOCH=1796428800` and `FORCE_SOURCE_DATE=1`
 in the environment when running `latexmk`.
 
-## AI use
+## Citation and data credits
 
-Arhan Kavuklu chose the problem, directed the investigation and selected proof steps for computational testing. He credits GPT-6.2 Astra (OpenAI) with the main ideas and proofs and reports consulting Claude Opus 5.5 (Anthropic) and Gemini 4 Neon (Google) to assess the argument as it developed.
+Arhan Kavuklu, *The counting exponent for self-avoiding walks on the honeycomb lattice*, preprint. When reporting a numerical result from this repository, please identify the commit and the command you ran. [Citation metadata](CITATION.cff)
 
-AI agents helped implement and review the numerical checks and prepare the figures. For example, the code for Figure 1 generates the 6,000-step walk from a fixed seed. A separate check reads the saved steps, verifies that every vertex is distinct, and recovers the bridge from the two outermost rows crossed exactly once. The command `python -m checks pivot-portrait` reproduces that check. [Walk generator](checks/sample_portrait.py) · [Verification code](checks/walks.py)
+The reference counts for lengths 0 through 105 come from Iwan Jensen’s enumeration, via Hugo Pfoertner’s table for OEIS A001668. The bundled table retains the OEIS Foundation and contributors’ CC BY-SA 4.0 notice and records its formatting changes. [Data and attribution](checks/data/honeycomb_counts.txt) · [OEIS A001668](https://oeis.org/A001668)

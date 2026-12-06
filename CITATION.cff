@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when referring to the proposed argument."
+title: "The counting exponent for self-avoiding walks on the honeycomb lattice"
+authors:
+  - given-names: Arhan
+    family-names: Kavuklu
+repository-code: "https://github.com/arhankavuklu/honeycomb-saw-counting-exponent"
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "The counting exponent for self-avoiding walks on the honeycomb lattice"
+  authors:
+    - given-names: Arhan
+      family-names: Kavuklu
+  url: "https://github.com/arhankavuklu/honeycomb-saw-counting-exponent"
