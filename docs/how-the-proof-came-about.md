@@ -38,7 +38,7 @@ None of these tools is new on its own: spectral parameters, fusion and Baxter's 
 
 ## What I can and cannot vouch for
 
-I am not an expert in probability, mathematics or mathematical physics (my background is in deep learning and computer science). The mathematics in this paper is far beyond my own knowledge, and I cannot confirm on my own that every step is correct.
+I am not an expert in probability, mathematics or mathematical physics (my background is in deep learning and computer science). The mathematics in this paper is beyond my own knowledge, and I cannot confirm on my own that every step is correct.
 
 What gives me some confidence is the checking. This repository includes reproducible checks, numerical and exact. On finite systems, they test nearly every algebraic identity and combinatorial decomposition the proof uses. What they cannot test are the asymptotic estimates, especially the long probabilistic arguments in Section 7, which need expert reading.
 
